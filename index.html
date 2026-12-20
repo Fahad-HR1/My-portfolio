@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#06080f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#06080f;
@@ -23,7 +23,7 @@
   --blue:#c9a063;
   --violet:#f1dcae;
   --grad:linear-gradient(100deg,var(--blue),var(--violet));
-  --font:"Inter","Tajawal",system-ui,sans-serif;
+  --font:"Alexandria",system-ui,sans-serif;
   --pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -31,7 +31,7 @@ html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-html[lang="ar"] body{font-family:"Tajawal","Inter",system-ui,sans-serif;font-size:18px;line-height:1.8}
+html[lang="ar"] body{font-size:17px;line-height:1.9}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -273,6 +273,47 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   .hz-stats div{padding:14px 18px}
   .mag{padding:15px 22px;font-size:15px}
 }
+/* journey: one tower, each floor is a scene behind glass panels */
+#gl{display:none}
+main{position:relative;z-index:1}
+.world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.world img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;will-change:opacity,transform}
+.world #wAtrium{opacity:1}
+.world::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,8,15,.3),rgba(6,8,15,.08) 45%,rgba(6,8,15,.4))}
+.manifesto,.exp,.split,.data-scene{width:min(1240px,calc(100% - var(--pad)*2));margin:24vh auto;background:rgba(9,11,19,.62);-webkit-backdrop-filter:blur(26px) saturate(1.25);backdrop-filter:blur(26px) saturate(1.25);border:1px solid rgba(255,255,255,.14);border-radius:28px;box-shadow:0 40px 120px rgba(0,0,0,.35)}
+.manifesto{min-height:0;padding:clamp(36px,6vw,84px);margin-top:62vh}
+.exp,.split{padding:clamp(36px,6vw,84px)}
+.split{margin-bottom:70vh}
+.data-scene{min-height:0;padding:clamp(36px,6vw,84px) 0 0;overflow:hidden;justify-content:flex-start;gap:40px}
+.data-scene .numbers{background:none}
+.work{background:none;margin-block:30vh}
+.work::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(6,8,15,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.marquee{background:rgba(6,8,15,.6);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.big-text{font-weight:500}
+#trackWrap{padding-top:76px;box-sizing:border-box}
+.contact{position:relative;z-index:1}
+.closing-img img{object-position:62% 50%}
+@media (min-width:901px){.closing-stage{height:56vh;min-height:400px}}
+html[dir="rtl"] .closing-stage{justify-content:flex-end}
+html[dir="rtl"] .closing-line{margin-inline-start:0;margin-inline-end:var(--pad)}
+.hero-inner{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad) 9vh}
+.hero .hero-name{font-size:clamp(44px,7vw,118px);font-weight:300;line-height:1.5;letter-spacing:0;display:flex;gap:.28em;justify-content:center;flex-wrap:wrap}
+html[lang="ar"] .hero .hero-name{font-size:clamp(44px,7vw,118px);line-height:1.5}
+html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;font-size:clamp(24px,4.6vw,78px);padding-inline-start:.22em}
+.hero .hero-meta{margin-top:14px;gap:0;font-size:clamp(13px,1.1vw,16px);justify-content:center;align-items:center;flex-wrap:wrap}
+.hero .hero-meta div{display:flex;gap:.5em;align-items:baseline}
+.hero .hero-meta div+div::before{content:"";width:1px;height:1em;background:rgba(255,255,255,.55);margin-inline:1.1em;align-self:center}
+.hero .hero-meta b{display:inline;font-weight:400;font-size:inherit;color:#fff}
+.hero .hero-meta span{color:rgba(255,255,255,.82)}
+.hero .hero-row{position:absolute;inset:auto 0 clamp(34px,7vh,80px) 0;margin:0;justify-content:center;padding:0 var(--pad)}
+.hero .hero-tag{max-width:none;font-size:clamp(16px,1.5vw,22px);font-weight:300}
+@media (max-width:900px){
+  .manifesto,.exp,.split,.data-scene{width:calc(100% - 24px);margin:14vh auto;border-radius:20px}
+  .manifesto{margin-top:48vh}
+  .split{margin-bottom:48vh}
+  .closing-img img{object-position:70% 50%}
+}
+
 @media (prefers-reduced-motion:reduce){
   body::after,.scroll-cue i,.chip.live::before{animation:none}
   .big-text .w{opacity:1}
@@ -303,6 +344,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   </div>
 </header>
 
+<div class="world" id="world" aria-hidden="true"><img id="wAtrium" src="journey/atrium.jpg" alt=""><img id="wHolo" src="journey/holo.jpg" alt="" loading="lazy"><img id="wGallery" src="journey/gallery.jpg" alt="" loading="lazy"></div>
 <main id="top">
 <section class="hero" id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
@@ -312,12 +354,12 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
       <span class="ln ln1" data-en="Fahad" data-ar="فهد">Fahad</span>
       <span class="ln ln2" data-en="Almalki" data-ar="المالكي">Almalki</span>
     </h1>
+    <div class="hero-meta rv">
+  <div><b data-en="HR &amp; Organizational Development" data-ar="موارد بشرية وتطوير تنظيمي">HR &amp; Organizational Development</b><span data-en="Specialist" data-ar="أخصائي">Specialist</span></div>
+  <div><b data-en="Jeddah" data-ar="جدة">Jeddah</b><span data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</span></div>
+    </div>
     <div class="hero-row">
       <p class="hero-tag rv" data-en="I search for the solution, <em>and if I can't find one, I build it.</em>" data-ar="أبحث عن الحل، <em>وإن لم أجده أصنعه.</em>">I search for the solution, <em>and if I can't find one, I build it.</em></p>
-      <div class="hero-meta rv">
-        <div><b data-en="HR &amp; Organizational Development" data-ar="موارد بشرية وتطوير تنظيمي">HR &amp; Organizational Development</b><span data-en="Specialist" data-ar="أخصائي">Specialist</span></div>
-        <div><b data-en="Jeddah" data-ar="جدة">Jeddah</b><span data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</span></div>
-      </div>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span data-en="Scroll" data-ar="انزل">Scroll</span><i></i></div>
@@ -497,7 +539,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 
 <section class="contact" id="contact">
   <div class="closing-stage" id="closing">
-    <div class="closing-img" id="closingImg" aria-hidden="true"><img src="closing-scene.jpg" alt="" width="1808" height="1016" loading="lazy"></div>
+    <div class="closing-img" id="closingImg" aria-hidden="true"><img src="journey/office.jpg" alt="" width="1840" height="1028" loading="lazy"></div>
     <h2 class="closing-line" id="ctaBig"><span class="ln" data-en="I see the organization as it is." data-ar="أرى المنظمة كما هي،">I see the organization as it is.</span><span class="ln ln2" data-en="I build it as it should be." data-ar="وأبنيها كما يجب أن تكون.">I build it as it should be.</span></h2>
   </div>
   <div class="kicker" data-en="Open to opportunities in HR and OD" data-ar="متاح لفرص الموارد البشرية والتطوير التنظيمي">Open to opportunities in HR and OD</div>
@@ -523,7 +565,6 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script>window.__pState={progress:0,alpha:1};</script>
-<script type="module" src="vendor/scene.min.js"></script>
 <script>
 (function(){
   var html=document.documentElement;
@@ -579,7 +620,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   /* intro: counter, curtain, name rises letter by letter */
   var c1=splitChars(document.querySelector('.ln1')), c2=splitChars(document.querySelector('.ln2'));
   gsap.set([c1,c2],{yPercent:115});
-  gsap.set('.hero-row .rv,.scroll-cue,header',{autoAlpha:0,y:20});
+  gsap.set('.hero .rv,.scroll-cue,header',{autoAlpha:0,y:20});
   lenis.stop();
   var count={v:0}, cnt=document.getElementById('loaderCount');
   gsap.timeline()
@@ -588,7 +629,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
     .to(loader,{yPercent:-100,duration:.9,ease:'expo.inOut'},'+=.1')
     .to(c1,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.35')
     .to(c2,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.95')
-    .to('.hero-row .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7')
+    .to('.hero .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7')
     .add(function(){loader.remove();lenis.start()},'-=1.4');
 
   /* journey: the descent through the clouds is a frame sequence driven by scroll */
@@ -603,7 +644,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
     var st={f:0};
     var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=260%',pin:true,scrub:.6}});
     tl.to(st,{f:N-1,ease:'none',duration:1,onUpdate:function(){want=Math.round(st.f);draw(want)}},0)
-      .to('#heroName',{yPercent:-30,autoAlpha:0,ease:'none',duration:.22},.04)
+      .to('#heroName,.hero-meta',{yPercent:-30,autoAlpha:0,ease:'none',duration:.22},.04)
       .fromTo('.hero-row',{autoAlpha:1},{autoAlpha:0,ease:'none',duration:.12,immediateRender:false},.04)
       .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.16,immediateRender:false},.74);
   })();
@@ -682,6 +723,14 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   morph('#work',3,4,'top 85%','top top',0.45);
   gsap.fromTo(P,{alpha:.45},{alpha:.18,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#experience',start:'top 80%',end:'top 20%',scrub:1}});
   gsap.fromTo(P,{alpha:.18},{alpha:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 95%',end:'top 40%',scrub:1}});
+
+  /* tower floors: scenes crossfade and drift slowly behind the panels */
+  [['#wHolo','#work'],['#wGallery','#experience']].forEach(function(a){
+    gsap.fromTo(a[0],{opacity:0},{opacity:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:a[1],start:'top 115%',end:'top 55%',scrub:true}});
+  });
+  gsap.fromTo('#wAtrium',{scale:1},{scale:1.16,ease:'none',scrollTrigger:{trigger:'#approach',start:'top bottom',endTrigger:'#work',end:'top top',scrub:true}});
+  gsap.fromTo('#wHolo',{scale:1},{scale:1.16,ease:'none',scrollTrigger:{trigger:'#work',start:'top bottom',endTrigger:'#experience',end:'top top',scrub:true}});
+  gsap.fromTo('#wGallery',{scale:1},{scale:1.2,ease:'none',scrollTrigger:{trigger:'#experience',start:'top bottom',endTrigger:'#contact',end:'top top',scrub:true}});
 
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
