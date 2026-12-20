@@ -65,7 +65,11 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .head-end{display:flex;gap:28px;align-items:center}
 
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
-#net{position:absolute;inset:0;width:100%;height:100%}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+main,header{position:relative;z-index:2}
+header{position:fixed}
+.has-gl .hero-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.has-gl .hero-glow{opacity:.6}
 .hero-glow{position:absolute;width:70vw;height:70vw;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(96,165,250,.13),rgba(167,139,250,.06) 40%,transparent 65%);pointer-events:none}
 .hero-inner{position:absolute;inset:auto var(--pad) clamp(40px,8vh,96px) var(--pad);pointer-events:none}
 .hero-inner a{pointer-events:auto}
@@ -90,7 +94,15 @@ html[lang="ar"] .marquee-track{letter-spacing:0}
 .marquee-track span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--grad)}
 .marquee-track span:nth-child(even){-webkit-text-stroke:1px rgba(238,240,248,.5);color:transparent}
 
-.manifesto{padding:clamp(120px,18vh,220px) var(--pad);position:relative}
+.manifesto{padding:clamp(120px,18vh,220px) var(--pad);position:relative;min-height:100vh}
+.has-gl .manifesto > *{max-width:min(58%,820px)}
+.has-gl .manifesto .principles{grid-template-columns:1fr 1fr}
+.has-gl .manifesto .pr:nth-child(2){border-inline-end:0}
+.has-gl .manifesto .pr:nth-child(3){padding-inline-start:0}
+.has-gl .manifesto .pr:nth-child(n+3){border-top:1px solid var(--line)}
+.data-scene{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(100px,14vh,160px)}
+.data-scene .head{padding:0 var(--pad)}
+.data-scene .numbers{background:linear-gradient(transparent,rgba(7,7,13,.85) 40%)}
 .kicker{font-size:14px;color:var(--blue);margin-bottom:28px;display:flex;align-items:center;gap:12px}
 .kicker::before{content:"";width:28px;height:1px;background:var(--blue)}
 .big-text{font-size:clamp(34px,5.6vw,92px);font-weight:700;line-height:1.08;letter-spacing:-.035em;max-width:16ch}
@@ -178,6 +190,7 @@ html[dir="rtl"] .cert::before{transform-origin:right;background:linear-gradient(
 .cert time{color:var(--dim);font-size:14px;position:relative;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .contact{position:relative;padding:clamp(120px,18vh,200px) var(--pad) 48px;overflow:hidden;border-top:1px solid var(--line)}
+.has-gl .contact > *:not(.contact-glow):not(.contact-quote){max-width:min(60%,900px)}
 .contact-glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.18),transparent 60%);left:50%;top:30%;transform:translate(-50%,-50%);pointer-events:none}
 .contact .kicker{position:relative}
 .cta-big{position:relative;display:block;font-size:clamp(56px,11vw,190px);font-weight:900;letter-spacing:-.055em;line-height:.92}
@@ -200,6 +213,9 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 .viewer-bar button{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px}
 
 @media (max-width:900px){
+  .has-gl .manifesto > *,.has-gl .contact > *:not(.contact-glow):not(.contact-quote){max-width:none}
+  .has-gl .manifesto .big-text{margin-top:46vh}
+  .has-gl .contact .kicker{margin-top:46vh}
   nav{display:none}
   .scroll-cue{display:none}
   .hero-meta{gap:24px}
@@ -248,6 +264,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   <div class="loader-word" data-en="Fahad Almalki, HR &amp; OD" data-ar="فهد المالكي، موارد بشرية وتطوير تنظيمي">Fahad Almalki, HR &amp; OD</div>
   <div class="loader-bar" id="loaderBar"></div>
 </div>
+<canvas id="gl" aria-hidden="true"></canvas>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
@@ -266,7 +283,6 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 
 <main id="top">
 <section class="hero" id="hero">
-  <canvas id="net" aria-hidden="true"></canvas>
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-inner">
     <h1 class="hero-name" id="heroName">
@@ -306,12 +322,15 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   </div>
 </section>
 
-<div class="numbers">
+<section class="data-scene" id="numbers">
+  <div class="head"><div class="kicker" data-en="By the numbers" data-ar="بالأرقام">By the numbers</div></div>
+  <div class="numbers">
   <div class="num"><b data-count="14128">14,128</b><span data-en="Lines of code in Horizon ERP" data-ar="سطر كود في نظام Horizon ERP">Lines of code in Horizon ERP</span></div>
   <div class="num"><b data-count="210" data-suffix="h">210h</b><span data-en="Development hours invested" data-ar="ساعة تطوير مستثمرة">Development hours invested</span></div>
   <div class="num"><b data-count="210" data-suffix="+">210+</b><span data-en="Employees engaged through events I organized across 3 regions" data-ar="موظف في 3 مناطق شاركوا في فعاليات نظّمتها">Employees engaged through events I organized across 3 regions</span></div>
   <div class="num"><b data-count="10" data-suffix="+">10+</b><span data-en="Certifications in HR, AI &amp; Data" data-ar="شهادة في HR والذكاء الاصطناعي">Certifications in HR, AI &amp; Data</span></div>
-</div>
+  </div>
+</section>
 
 <section class="work" id="work">
   <div class="work-head">
@@ -478,6 +497,8 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
+<script>window.__pState={progress:0,alpha:1};</script>
+<script type="module" src="vendor/scene.min.js"></script>
 <script>
 (function(){
   var html=document.documentElement;
@@ -516,49 +537,12 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
     return el.querySelectorAll('.w');
   }
 
-  /* hero canvas: an organization as a living network of people */
-  var cv=document.getElementById('net'), ctx=cv.getContext('2d'), W,H,DPR=Math.min(devicePixelRatio||1,2);
-  var nodes=[], mouse={x:-9999,y:-9999}, heroVisible=true;
-  function sizeNet(){
-    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n=Math.round(Math.min(110,Math.max(40,W*H/14000)));
-    nodes=[];
-    for(var i=0;i<n;i++){
-      var hub=Math.random()<.1;
-      nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:hub?2.6:1.3,hub:hub,c:Math.random()<.5?'96,165,250':'167,139,250'});
-    }
-  }
-  function drawNet(){
-    ctx.clearRect(0,0,W,H);
-    var L=nodes.length, D=150;
-    for(var i=0;i<L;i++){
-      var a=nodes[i];
-      a.x+=a.vx;a.y+=a.vy;
-      if(a.x<0||a.x>W)a.vx*=-1; if(a.y<0||a.y>H)a.vy*=-1;
-      var dx=a.x-mouse.x, dy=a.y-mouse.y, dm=Math.sqrt(dx*dx+dy*dy);
-      if(dm<200&&dm>0){ a.x+=dx/dm*.6; a.y+=dy/dm*.6;
-        ctx.strokeStyle='rgba('+a.c+','+(0.55*(1-dm/200))+')';ctx.lineWidth=1;
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke(); }
-      for(var j=i+1;j<L;j++){
-        var b=nodes[j],ex=a.x-b.x,ey=a.y-b.y,d=ex*ex+ey*ey;
-        if(d<D*D){ d=Math.sqrt(d); ctx.strokeStyle='rgba(140,150,230,'+(0.28*(1-d/D))+')';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke(); }
-      }
-    }
-    for(var k=0;k<L;k++){var p=nodes[k];
-      ctx.fillStyle='rgba('+p.c+','+(p.hub?.95:.6)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
-      if(p.hub){ctx.strokeStyle='rgba('+p.c+',.25)';ctx.beginPath();ctx.arc(p.x,p.y,7,0,6.283);ctx.stroke();}
-    }
-  }
-  sizeNet(); drawNet();
-  addEventListener('resize',sizeNet);
-  addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
-  document.addEventListener('pointerleave',function(){mouse.x=mouse.y=-9999});
-  if(!reduce){ (function loop(){ if(heroVisible) drawNet(); requestAnimationFrame(loop) })(); }
-
+  var heroVisible=true;
   var loader=document.getElementById('loader');
-  if(reduce||!window.gsap||!window.Lenis){ loader.remove(); document.getElementById('cursor').remove(); document.getElementById('cursorRing').remove(); return; }
+  if(reduce||!window.gsap||!window.Lenis){ window.__pState.progress=1; loader.remove(); document.getElementById('cursor').remove(); document.getElementById('cursorRing').remove(); return; }
 
   gsap.registerPlugin(ScrollTrigger);
+  var P=window.__pState={progress:0,alpha:1};
 
   var lenis=new Lenis({lerp:.09});
   window.__lenis=lenis;
@@ -580,10 +564,10 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
     .to(c1,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.35')
     .to(c2,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.95')
     .to('.hero-row .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7')
-    .add(function(){loader.remove();lenis.start()});
+    .to(P,{progress:1,duration:2.6,ease:'power3.inOut'},'-=1.6')
+    .add(function(){loader.remove();lenis.start()},'-=1.4');
 
   gsap.to('.hero-inner',{yPercent:-18,opacity:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-  ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom top',onToggle:function(s){heroVisible=s.isActive}});
 
   /* marquee: always moving, speeds up with scroll */
   var mq=document.getElementById('marquee');
@@ -643,6 +627,18 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   } else {
     document.getElementById('cursor').remove(); document.getElementById('cursorRing').remove();
   }
+  /* particles morph with the story: name -> people network -> data -> work -> reach out */
+  function morph(trigger,from,to,start,end,alpha){
+    var v={progress:to};
+    if(alpha!==undefined) v.alpha=alpha;
+    gsap.fromTo(P,{progress:from},Object.assign(v,{ease:'none',immediateRender:false,scrollTrigger:{trigger:trigger,start:start||'top 85%',end:end||'top 15%',scrub:1}}));
+  }
+  morph('#approach',1,2);
+  morph('#numbers',2,3);
+  morph('#work',3,4,'top 85%','top top',0.45);
+  gsap.fromTo(P,{alpha:.45},{alpha:.18,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#experience',start:'top 80%',end:'top 20%',scrub:1}});
+  gsap.fromTo(P,{progress:4,alpha:.18},{progress:5,alpha:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 95%',end:'top 10%',scrub:1}});
+
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
 
