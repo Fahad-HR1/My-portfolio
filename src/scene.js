@@ -169,7 +169,7 @@ const material = new ShaderMaterial({
     uMouse: { value: new Vector3(99, 99, 0) }, uSize: { value: small() ? 3.0 : 3.1 },
     uPR: { value: renderer.getPixelRatio() }, uSpan: { value: 10 },
     uC2: { value: new Vector3() }, uC5: { value: new Vector3() },
-    uA: { value: new Color('#60a5fa') }, uB: { value: new Color('#a78bfa') }
+    uA: { value: new Color('#b07f3c') }, uB: { value: new Color('#f3dfb3') }
   },
   vertexShader: /* glsl */`
     attribute vec3 p0; attribute vec3 p1; attribute vec3 p2; attribute vec3 p3; attribute vec3 p4; attribute vec3 p5;

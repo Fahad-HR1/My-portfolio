@@ -9,19 +9,19 @@
 <meta property="og:description" content="I search for the solution, and if I can't find one, I build it.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://fahad-hr.vercel.app/">
-<meta name="theme-color" content="#07070d">
+<meta name="theme-color" content="#06080f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07070d;
-  --bg2:#0d0d18;
-  --text:#eef0f8;
-  --dim:#8a8fa8;
+  --bg:#06080f;
+  --bg2:#0b101c;
+  --text:#f4f1ea;
+  --dim:#8f95a3;
   --line:rgba(238,240,248,.1);
-  --blue:#60a5fa;
-  --violet:#a78bfa;
+  --blue:#c9a063;
+  --violet:#f1dcae;
   --grad:linear-gradient(100deg,var(--blue),var(--violet));
   --font:"Inter","Tajawal",system-ui,sans-serif;
   --pad:clamp(20px,5vw,72px);
@@ -70,7 +70,7 @@ main,header{position:relative;z-index:2}
 header{position:fixed}
 .has-gl .hero-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .has-gl .hero-glow{opacity:.6}
-.hero-glow{position:absolute;width:70vw;height:70vw;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(96,165,250,.13),rgba(167,139,250,.06) 40%,transparent 65%);pointer-events:none}
+.hero-glow{position:absolute;width:70vw;height:70vw;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,160,99,.13),rgba(214,178,122,.06) 40%,transparent 65%);pointer-events:none}
 .hero-inner{position:absolute;inset:auto var(--pad) clamp(40px,8vh,96px) var(--pad);pointer-events:none}
 .hero-inner a{pointer-events:auto}
 .hero-name{font-size:clamp(64px,15.5vw,250px);font-weight:900;line-height:.86;letter-spacing:-.055em}
@@ -102,7 +102,7 @@ html[lang="ar"] .marquee-track{letter-spacing:0}
 .has-gl .manifesto .pr:nth-child(n+3){border-top:1px solid var(--line)}
 .data-scene{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(100px,14vh,160px)}
 .data-scene .head{padding:0 var(--pad)}
-.data-scene .numbers{background:linear-gradient(transparent,rgba(7,7,13,.85) 40%)}
+.data-scene .numbers{background:linear-gradient(transparent,rgba(6,8,15,.85) 40%)}
 .kicker{font-size:14px;color:var(--blue);margin-bottom:28px;display:flex;align-items:center;gap:12px}
 .kicker::before{content:"";width:28px;height:1px;background:var(--blue)}
 .big-text{font-size:clamp(34px,5.6vw,92px);font-weight:700;line-height:1.08;letter-spacing:-.035em;max-width:16ch}
@@ -135,7 +135,7 @@ html[lang="ar"] .h2{letter-spacing:0;line-height:1.2}
 .panel-media{position:relative;aspect-ratio:16/7.2;overflow:hidden;background:#fff}
 .panel-media > img{position:absolute;top:0;left:0;width:116%;max-width:none;height:100%;object-fit:cover;object-position:left top;will-change:transform}
 .panel-media .chips{position:absolute;top:18px;inset-inline-start:18px;display:flex;gap:8px;z-index:2}
-.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(7,7,13,.78);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(6,8,15,.78);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.14)}
 .chip.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;margin-inline-end:7px;box-shadow:0 0 0 3px rgba(52,211,153,.25);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
 .horizon-media{background:radial-gradient(120% 120% at 20% 0%,#1c3157,#0b1427 60%);display:grid;grid-template-columns:1fr 1.2fr;align-items:center}
@@ -182,8 +182,8 @@ html[lang="ar"] .job h3{letter-spacing:0}
 .tags span:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .cert{display:grid;grid-template-columns:1fr auto;gap:16px;padding:18px 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
 .cert:last-child{border-bottom:1px solid var(--line)}
-.cert::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(96,165,250,.12),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1)}
-html[dir="rtl"] .cert::before{transform-origin:right;background:linear-gradient(270deg,rgba(96,165,250,.12),transparent)}
+.cert::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,160,99,.12),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+html[dir="rtl"] .cert::before{transform-origin:right;background:linear-gradient(270deg,rgba(201,160,99,.12),transparent)}
 .cert:hover::before{transform:scaleX(1)}
 .cert b{font-weight:600;position:relative}
 .cert small{display:block;color:var(--dim);font-size:14px;font-weight:400}
@@ -191,7 +191,7 @@ html[dir="rtl"] .cert::before{transform-origin:right;background:linear-gradient(
 
 .contact{position:relative;padding:clamp(120px,18vh,200px) var(--pad) 48px;overflow:hidden;border-top:1px solid var(--line)}
 .has-gl .contact > *:not(.contact-glow):not(.contact-quote){max-width:min(60%,900px)}
-.contact-glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.18),transparent 60%);left:50%;top:30%;transform:translate(-50%,-50%);pointer-events:none}
+.contact-glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(214,178,122,.18),transparent 60%);left:50%;top:30%;transform:translate(-50%,-50%);pointer-events:none}
 .contact .kicker{position:relative}
 .cta-big{position:relative;display:block;font-size:clamp(56px,11vw,190px);font-weight:900;letter-spacing:-.055em;line-height:.92}
 html[lang="ar"] .cta-big{letter-spacing:0;line-height:1.25}
@@ -200,7 +200,7 @@ html[lang="ar"] .cta-big{letter-spacing:0;line-height:1.25}
 .contact-row{position:relative;margin-top:64px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .mag{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:18px 30px;font-weight:600;font-size:16px;border:1px solid rgba(255,255,255,.2);transition:background .3s,color .3s,border-color .3s;will-change:transform}
 .mag:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
-.mag.primary{background:var(--grad);border:0;color:#07070d}
+.mag.primary{background:var(--grad);border:0;color:#06080f}
 .mag.primary:hover{background:var(--text)}
 .mag span{pointer-events:none;direction:ltr;unicode-bidi:isolate}
 .contact-quote{position:relative;margin-top:96px;color:var(--dim);font-size:15px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
