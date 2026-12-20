@@ -73,6 +73,11 @@ header{position:fixed}
 .hero-glow{position:absolute;width:70vw;height:70vw;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,160,99,.13),rgba(214,178,122,.06) 40%,transparent 65%);pointer-events:none}
 .hero-inner{position:absolute;inset:auto var(--pad) clamp(40px,8vh,96px) var(--pad);pointer-events:none}
 .hero-inner a{pointer-events:auto}
+.hero-portrait{position:absolute;bottom:0;inset-inline-end:clamp(0px,5vw,90px);height:86%;aspect-ratio:1014/1280;z-index:1;pointer-events:none}
+.hero-portrait::before{content:"";position:absolute;inset:-12% -22% 0 -22%;background:radial-gradient(closest-side,rgba(201,160,99,.28),rgba(201,160,99,.08) 55%,transparent 75%);z-index:-1}
+.hero-portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
+.hero-inner{z-index:2}
+.hero .hero-row{max-width:52%;flex-direction:column;align-items:flex-start;gap:20px}
 .hero-name{font-size:clamp(64px,15.5vw,250px);font-weight:900;line-height:.86;letter-spacing:-.055em}
 html[lang="ar"] .hero-name{letter-spacing:0;line-height:1.15;font-size:clamp(64px,13vw,210px)}
 .hero-name .ln{display:block;overflow:hidden;padding-bottom:.04em}
@@ -213,6 +218,9 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 .viewer-bar button{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px}
 
 @media (max-width:900px){
+  .hero-portrait{height:56%;inset-inline-end:50%;transform:translateX(50%);bottom:24%}
+  html[dir="rtl"] .hero-portrait{transform:translateX(-50%)}
+  .hero .hero-row{max-width:none}
   .has-gl .manifesto > *,.has-gl .contact > *:not(.contact-glow):not(.contact-quote){max-width:none}
   .has-gl .manifesto .big-text{margin-top:46vh}
   .has-gl .contact .kicker{margin-top:46vh}
@@ -284,6 +292,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 <main id="top">
 <section class="hero" id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-portrait" id="portrait" aria-hidden="true"><img src="portrait.webp" alt="" width="1014" height="1280"></div>
   <div class="hero-inner">
     <h1 class="hero-name" id="heroName">
       <span class="ln ln1" data-en="Fahad" data-ar="فهد">Fahad</span>
@@ -555,6 +564,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   var c1=splitChars(document.querySelector('.ln1')), c2=splitChars(document.querySelector('.ln2'));
   gsap.set([c1,c2],{yPercent:115});
   gsap.set('.hero-row .rv,.scroll-cue,header',{autoAlpha:0,y:20});
+  gsap.set('#portrait',{autoAlpha:0,y:60});
   lenis.stop();
   var count={v:0}, cnt=document.getElementById('loaderCount');
   gsap.timeline()
@@ -565,8 +575,10 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
     .to(c2,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.95')
     .to('.hero-row .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7')
     .to(P,{progress:1,duration:2.6,ease:'power3.inOut'},'-=1.6')
+    .to('#portrait',{autoAlpha:1,y:0,duration:1.6,ease:'power3.out'},'-=2.2')
     .add(function(){loader.remove();lenis.start()},'-=1.4');
 
+  gsap.to('#portrait',{yPercent:12,opacity:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 30%',scrub:true}});
   gsap.to('.hero-inner',{yPercent:-18,opacity:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
   /* marquee: always moving, speeds up with scroll */

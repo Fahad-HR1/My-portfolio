@@ -63,14 +63,15 @@ function nameShape(n) {
   const data = g.getImageData(0, 0, W, H).data;
   const pts = [];
   for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (data[(y * W + x) * 4 + 3] > 128) pts.push(x, y);
-  const targetW = w * (small() ? 0.9 : 0.78);
+  const targetW = w * (small() ? 0.9 : 0.5);
   const s = targetW / W;
-  const yOff = small() ? h * 0.12 : h * 0.1;
+  const yOff = small() ? h * 0.36 : h * 0.12;
+  const xOff = small() ? 0 : (RTL ? 1 : -1) * w * 0.2;
   const a = new Float32Array(n * 3);
   const cnt = pts.length / 2;
   for (let i = 0; i < n; i++) {
     const k = (Math.random() * cnt) | 0;
-    a.set([(pts[k * 2] - W / 2) * s + rand(-0.02, 0.02), -(pts[k * 2 + 1] - H / 2) * s + yOff + rand(-0.02, 0.02), rand(-0.25, 0.25)], i * 3);
+    a.set([(pts[k * 2] - W / 2) * s + xOff + rand(-0.02, 0.02), -(pts[k * 2 + 1] - H / 2) * s + yOff + rand(-0.02, 0.02), rand(-0.25, 0.25)], i * 3);
   }
   return a;
 }
