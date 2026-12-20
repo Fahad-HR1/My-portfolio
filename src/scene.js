@@ -288,7 +288,7 @@ fontReady.then(() => {
     u.uProg.value = state.progress;
     u.uAlpha.value = state.alpha;
     mouse.lerp(target, 0.12);
-    rx += (ndc.y * 0.12 - rx) * 0.05; ry += (ndc.x * 0.22 - ry) * 0.05;
+    rx += (ndc.y * 0.05 - rx) * 0.05; ry += (ndc.x * 0.07 - ry) * 0.05;
     points.rotation.x = -rx; points.rotation.y = ry;
     if (state.alpha > 0.01) renderer.render(scene, camera);
     else renderer.clear();
