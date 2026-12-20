@@ -77,7 +77,6 @@ header{position:fixed}
 .hero-portrait::before{content:"";position:absolute;inset:-12% -22% 0 -22%;background:radial-gradient(closest-side,rgba(201,160,99,.28),rgba(201,160,99,.08) 55%,transparent 75%);z-index:-1}
 .hero-portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
 .hero-inner{z-index:2}
-.hero .hero-row{max-width:52%;flex-direction:column;align-items:flex-start;gap:20px}
 .hero-name{font-size:clamp(64px,15.5vw,250px);font-weight:900;line-height:.86;letter-spacing:-.055em}
 html[lang="ar"] .hero-name{letter-spacing:0;line-height:1.15;font-size:clamp(64px,13vw,210px)}
 .hero-name .ln{display:block;overflow:hidden;padding-bottom:.04em}
@@ -194,15 +193,21 @@ html[dir="rtl"] .cert::before{transform-origin:right;background:linear-gradient(
 .cert small{display:block;color:var(--dim);font-size:14px;font-weight:400}
 .cert time{color:var(--dim);font-size:14px;position:relative;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-.contact{position:relative;padding:clamp(120px,18vh,200px) var(--pad) 48px;overflow:hidden;border-top:1px solid var(--line)}
-.has-gl .contact > *:not(.contact-glow):not(.contact-quote){max-width:min(60%,900px)}
+.contact{position:relative;padding:0 var(--pad) 48px;overflow:hidden;background:linear-gradient(var(--bg),#020203 30vh)}
+.closing-stage{position:relative;height:100vh;min-height:560px;margin:0 calc(var(--pad)*-1);display:flex;align-items:center}
+.closing-img{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent)}
+.closing-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.closing-line{position:relative;margin-inline-start:var(--pad);white-space:nowrap;font-size:clamp(22px,2.55vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.12}
+html[lang="ar"] .closing-line{letter-spacing:0;line-height:1.5}
+.closing-line .ln{display:block}
+.closing-line .ln2{margin-top:.5em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .contact-glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(214,178,122,.18),transparent 60%);left:50%;top:30%;transform:translate(-50%,-50%);pointer-events:none}
 .contact .kicker{position:relative}
 .cta-big{position:relative;display:block;font-size:clamp(56px,11vw,190px);font-weight:900;letter-spacing:-.055em;line-height:.92}
 html[lang="ar"] .cta-big{letter-spacing:0;line-height:1.25}
 .cta-big .ln{display:block}
 .cta-big .ln2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.contact-row{position:relative;margin-top:64px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.contact-row{position:relative;margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .mag{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:18px 30px;font-weight:600;font-size:16px;border:1px solid rgba(255,255,255,.2);transition:background .3s,color .3s,border-color .3s;will-change:transform}
 .mag:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .mag.primary{background:var(--grad);border:0;color:#06080f}
@@ -221,9 +226,12 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   .hero-portrait{height:56%;inset-inline-end:50%;transform:translateX(50%);bottom:24%}
   html[dir="rtl"] .hero-portrait{transform:translateX(-50%)}
   .hero .hero-row{max-width:none}
-  .has-gl .manifesto > *,.has-gl .contact > *:not(.contact-glow):not(.contact-quote){max-width:none}
+  .has-gl .manifesto > *{max-width:none}
   .has-gl .manifesto .big-text{margin-top:46vh}
-  .has-gl .contact .kicker{margin-top:46vh}
+  .closing-stage{height:auto;min-height:0;display:block}
+  .closing-img{position:relative;inset:auto;height:62vh}
+  .closing-img img{object-position:50% 35%}
+  .closing-line{white-space:normal;margin:8px var(--pad) 0;font-size:clamp(26px,7vw,40px)}
   nav{display:none}
   .scroll-cue{display:none}
   .hero-meta{gap:24px}
@@ -292,7 +300,6 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 <main id="top">
 <section class="hero" id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-portrait" id="portrait" aria-hidden="true"><img src="portrait.webp" alt="" width="1014" height="1280"></div>
   <div class="hero-inner">
     <h1 class="hero-name" id="heroName">
       <span class="ln ln1" data-en="Fahad" data-ar="فهد">Fahad</span>
@@ -482,9 +489,11 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 </section>
 
 <section class="contact" id="contact">
-  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="closing-stage" id="closing">
+    <div class="closing-img" id="closingImg" aria-hidden="true"><img src="closing-scene.jpg" alt="" width="1808" height="1016" loading="lazy"></div>
+    <h2 class="closing-line" id="ctaBig"><span class="ln" data-en="I see the organization as it is." data-ar="أرى المنظمة كما هي،">I see the organization as it is.</span><span class="ln ln2" data-en="I build it as it should be." data-ar="وأبنيها كما يجب أن تكون.">I build it as it should be.</span></h2>
+  </div>
   <div class="kicker" data-en="Open to opportunities in HR and OD" data-ar="متاح لفرص الموارد البشرية والتطوير التنظيمي">Open to opportunities in HR and OD</div>
-  <h2 class="cta-big" id="ctaBig"><span class="ln" data-en="Let's build" data-ar="لنبني معاً">Let's build</span><span class="ln ln2" data-en="something real." data-ar="ما يُحدث فرقاً.">something real.</span></h2>
   <div class="contact-row">
     <a class="mag primary" href="mailto:aafahad171@gmail.com"><span>aafahad171@gmail.com</span></a>
     <a class="mag" href="tel:+966565351223"><span>+966 565 351 223</span></a>
@@ -620,7 +629,12 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   gsap.to('#tlFill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#timeline',start:'top 70%',end:'bottom 70%',scrub:true}});
   gsap.utils.toArray('.job').forEach(function(j){gsap.from(j,{x:RTL?-40:40,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:j,start:'top 85%'}})});
 
-  gsap.from('#ctaBig .ln',{yPercent:60,autoAlpha:0,duration:1.2,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'#ctaBig',start:'top 85%'}});
+  gsap.set('#closingImg',{autoAlpha:0});
+  gsap.timeline({scrollTrigger:{trigger:'#closing',start:'top 45%'}})
+    .to('#closingImg',{autoAlpha:.7,duration:.06}).to('#closingImg',{autoAlpha:.12,duration:.09})
+    .to('#closingImg',{autoAlpha:.9,duration:.05}).to('#closingImg',{autoAlpha:.3,duration:.12})
+    .to('#closingImg',{autoAlpha:1,duration:.7,ease:'power2.out'})
+    .from('#ctaBig .ln',{y:30,autoAlpha:0,duration:1.2,ease:'expo.out',stagger:.5},'-=.2');
   gsap.from('.contact-row .mag',{y:30,autoAlpha:0,duration:.9,ease:'power3.out',stagger:.07,scrollTrigger:{trigger:'.contact-row',start:'top 95%'}});
 
   if(fine){
@@ -649,7 +663,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   morph('#numbers',2,3);
   morph('#work',3,4,'top 85%','top top',0.45);
   gsap.fromTo(P,{alpha:.45},{alpha:.18,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#experience',start:'top 80%',end:'top 20%',scrub:1}});
-  gsap.fromTo(P,{progress:4,alpha:.18},{progress:5,alpha:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 95%',end:'top 10%',scrub:1}});
+  gsap.fromTo(P,{alpha:.18},{alpha:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 95%',end:'top 40%',scrub:1}});
 
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
