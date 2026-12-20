@@ -68,7 +68,6 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 main,header{position:relative;z-index:2}
 header{position:fixed}
-.has-gl .hero-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .has-gl .hero-glow{opacity:.6}
 .hero-glow{position:absolute;width:70vw;height:70vw;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,160,99,.13),rgba(214,178,122,.06) 40%,transparent 65%);pointer-events:none}
 .hero-inner{position:absolute;inset:auto var(--pad) clamp(40px,8vh,96px) var(--pad);pointer-events:none}
@@ -77,6 +76,13 @@ header{position:fixed}
 .hero-portrait::before{content:"";position:absolute;inset:-12% -22% 0 -22%;background:radial-gradient(closest-side,rgba(201,160,99,.28),rgba(201,160,99,.08) 55%,transparent 75%);z-index:-1}
 .hero-portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
 .hero-inner{z-index:2}
+.journey{position:absolute;inset:0;width:100%;height:100%;display:block;background:#caa27a url(journey/a/000.webp) center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(6,8,15,.38),transparent 22%,transparent 52%,rgba(6,8,15,.62) 88%,var(--bg))}
+.hero .hero-name{color:#fff;text-shadow:0 6px 60px rgba(40,20,0,.45)}
+.hero .hero-name .ln2 .ch,.hero .hero-name .ln2:not(:has(.ch)){background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
+.hero .hero-tag em{color:rgba(255,255,255,.72)}
+.hero .hero-meta{color:rgba(255,255,255,.75)}
+.hero .hero-glow{display:none}
 .hero-name{font-size:clamp(64px,15.5vw,250px);font-weight:900;line-height:.86;letter-spacing:-.055em}
 html[lang="ar"] .hero-name{letter-spacing:0;line-height:1.15;font-size:clamp(64px,13vw,210px)}
 .hero-name .ln{display:block;overflow:hidden;padding-bottom:.04em}
@@ -300,6 +306,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 <main id="top">
 <section class="hero" id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="journey" id="journey" width="1280" height="720" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <h1 class="hero-name" id="heroName">
       <span class="ln ln1" data-en="Fahad" data-ar="فهد">Fahad</span>
@@ -573,7 +580,6 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
   var c1=splitChars(document.querySelector('.ln1')), c2=splitChars(document.querySelector('.ln2'));
   gsap.set([c1,c2],{yPercent:115});
   gsap.set('.hero-row .rv,.scroll-cue,header',{autoAlpha:0,y:20});
-  gsap.set('#portrait',{autoAlpha:0,y:60});
   lenis.stop();
   var count={v:0}, cnt=document.getElementById('loaderCount');
   gsap.timeline()
@@ -583,12 +589,24 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
     .to(c1,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.35')
     .to(c2,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.95')
     .to('.hero-row .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7')
-    .to(P,{progress:1,duration:2.6,ease:'power3.inOut'},'-=1.6')
-    .to('#portrait',{autoAlpha:1,y:0,duration:1.6,ease:'power3.out'},'-=2.2')
     .add(function(){loader.remove();lenis.start()},'-=1.4');
 
-  gsap.to('#portrait',{yPercent:12,opacity:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 30%',scrub:true}});
-  gsap.to('.hero-inner',{yPercent:-18,opacity:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  /* journey: the descent through the clouds is a frame sequence driven by scroll */
+  P.alpha=0; P.progress=1;
+  (function(){
+    var cv=document.getElementById('journey'), cx=cv.getContext('2d'), N=96, imgs=[], cur=-1, want=0;
+    function draw(i){
+      for(var k=i;k>=0;k--){ if(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth){ if(k!==cur){cx.drawImage(imgs[k],0,0,cv.width,cv.height);cur=k} return; } }
+    }
+    for(var i=0;i<N;i++){(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(i<=want)draw(want)};im.src='journey/a/'+('00'+i).slice(-3)+'.webp';imgs[i]=im})(i)}
+    cv.style.objectFit='cover';
+    var st={f:0};
+    var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=260%',pin:true,scrub:.6}});
+    tl.to(st,{f:N-1,ease:'none',duration:1,onUpdate:function(){want=Math.round(st.f);draw(want)}},0)
+      .to('#heroName',{yPercent:-30,autoAlpha:0,ease:'none',duration:.22},.04)
+      .fromTo('.hero-row',{autoAlpha:1},{autoAlpha:0,ease:'none',duration:.12,immediateRender:false},.04)
+      .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.16,immediateRender:false},.74);
+  })();
 
   /* marquee: always moving, speeds up with scroll */
   var mq=document.getElementById('marquee');
@@ -659,7 +677,7 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
     if(alpha!==undefined) v.alpha=alpha;
     gsap.fromTo(P,{progress:from},Object.assign(v,{ease:'none',immediateRender:false,scrollTrigger:{trigger:trigger,start:start||'top 85%',end:end||'top 15%',scrub:1}}));
   }
-  morph('#approach',1,2);
+  gsap.fromTo(P,{progress:1,alpha:0},{progress:2,alpha:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#approach',start:'top 85%',end:'top 15%',scrub:1}});
   morph('#numbers',2,3);
   morph('#work',3,4,'top 85%','top top',0.45);
   gsap.fromTo(P,{alpha:.45},{alpha:.18,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#experience',start:'top 80%',end:'top 20%',scrub:1}});
