@@ -75,33 +75,58 @@ function nameShape(n) {
   return a;
 }
 
-function sphere(n) {
-  const { w } = viewSize();
-  const R = small() ? 2.1 : 2.7;
-  const cx = small() ? 0 : (RTL ? -1 : 1) * w * 0.24;
-  const cy = small() ? 1.2 : 0;
-  const a = new Float32Array(n * 3);
-  const ga = Math.PI * (3 - Math.sqrt(5));
-  // 70% on the surface (people), 30% along arcs between hubs (links)
-  const hubs = Array.from({ length: 18 }, () => {
-    const v = new Vector3(rand(-1, 1), rand(-1, 1), rand(-1, 1)).normalize().multiplyScalar(R);
-    return v;
-  });
+// draw on a 2D canvas, then scatter particles on the painted pixels
+function sample(n, W, H, draw, worldW, cx, cy, depth) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round';
+  draw(g, W, H);
+  const d = g.getImageData(0, 0, W, H).data, pts = [];
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 100) pts.push(x, y);
+  const s = worldW / W, cnt = pts.length / 2, a = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
-    let x, y, z;
-    if (i < n * 0.7) {
-      const yy = 1 - (i / (n * 0.7 - 1)) * 2, r = Math.sqrt(1 - yy * yy), th = ga * i;
-      x = Math.cos(th) * r * R; y = yy * R; z = Math.sin(th) * r * R;
-    } else {
-      const A = hubs[(Math.random() * hubs.length) | 0], B = hubs[(Math.random() * hubs.length) | 0];
-      const t = Math.random();
-      const v = new Vector3().lerpVectors(A, B, t);
-      v.normalize().multiplyScalar(R * (1 + 0.25 * Math.sin(t * Math.PI)));
-      x = v.x; y = v.y; z = v.z;
-    }
-    a.set([x + cx, y + cy, z], i * 3);
+    const k = (Math.random() * cnt) | 0;
+    a.set([(pts[k * 2] - W / 2) * s + cx + rand(-0.015, 0.015), -(pts[k * 2 + 1] - H / 2) * s + cy + rand(-0.015, 0.015), rand(-depth, depth)], i * 3);
   }
   return a;
+}
+function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, r); }
+
+// organization chart: one lead, three functions, six teams
+function orgChart(n) {
+  const { w, h } = viewSize();
+  const worldW = small() ? w * 0.9 : Math.min(w * 0.36, 5.6);
+  const cx = small() ? 0 : (RTL ? -1 : 1) * w * 0.27, cy = small() ? h * 0.2 : 0;
+  return sample(n, 1000, 760, (g, W, H) => {
+    const L0 = [[500, 90]], L1 = [[180, 360], [500, 360], [820, 360]];
+    const L2 = [[90, 640], [270, 640], [410, 640], [590, 640], [730, 640], [910, 640]];
+    g.lineWidth = 7;
+    const link = (p, kids) => { const my = (p[1] + kids[0][1]) / 2; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0], my);
+      kids.forEach(k => { g.moveTo(p[0], my); g.lineTo(k[0], my); g.lineTo(k[0], k[1]); }); g.stroke(); };
+    link(L0[0], L1); L1.forEach((p, i) => link(p, [L2[i * 2], L2[i * 2 + 1]]));
+    const box = (p, bw, bh) => { g.clearRect(p[0] - bw / 2, p[1] - bh / 2, bw, bh); rr(g, p[0], p[1], bw, bh, 22); g.lineWidth = 9; g.stroke();
+      g.beginPath(); g.arc(p[0] - bw / 2 + bh / 2, p[1], bh * 0.2, 0, 7); g.fill();
+      g.lineWidth = 8; g.beginPath(); g.moveTo(p[0] - bw / 2 + bh * 0.95, p[1] - bh * 0.12); g.lineTo(p[0] + bw / 2 - 24, p[1] - bh * 0.12);
+      g.moveTo(p[0] - bw / 2 + bh * 0.95, p[1] + bh * 0.16); g.lineTo(p[0] + bw * 0.12, p[1] + bh * 0.16); g.stroke(); };
+    L0.forEach(p => box(p, 300, 120)); L1.forEach(p => box(p, 250, 104)); L2.forEach(p => box(p, 150, 84));
+  }, worldW, cx, cy, 0.12);
+}
+
+// people: a team standing together
+function people(n) {
+  const { w, h } = viewSize();
+  const worldW = small() ? w * 0.8 : Math.min(w * 0.27, 4.2);
+  const cx = small() ? 0 : (RTL ? -1 : 1) * w * 0.32, cy = small() ? h * 0.24 : h * 0.2;
+  return sample(n, 1000, 700, (g, W, H) => {
+    const person = (x, y, s) => { g.beginPath(); g.arc(x, y, 46 * s, 0, 7); g.fill();
+      g.beginPath(); g.moveTo(x - 92 * s, y + 250 * s); g.bezierCurveTo(x - 92 * s, y + 60 * s, x + 92 * s, y + 60 * s, x + 92 * s, y + 250 * s); g.closePath(); g.fill(); };
+    [[140, 330, .8], [860, 330, .8]].forEach(p => person(...p));
+    g.globalCompositeOperation = 'destination-out'; [[310, 290, 1.06], [690, 290, 1.06]].forEach(p => person(p[0], p[1], p[2] * 1.12));
+    g.globalCompositeOperation = 'source-over'; [[310, 290, 1], [690, 290, 1]].forEach(p => person(...p));
+    g.globalCompositeOperation = 'destination-out'; person(500, 240, 1.38);
+    g.globalCompositeOperation = 'source-over'; person(500, 240, 1.25);
+    g.lineWidth = 5; g.beginPath(); g.arc(500, 300, 430, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
+    [[115, 110], [300, 0], [500, -40], [700, 0], [885, 110]].forEach(p => { g.beginPath(); g.arc(p[0], p[1] + 75, 12, 0, 7); g.fill(); });
+  }, worldW, cx, cy, 0.15);
 }
 
 function bars(n) {
@@ -143,23 +168,6 @@ function wave(n) {
   return a;
 }
 
-function galaxy(n) {
-  const { w } = viewSize();
-  const cx = small() ? 0 : (RTL ? -1 : 1) * w * 0.26;
-  const a = new Float32Array(n * 3);
-  const arms = 3, R = small() ? 2.6 : 3.4;
-  const tilt = 1.05;
-  for (let i = 0; i < n; i++) {
-    const r = Math.pow(Math.random(), 1.6) * R;
-    const arm = (i % arms) / arms * Math.PI * 2;
-    const ang = arm + r * 1.4 + rand(-0.35, 0.35) * (1.2 - r / R);
-    let x = Math.cos(ang) * r, z = Math.sin(ang) * r, y = rand(-0.12, 0.12) * (1.4 - r / R);
-    const yy = y * Math.cos(tilt) - z * Math.sin(tilt), zz = y * Math.sin(tilt) + z * Math.cos(tilt);
-    a.set([x + cx, yy + 0.2, zz], i * 3);
-  }
-  return a;
-}
-
 /* ---------- geometry + material ---------- */
 const geo = new BufferGeometry();
 const material = new ShaderMaterial({
@@ -183,8 +191,8 @@ const material = new ShaderMaterial({
       return c + vec3(cs*q.x + sn*q.z, q.y, -sn*q.x + cs*q.z);
     }
     vec3 shapeAt(float i){
-      if(i<0.5) return p0; if(i<1.5) return p1; if(i<2.5) return rotY(p2, uC2, uTime*0.18);
-      if(i<3.5) return p3; if(i<4.5) return p4; return rotY(p5, uC5, uTime*0.12);
+      if(i<0.5) return p0; if(i<1.5) return p1; if(i<2.5) return rotY(p2, uC2, sin(uTime*0.4)*0.22);
+      if(i<3.5) return p3; if(i<4.5) return p4; return rotY(p5, uC5, sin(uTime*0.35)*0.2);
     }
     void main(){
       float f = clamp(uProg, 0., 5.);
@@ -234,11 +242,11 @@ function build() {
   for (let i = 0; i < N; i++) r[i] = Math.random();
   geo.setAttribute('position', new BufferAttribute(new Float32Array(N * 3), 3));
   geo.setAttribute('rnd', new BufferAttribute(r, 1));
-  [scatter, nameShape, sphere, bars, wave, galaxy].forEach((fn, i) => geo.setAttribute('p' + i, new BufferAttribute(fn(N), 3)));
+  [scatter, nameShape, orgChart, bars, wave, people].forEach((fn, i) => geo.setAttribute('p' + i, new BufferAttribute(fn(N), 3)));
   material.uniforms.uSpan.value = viewSize().w;
   const { w } = viewSize();
-  material.uniforms.uC2.value.set(small() ? 0 : (RTL ? -1 : 1) * w * 0.24, small() ? 1.2 : 0, 0);
-  material.uniforms.uC5.value.set(small() ? 0 : (RTL ? -1 : 1) * w * 0.26, 0.2, 0);
+  material.uniforms.uC2.value.set(small() ? 0 : (RTL ? -1 : 1) * w * 0.27, 0, 0);
+  material.uniforms.uC5.value.set(small() ? 0 : (RTL ? -1 : 1) * w * 0.32, 0, 0);
 }
 
 function resize() {
