@@ -776,13 +776,12 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
   gsap.registerPlugin(ScrollTrigger);
   var P=window.__pState={progress:0,alpha:1};
 
-  var lenis=new Lenis({lerp:.07,wheelMultiplier:.8,touchMultiplier:1.1,virtualScroll:function(d){
-    /* speed range: slow input still moves at a minimum pace, fast flicks are capped so scenes never blur or skip */
+  var lenis=new Lenis({lerp:.08,wheelMultiplier:1,touchMultiplier:1.2,virtualScroll:function(d){
+    /* speed ceiling: input is free and natural, but the page never runs more than ~1.3 screens/sec ahead, so every scene stays readable */
     var v=d.deltaY; if(!v) return;
-    var mn=d.event.type.indexOf('touch')>-1?3:8, mx=d.event.type.indexOf('touch')>-1?45:70;
-    var a=Math.min(Math.max(Math.abs(v),mn),mx); d.deltaY=v<0?-a:a;
-    var gap=lenis.targetScroll-lenis.animatedScroll, cap=innerHeight*.55;
+    var gap=lenis.targetScroll-lenis.animatedScroll, cap=innerHeight*.28;
     if((v>0&&gap>cap)||(v<0&&gap<-cap)) return false;
+    if(v>0&&gap+v>cap) d.deltaY=Math.max(0,cap-gap); else if(v<0&&gap+v<-cap) d.deltaY=Math.min(0,-cap-gap);
   }});
   window.__lenis=lenis;
   lenis.on('scroll',ScrollTrigger.update);
