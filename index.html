@@ -865,7 +865,7 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
   });
 
   /* the ticker parks under the header while the 'how I think' card is being read, so its motion stays in view */
-  ScrollTrigger.create({trigger:'.marquee',start:function(){return 'top '+(innerWidth>900?112:76)+'px'},endTrigger:'#approach',end:'bottom 38%',pin:true,pinSpacing:false,invalidateOnRefresh:true});
+  ScrollTrigger.create({trigger:'.marquee',start:function(){return 'top '+(innerWidth>900?112:76)+'px'},endTrigger:'#numbers',end:function(){return 'bottom '+(innerWidth>900?178:130)+'px'},pin:true,pinSpacing:false,invalidateOnRefresh:true});
   /* manifesto: words light up as you read */
   var words=splitWords(document.getElementById('bigText'));
   gsap.to(words,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#bigText',start:'top 80%',end:'bottom 40%',scrub:true}});
@@ -894,10 +894,11 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
   gsap.to('#tlFill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#timeline',start:'top 70%',end:'bottom 70%',scrub:true}});
   gsap.utils.toArray('.job').forEach(function(j){gsap.from(j,{x:RTL?-40:40,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:j,start:'top 85%'}})});
 
-  gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top top',end:'+=110%',pin:true,scrub:.5}})
-    .fromTo('#ctaBig',{y:function(){return innerHeight*.62},autoAlpha:0},{y:0,autoAlpha:1,ease:'power2.out',duration:.55},0)
-    .fromTo('.contact-foot',{y:24,autoAlpha:0},{y:0,autoAlpha:1,ease:'none',duration:.25},.6)
-    .to({}, {duration:.15});
+  /* closing: the scene is pinned; the line rises slowly on its own clock (not tied to scroll speed), then the contact row follows */
+  ScrollTrigger.create({trigger:'#contact',start:'top top',end:'+=110%',pin:true});
+  gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 12%',toggleActions:'play none none reverse'}})
+    .fromTo('#ctaBig',{y:function(){return innerHeight*.2},autoAlpha:0,filter:'blur(8px)'},{y:0,autoAlpha:1,filter:'blur(0px)',ease:'power2.out',duration:3.4},.5)
+    .fromTo('.contact-foot',{y:20,autoAlpha:0},{y:0,autoAlpha:1,ease:'power2.out',duration:1.6},3);
 
   if(fine){
     var cur=document.getElementById('cursor'), ring=document.getElementById('cursorRing');
@@ -957,9 +958,9 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
        has clearly been read and pushed up to mid-screen by the visitor's own scrolling. Scrolling back up returns to rest0 (card in place). */
     function bottomAt(el,f){el=typeof el==='string'?document.querySelector(el):el;if(!el)return 0;var q=el.getBoundingClientRect();return q.top+lenis.animatedScroll+q.height-vh*f}
     R.forEach(function(r){
-      if(r[2]==='#work'&&wp){r[0]=Math.max(0,centre('#numbers'));r[3]=bottomAt('#numbers',.42);r[1]=wp.start}
-      if(r[2]==='#experience'){if(wp){r[0]=wp.end;var pn=document.querySelectorAll('.panel');r[3]=pn.length?Math.max(wp.end+vh*.2,bottomAt(pn[pn.length-1],.42)):wp.end+vh*.35}r[1]=topOf('#experience')-Math.max(vh*.15,128)}
-      if(r[2]==='#contact'){var cs=document.querySelectorAll('.split>div');if(cs.length){var c=cs[cs.length-1];r[0]=bottomAt(c,.86);r[3]=bottomAt(c,.46)}}
+      if(r[2]==='#work'&&wp){r[0]=Math.max(0,centre('#numbers'));r[3]=bottomAt('#numbers',.5);r[1]=wp.start}
+      if(r[2]==='#experience'){if(wp){r[0]=wp.end;var pn=document.querySelectorAll('.panel');r[3]=pn.length?Math.max(wp.end+vh*.2,bottomAt(pn[pn.length-1],.5)):wp.end+vh*.35}r[1]=topOf('#experience')-Math.max(vh*.15,128)}
+      if(r[2]==='#contact'){var cs=document.querySelectorAll('.split>div');if(cs.length){var c=cs[cs.length-1];r[0]=bottomAt(c,.86);r[3]=bottomAt(c,.6)}}
       if(r[3]!==undefined)r[3]=Math.min(r[1]-vh*.15,Math.max(r[0],r[3]));
     });
     SNAP.shots=R.filter(function(r){return r[1]-r[0]>vh*.2}).sort(function(x,y){return x[0]-y[0]});
@@ -971,11 +972,11 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
     SNAP.shots.forEach(function(q){if(y>(q[3]===undefined?q[0]:q[3])+8&&y<q[1]-8)r=q});
     if(!r) return;
     var t=(SNAP.dir||1)>0?r[1]:r[0], moving=Math.abs(lenis.velocity)>1.5;
-    var dur=Math.min(7,Math.max(1.4,Math.abs(t-y)/(innerHeight*.3)));
+    var dur=Math.min(5.6,Math.max(1.2,Math.abs(t-y)/(innerHeight*.39)));
     SNAP.busy=true;
     lenis.scrollTo(t,{duration:dur,easing:moving?function(x){return Math.sin(x*Math.PI/2)}:function(x){return -(Math.cos(Math.PI*x)-1)/2},onComplete:function(){SNAP.busy=false}});
   }
-  gsap.ticker.add(function(){ if(SNAP.busy||SNAP.touching||!SNAP.last) return; if(performance.now()-SNAP.last>300){SNAP.last=0;settle()} });
+  gsap.ticker.add(function(){ if(SNAP.busy||SNAP.touching||!SNAP.last) return; if(performance.now()-SNAP.last>220){SNAP.last=0;settle()} });
   addEventListener('touchstart',function(){SNAP.touching=true;SNAP.busy=false},{passive:true});
   addEventListener('touchend',function(){SNAP.touching=false;SNAP.last=performance.now()},{passive:true});
   addEventListener('load',function(){ScrollTrigger.refresh()});
