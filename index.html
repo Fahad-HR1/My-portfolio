@@ -870,7 +870,7 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
   document.querySelectorAll('[data-count]').forEach(function(el){
     var end=+el.dataset.count, suf=el.dataset.suffix||'', o={v:0};
     el.textContent='0'+suf;
-    gsap.to(o,{v:end,duration:2,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:function(){el.textContent=Math.round(o.v).toLocaleString('en-US')+suf}});
+    gsap.to(o,{v:end,duration:2,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',end:'bottom 10%',toggleActions:'restart none restart none'},onUpdate:function(){el.textContent=Math.round(o.v).toLocaleString('en-US')+suf}});
   });
 
   /* projects: pinned, scroll moves them sideways */
