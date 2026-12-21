@@ -472,6 +472,14 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
 .manifesto{margin-top:30vh}
 @media (min-width:901px){.split>div:first-child{margin-left:auto;margin-right:0}.split>div:last-child{margin-right:auto;margin-left:0}}
 @media (min-width:901px){#experience{margin-left:var(--pad);margin-right:auto}}
+.hero .hero-meta{flex-direction:column;gap:10px}
+.hero .hero-meta div+div::before{content:none}
+.hero .hero-meta .hm-role b{letter-spacing:.06em}
+html[lang="en"] .hero .hero-meta .hm-role b{text-transform:uppercase;letter-spacing:.32em;font-size:.92em;font-weight:300;padding-inline-start:.32em}
+.hero .hero-meta .hm-tags{gap:0;font-family:Alexandria,system-ui,sans-serif;font-weight:300;font-size:.8em;letter-spacing:.22em;color:rgba(255,255,255,.7)}
+.hero .hero-meta .hm-tags span+span::before{content:"·";margin:0 .75em;color:rgba(240,217,168,.85)}
+.hero .hero-name .ln.rise{clip-path:inset(-60% -15% -12% -15%)}
+.hero .hero-name .ln.rise .ch{display:inline-block;will-change:transform,filter,opacity}
 @property --mp{syntax:'<percentage>';inherits:false;initial-value:100%}
 .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 47%,transparent 53%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 47%,transparent 53%,transparent 100%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:calc(100% - var(--mp)) 0;mask-position:calc(100% - var(--mp)) 0;will-change:filter,opacity}
 html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(270deg,#000 0%,#000 47%,transparent 53%,transparent 100%);mask-image:linear-gradient(270deg,#000 0%,#000 47%,transparent 53%,transparent 100%);-webkit-mask-position:var(--mp) 0;mask-position:var(--mp) 0}
@@ -511,8 +519,8 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
       <span class="ln ln2" data-en="Almalki" data-ar="المــالكي">Almalki</span>
     </h1>
     <div class="hero-meta rv">
-  <div><b data-en="HR &amp; Organizational Development" data-ar="موارد بشرية وتطوير تنظيمي">HR &amp; Organizational Development</b></div>
-  <div><b data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</b></div>
+  <div class="hm-role"><b data-en="Human Resources" data-ar="الموارد البشرية">Human Resources</b></div>
+  <div class="hm-tags" dir="ltr"><span>OD</span><span>CM</span><span>PM</span><span>TA</span><span>AI</span></div>
     </div>
     <div class="hero-row">
       <p class="hero-tag rv" data-en="I search for the solution <em>and if I can't find one I build it</em>" data-ar="أبحث عن الحل <em>وإن لم أجده أصنعه</em>">I search for the solution <em>and if I can't find one I build it</em></p>
@@ -797,19 +805,18 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
     .to('.hero .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7')
     .add(function(){loader.remove();lenis.start()},'-=1.4');
 
-  /* name: writes itself slowly (ف -> ي), holds 3s, un-writes back (ي -> ف), loops */
+  /* name loop: words rise out of a soft line from below and sharpen, hold, then drift up and dissolve slowly; never vanish at once */
   function nameLoop(){
     if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    var L=gsap.utils.toArray('.hero .hero-name .ln');
-    L.forEach(function(el){el.classList.add('sweep')});
-    var l1=L[0], l2=L[1];
+    var L=gsap.utils.toArray('.hero .hero-name .ln'); L.forEach(function(el){el.classList.add('rise')});
+    var C=gsap.utils.toArray('.hero .hero-name .ch');
+    gsap.set(C,{yPercent:0});
     gsap.timeline({repeat:-1,delay:3.4})
-      .to({},{duration:3})
-      .to(l2,{'--mp':'0%',duration:2.2,ease:'sine.inOut'})
-      .to(l1,{'--mp':'0%',duration:1.8,ease:'sine.inOut'},'-=.15')
-      .to({},{duration:.9})
-      .to(l1,{'--mp':'100%',duration:2.4,ease:'sine.inOut'})
-      .to(l2,{'--mp':'100%',duration:2.9,ease:'sine.inOut'},'-=.15');
+      .to({},{duration:4.5})
+      .to(C,{y:'-0.35em',opacity:0,filter:'blur(10px)',duration:2.2,ease:'power2.inOut',stagger:{each:RTL?.22:.06}})
+      .set(C,{y:'0.9em',filter:'blur(12px)'})
+      .to({},{duration:.8})
+      .to(C,{y:0,opacity:1,filter:'blur(0px)',duration:2.4,ease:'expo.out',stagger:{each:RTL?.3:.08}});
   }
   nameLoop();
 
