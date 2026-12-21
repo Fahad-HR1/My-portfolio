@@ -478,8 +478,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
 html[lang="en"] .hero .hero-meta .hm-role b{text-transform:uppercase;letter-spacing:.32em;font-size:.92em;font-weight:300;padding-inline-start:.32em}
 .hero .hero-meta .hm-tags{gap:0;font-family:Alexandria,system-ui,sans-serif;font-weight:300;font-size:.8em;letter-spacing:.22em;color:rgba(255,255,255,.7)}
 .hero .hero-meta .hm-tags span+span::before{content:"·";margin:0 .75em;color:rgba(240,217,168,.85)}
-.hero .hero-name .ln .ch{display:inline-block;will-change:transform,filter,opacity;color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(100deg,rgba(240,236,242,.72) 0%,rgba(240,236,242,.72) 16%,rgba(255,222,186,.92) 27%,rgba(240,236,242,.72) 40%,rgba(240,236,242,.72) 60%,rgba(255,214,176,.9) 71%,rgba(240,236,242,.72) 83%,rgba(240,236,242,.72) 100%);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;text-shadow:none}
-.hero .hero-name .ln,.hero .hero-name .ln1,.hero .hero-name .ln2{animation:none;filter:drop-shadow(0 0 22px rgba(255,255,255,.22)) drop-shadow(0 2px 40px rgba(60,40,30,.18))}
+.hero .hero-name .ln .ch{display:inline-block;will-change:transform,filter,opacity}
 @property --mp{syntax:'<percentage>';inherits:false;initial-value:100%}
 .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 47%,transparent 53%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 47%,transparent 53%,transparent 100%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:calc(100% - var(--mp)) 0;mask-position:calc(100% - var(--mp)) 0;will-change:filter,opacity}
 html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(270deg,#000 0%,#000 47%,transparent 53%,transparent 100%);mask-image:linear-gradient(270deg,#000 0%,#000 47%,transparent 53%,transparent 100%);-webkit-mask-position:var(--mp) 0;mask-position:var(--mp) 0}
@@ -520,7 +519,7 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
     </h1>
     <div class="hero-meta rv">
   <div class="hm-role"><b data-en="Human Resources" data-ar="الموارد البشرية">Human Resources</b></div>
-  <div class="hm-tags" dir="ltr"><span>OD</span><span>PM</span><span>L&amp;D</span><span>TA</span><span>CM</span><span>PA</span><span>HRIS</span></div>
+  <div class="hm-tags" dir="ltr"><span>OD</span><span>PM</span><span>TA</span><span>CM</span><span>PA</span><span>HRIS</span></div>
     </div>
     <div class="hero-row">
       <p class="hero-tag rv" data-en="I search for the solution <em>and if I can't find one I build it</em>" data-ar="أبحث عن الحل <em>وإن لم أجده أصنعه</em>">I search for the solution <em>and if I can't find one I build it</em></p>
@@ -779,9 +778,9 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
   var lenis=new Lenis({lerp:.075,wheelMultiplier:.9,touchMultiplier:1.1,virtualScroll:function(d){
     /* speed range (narrowed): every input moves at least a calm minimum and never faster than a set maximum */
     var v=d.deltaY; if(!v) return;
-    var t=d.event.type.indexOf('touch')>-1, mn=t?5:22, mx=t?32:52;
+    var t=d.event.type.indexOf('touch')>-1, mn=t?7:28, mx=t?24:42;
     var a=Math.min(Math.max(Math.abs(v),mn),mx); d.deltaY=v<0?-a:a;
-    var gap=lenis.targetScroll-lenis.animatedScroll, cap=innerHeight*.32;
+    var gap=lenis.targetScroll-lenis.animatedScroll, cap=innerHeight*.24;
     if((v>0&&gap>cap)||(v<0&&gap<-cap)) return false;
   }});
   window.__lenis=lenis;
@@ -809,9 +808,6 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
   function nameLoop(){
     if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     var C=gsap.utils.toArray('.hero .hero-name .ch');
-    /* one continuous, fixed sunlight gradient across the whole name, like light resting on the clouds */
-    function sun(){var h=document.getElementById('heroName').getBoundingClientRect();C.forEach(function(c){var r=c.offsetParent?c:null;var b=c.getBoundingClientRect();c.style.backgroundSize=h.width+'px 100%';c.style.backgroundPosition=(h.left-b.left+(parseFloat(getComputedStyle(c).transform.split(',')[4])||0))+'px 0'})}
-    sun(); addEventListener('resize',sun); document.fonts&&document.fonts.ready.then(sun);
     gsap.timeline({repeat:-1,delay:3.4})
       .to({},{duration:5})
       .to(C,{y:'0.45em',opacity:0,filter:'blur(10px)',duration:3,ease:'sine.inOut',stagger:{each:RTL?.35:.08}})
