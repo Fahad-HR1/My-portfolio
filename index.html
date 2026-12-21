@@ -416,7 +416,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
 html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
 @keyframes mist{from{filter:blur(22px);opacity:0}to{filter:blur(0);opacity:1}}
 .hero .hero-meta{justify-content:center;border-top:0;padding-top:0;margin-top:10px;font-size:clamp(13px,1.05vw,16px)}
-.hero .hero-row{top:44%;max-width:min(42vw,620px)}
+.hero .hero-row{top:40%;max-width:min(48vw,760px)}
 .hero .hero-tag{font-size:clamp(28px,3.1vw,54px);font-weight:300;line-height:1.55}
 .marquee{margin:-24vh 0 0;position:relative;z-index:6;padding:12px 0;white-space:nowrap;direction:ltr;overflow:hidden;background:linear-gradient(rgba(24,17,8,.5),rgba(24,17,8,.36));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-block:1px solid rgba(240,210,150,.85);box-shadow:0 0 14px rgba(240,200,120,.55),0 0 54px rgba(240,200,120,.22),inset 0 0 20px rgba(240,200,120,.12)}
 .marquee-track{display:inline-flex;flex-wrap:nowrap;justify-content:flex-start;gap:0;font-size:15px!important;font-weight:400!important}
@@ -491,7 +491,7 @@ header nav a:hover{opacity:1;color:#fff}
 header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 @media (max-width:900px){header .head-end{padding:6px;gap:0}}
 .hero .hero-row::before{content:none}
-.hero .hero-tag{display:inline-block;font-size:clamp(20px,2.3vw,38px);line-height:1.6;padding:20px 30px;border:1px solid rgba(240,210,150,.7);border-radius:16px;background:rgba(9,11,19,.2);box-shadow:0 0 12px rgba(240,200,120,.42),0 0 46px rgba(240,200,120,.16),inset 0 0 16px rgba(240,200,120,.08);text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.hero .hero-tag{display:inline-block;font-size:clamp(28px,3.1vw,54px);line-height:1.55;padding:26px 40px;border:1px solid rgba(240,210,150,.7);border-radius:16px;background:rgba(9,11,19,.2);box-shadow:0 0 12px rgba(240,200,120,.42),0 0 46px rgba(240,200,120,.16),inset 0 0 16px rgba(240,200,120,.08);text-shadow:0 2px 30px rgba(0,0,0,.6)}
 @media (max-width:900px){.hero .hero-tag{padding:14px 18px;font-size:clamp(18px,5.2vw,26px)}.hero .hero-row{left:16px;right:16px;max-width:none;text-align:center}}
 </style>
 </head>
@@ -864,6 +864,8 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
     mq.style.transform='translate3d('+mx+'px,0,0)';
   });
 
+  /* the ticker parks under the header while the 'how I think' card is being read, so its motion stays in view */
+  ScrollTrigger.create({trigger:'.marquee',start:function(){return 'top '+(innerWidth>900?112:76)+'px'},endTrigger:'#approach',end:'bottom 38%',pin:true,pinSpacing:false,invalidateOnRefresh:true});
   /* manifesto: words light up as you read */
   var words=splitWords(document.getElementById('bigText'));
   gsap.to(words,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#bigText',start:'top 80%',end:'bottom 40%',scrub:true}});
@@ -951,10 +953,14 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
     function topOf(sel){var el=document.querySelector(sel);return el?el.getBoundingClientRect().top+lenis.animatedScroll:0}
     function centre(sel){var el=typeof sel==='string'?document.querySelector(sel):sel;if(!el)return 0;var r=el.getBoundingClientRect();return r.top+lenis.animatedScroll+Math.min(r.height,vh*.9)/2-vh/2+(r.height>vh*.9?r.height-vh*.9:0)}
     var wp=null; ScrollTrigger.getAll().forEach(function(t){if(t.vars&&t.vars.trigger==='#work'&&t.vars.pin)wp=t});
+    /* r = [rest0, end, trigger, zoneStart]: automatic movement only begins past zoneStart, i.e. once the card before the shot
+       has clearly been read and pushed up to mid-screen by the visitor's own scrolling. Scrolling back up returns to rest0 (card in place). */
+    function bottomAt(el,f){el=typeof el==='string'?document.querySelector(el):el;if(!el)return 0;var q=el.getBoundingClientRect();return q.top+lenis.animatedScroll+q.height-vh*f}
     R.forEach(function(r){
-      if(r[2]==='#work'&&wp){r[0]=Math.min(r[0],Math.max(0,centre('#numbers')));r[1]=wp.start}
-      if(r[2]==='#experience'){if(wp)r[0]=wp.end;r[1]=topOf('#experience')-Math.max(vh*.15,128)}
-      if(r[2]==='#contact'){var cs=document.querySelectorAll('.split>div');if(cs.length){var cr=cs[cs.length-1].getBoundingClientRect();/* never start while the certificates are still being read: only once the whole card has been seen */ r[0]=Math.min(r[1]-vh*.25,Math.max(r[0],cr.top+lenis.animatedScroll+cr.height-vh*.86))}}
+      if(r[2]==='#work'&&wp){r[0]=Math.max(0,centre('#numbers'));r[3]=bottomAt('#numbers',.42);r[1]=wp.start}
+      if(r[2]==='#experience'){if(wp){r[0]=wp.end;var pn=document.querySelectorAll('.panel');r[3]=pn.length?Math.max(wp.end+vh*.2,bottomAt(pn[pn.length-1],.42)):wp.end+vh*.35}r[1]=topOf('#experience')-Math.max(vh*.15,128)}
+      if(r[2]==='#contact'){var cs=document.querySelectorAll('.split>div');if(cs.length){var c=cs[cs.length-1];r[0]=bottomAt(c,.86);r[3]=bottomAt(c,.46)}}
+      if(r[3]!==undefined)r[3]=Math.min(r[1]-vh*.15,Math.max(r[0],r[3]));
     });
     SNAP.shots=R.filter(function(r){return r[1]-r[0]>vh*.2}).sort(function(x,y){return x[0]-y[0]});
     window.__snap=SNAP;
@@ -962,10 +968,10 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
   ScrollTrigger.addEventListener('refresh',buildShots);
   function settle(){
     var y=lenis.animatedScroll, r=null;
-    SNAP.shots.forEach(function(q){if(y>q[0]+8&&y<q[1]-8)r=q});
+    SNAP.shots.forEach(function(q){if(y>(q[3]===undefined?q[0]:q[3])+8&&y<q[1]-8)r=q});
     if(!r) return;
     var t=(SNAP.dir||1)>0?r[1]:r[0], moving=Math.abs(lenis.velocity)>1.5;
-    var dur=Math.min(4.6,Math.max(1,Math.abs(t-y)/(innerHeight*.48)));
+    var dur=Math.min(7,Math.max(1.4,Math.abs(t-y)/(innerHeight*.3)));
     SNAP.busy=true;
     lenis.scrollTo(t,{duration:dur,easing:moving?function(x){return Math.sin(x*Math.PI/2)}:function(x){return -(Math.cos(Math.PI*x)-1)/2},onComplete:function(){SNAP.busy=false}});
   }
