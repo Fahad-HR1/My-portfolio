@@ -896,9 +896,9 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 
   /* closing: the scene is pinned; the line rises slowly on its own clock (not tied to scroll speed), then the contact row follows */
   ScrollTrigger.create({trigger:'#contact',start:'top top',end:'+=110%',pin:true});
-  gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 12%',toggleActions:'play none none reverse'}})
-    .fromTo('#ctaBig',{y:function(){return innerHeight*.2},autoAlpha:0,filter:'blur(8px)'},{y:0,autoAlpha:1,filter:'blur(0px)',ease:'power2.out',duration:3.4},.5)
-    .fromTo('.contact-foot',{y:20,autoAlpha:0},{y:0,autoAlpha:1,ease:'power2.out',duration:1.6},3);
+  gsap.timeline({scrollTrigger:{start:function(){return ScrollTrigger.maxScroll(window)-innerHeight*.28},end:'max',invalidateOnRefresh:true,toggleActions:'play none none reverse'}})
+    .fromTo('#ctaBig',{y:function(){return innerHeight*.62},autoAlpha:0},{y:0,autoAlpha:1,ease:'power2.out',duration:3.6},.2)
+    .fromTo('.contact-foot',{y:20,autoAlpha:0},{y:0,autoAlpha:1,ease:'power2.out',duration:1.6},3.2);
 
   if(fine){
     var cur=document.getElementById('cursor'), ring=document.getElementById('cursorRing');
@@ -949,7 +949,7 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
       else if(v.trigger==='#contact'&&v.pin){cTop=[a,b]}
       else if(typeof v.start==='string'&&/top 1[5-9]\d%/.test(v.start)){R.push([a,b,v.trigger])}
     });
-    if(cTop){R.forEach(function(r){if(r[2]==='#contact'){R.push([r[1],max])}})}
+    if(cTop){R.forEach(function(r){if(r[2]==='#contact'){r[1]=max}})} /* door shot runs straight through into the office: no stop at the closed door */
     /* a shot starts and ends on a resting frame: previous card in place -> next card in place */
     function topOf(sel){var el=document.querySelector(sel);return el?el.getBoundingClientRect().top+lenis.animatedScroll:0}
     function centre(sel){var el=typeof sel==='string'?document.querySelector(sel):sel;if(!el)return 0;var r=el.getBoundingClientRect();return r.top+lenis.animatedScroll+Math.min(r.height,vh*.9)/2-vh/2+(r.height>vh*.9?r.height-vh*.9:0)}
