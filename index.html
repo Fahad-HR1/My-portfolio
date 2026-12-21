@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#06080f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700&family=Reem+Kufi:wght@500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#06080f;
@@ -23,7 +23,7 @@
   --blue:#c9a063;
   --violet:#f1dcae;
   --grad:linear-gradient(100deg,var(--blue),var(--violet));
-  --font:"Alexandria",system-ui,sans-serif;
+  --font:"IBM Plex Sans Arabic",system-ui,sans-serif;
   --pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -370,17 +370,17 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
 
 /* ---- round 4: his 10 notes ---- */
 .hero-inner{align-items:flex-start;justify-content:flex-end;text-align:start;padding:0 var(--pad) 11vh}
-.hero .hero-name,html[lang="ar"] .hero .hero-name,html[lang="en"] .hero .hero-name{font-family:"Reem Kufi","Alexandria",sans-serif;font-weight:500;font-size:clamp(40px,5.4vw,92px);line-height:1.25;letter-spacing:0;text-transform:none;padding:0;justify-content:flex-start;gap:.3em;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.hero .hero-name,html[lang="ar"] .hero .hero-name,html[lang="en"] .hero .hero-name{font-weight:500;font-size:clamp(40px,5.4vw,92px);line-height:1.25;letter-spacing:0;text-transform:none;padding:0;justify-content:flex-start;gap:.3em;text-shadow:0 2px 40px rgba(0,0,0,.35)}
 .hero .hero-name .ln2 .ch,.hero .hero-name .ln2:not(:has(.ch)){background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#f0d9a8}
 .hero .hero-meta{margin-top:16px;padding-top:14px;border-top:1px solid rgba(240,217,168,.7);justify-content:flex-start;font-size:clamp(12.5px,1vw,15px)}
 .hero .hero-row{position:absolute;inset:auto;top:38%;right:var(--pad);left:auto;bottom:auto;padding:0;display:block;max-width:min(38vw,520px);text-align:start}
-.hero .hero-tag{font-family:"IBM Plex Sans Arabic","Alexandria",sans-serif;font-size:clamp(24px,2.6vw,44px);font-weight:300;font-style:normal;line-height:1.65;max-width:none;text-shadow:0 2px 18px rgba(0,0,0,.7),0 0 50px rgba(0,0,0,.5)}
+.hero .hero-tag{font-size:clamp(24px,2.6vw,44px);font-weight:300;font-style:normal;line-height:1.65;max-width:none;text-shadow:0 2px 18px rgba(0,0,0,.7),0 0 50px rgba(0,0,0,.5)}
 .hero .hero-tag em{display:block;color:#f0d9a8}
 .hero .hero-tag{font-weight:400}
 .hero .hero-row::before{content:"";position:absolute;inset:-60px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(6,8,15,.5),transparent)}
 .scroll-cue{display:none}
 .marquee{border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin:34vh var(--pad) 0;white-space:normal;direction:inherit;overflow:visible;position:relative;z-index:1}
-.marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0;transform:none!important;font-size:13.5px!important;font-weight:400!important;letter-spacing:0}
+.marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0;font-size:13.5px!important;font-weight:400!important;letter-spacing:0}
 .marquee-track span,.marquee-track span:nth-child(even){display:inline-flex;gap:0;padding:9px 18px;border-radius:999px;color:#fff;-webkit-text-stroke:0;background:rgba(9,11,19,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(240,217,168,.45)}
 .marquee-track span::after{display:none}
 .manifesto{margin-top:34vh}
@@ -395,7 +395,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
 .contact{height:100vh;min-height:560px;padding:0;margin-top:60vh}
 .contact::before{height:46vh}
 .closing-stage{position:absolute;inset:0;height:auto;margin:0;padding:0;display:block}
-.closing-line,html[dir="rtl"] .closing-line{position:absolute;top:30%;left:var(--pad);right:auto;margin:0;text-align:start;font-family:"IBM Plex Sans Arabic","Alexandria",sans-serif;font-weight:300;font-size:clamp(22px,2.5vw,42px);line-height:1.7}
+.closing-line,html[dir="rtl"] .closing-line{position:absolute;top:30%;left:var(--pad);right:auto;margin:0;text-align:start;font-weight:300;font-size:clamp(22px,2.5vw,42px);line-height:1.7}
 .contact-foot{position:absolute;inset:auto var(--pad) 22px var(--pad)}
 .contact .kicker{font-size:12px;margin-bottom:0}
 .contact-row{margin-top:12px;gap:10px}
@@ -409,6 +409,26 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   .closing-line,html[dir="rtl"] .closing-line{top:9%;left:16px;right:16px;white-space:normal;font-size:clamp(18px,5.2vw,26px)}
   .contact-foot{inset:auto 16px 14px 16px}
 }
+/* ---- round 5 ---- */
+.hero-inner{align-items:center;justify-content:center;text-align:center;padding:0 var(--pad) 6vh}
+.hero .hero-name,html[lang="ar"] .hero .hero-name,html[lang="en"] .hero .hero-name{font-weight:300;font-size:clamp(52px,7.6vw,132px);line-height:1.2;justify-content:center}
+.hero .hero-name .ln{overflow:visible;animation:mist 2.8s cubic-bezier(.2,.7,.2,1) .5s both}
+html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
+@keyframes mist{from{filter:blur(22px);opacity:0}to{filter:blur(0);opacity:1}}
+.hero .hero-meta{justify-content:center;border-top:0;padding-top:0;margin-top:10px;font-size:clamp(13px,1.05vw,16px)}
+.hero .hero-row{top:44%;max-width:min(42vw,620px)}
+.hero .hero-tag{font-size:clamp(28px,3.1vw,54px);font-weight:300;line-height:1.55}
+.marquee{margin:34vh 0 0;padding:12px 0;white-space:nowrap;direction:ltr;overflow:hidden;background:linear-gradient(rgba(24,17,8,.5),rgba(24,17,8,.36));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-block:1px solid rgba(240,210,150,.85);box-shadow:0 0 14px rgba(240,200,120,.55),0 0 54px rgba(240,200,120,.22),inset 0 0 20px rgba(240,200,120,.12)}
+.marquee-track{display:inline-flex;flex-wrap:nowrap;justify-content:flex-start;gap:0;font-size:15px!important;font-weight:400!important}
+.marquee-track span,.marquee-track span:nth-child(even){display:inline-flex;align-items:center;gap:0;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#f6e7c4;text-shadow:0 0 12px rgba(240,200,120,.6)}
+.marquee-track span::after{display:block;content:"";width:5px;height:5px;margin:0 30px;border-radius:0;transform:rotate(45deg);background:#f0d296;box-shadow:0 0 10px #f0c878}
+.data-scene{width:min(660px,calc(100% - var(--pad)*2));padding:34px 40px;background:rgba(9,11,19,.62)}
+.numbers{gap:34px 44px}
+.num b{font-size:clamp(46px,4.8vw,80px);font-weight:400}
+.num span{font-size:15px;color:rgba(255,255,255,.92);margin-top:10px}
+.closing-line,html[dir="rtl"] .closing-line{font-weight:300;padding:22px 32px;border:1px solid rgba(240,210,150,.7);border-radius:16px;background:rgba(9,11,19,.2);box-shadow:0 0 12px rgba(240,200,120,.42),0 0 46px rgba(240,200,120,.16),inset 0 0 16px rgba(240,200,120,.08)}
+@media (max-width:900px){.hero .hero-row{top:34%;max-width:74vw}.closing-line,html[dir="rtl"] .closing-line{padding:14px 18px}.data-scene{padding:24px 22px}}
+@media (prefers-reduced-motion:reduce){.hero .hero-name .ln{animation:none}}
 @media (prefers-reduced-motion:reduce){.panel{animation:none}}
 
 @media (prefers-reduced-motion:reduce){
@@ -455,7 +475,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   <div><b data-en="Jeddah" data-ar="جدة">Jeddah</b><span data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</span></div>
     </div>
     <div class="hero-row">
-      <p class="hero-tag rv" data-en="I search for the solution, <em>and if I can't find one, I build it.</em>" data-ar="أبحث عن الحل، <em>وإن لم أجده أصنعه.</em>">I search for the solution, <em>and if I can't find one, I build it.</em></p>
+      <p class="hero-tag rv" data-en="I search for the solution <em>and if I can't find one I build it</em>" data-ar="أبحث عن الحل <em>وإن لم أجده أصنعه</em>">I search for the solution <em>and if I can't find one I build it</em></p>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span data-en="Scroll" data-ar="انزل">Scroll</span><i></i></div>
@@ -636,7 +656,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
 <section class="contact" id="contact">
   <div class="closing-stage" id="closing">
     <div class="closing-img" id="closingImg" aria-hidden="true"><img src="journey/office.jpg" alt="" width="1840" height="1028" loading="lazy"></div>
-    <h2 class="closing-line" id="ctaBig"><span class="ln" data-en="I see the organization as it is." data-ar="أرى المنظمة كما هي،">I see the organization as it is.</span><span class="ln ln2" data-en="I build it as it should be." data-ar="وأبنيها كما يجب أن تكون.">I build it as it should be.</span></h2>
+    <h2 class="closing-line" id="ctaBig"><span class="ln" data-en="I see the organization as it is" data-ar="أرى المنظمة كما هي">I see the organization as it is</span><span class="ln ln2" data-en="I build it as it should be" data-ar="وأبنيها كما يجب أن تكون">I build it as it should be</span></h2>
   </div>
   <div class="contact-foot">
   <div class="kicker" data-en="Open to opportunities in HR and OD" data-ar="متاح لفرص الموارد البشرية والتطوير التنظيمي">Open to opportunities in HR and OD</div>
@@ -753,7 +773,15 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   })();
 
   /* marquee: always moving, speeds up with scroll */
-  gsap.from('#marquee span',{y:24,autoAlpha:0,duration:.9,ease:'power3.out',stagger:.09,scrollTrigger:{trigger:'#marquee',start:'top 88%'}});
+  var mq=document.getElementById('marquee');
+  mq.innerHTML+=mq.innerHTML+mq.innerHTML+mq.innerHTML;
+  var mx=0, boost=0;
+  ScrollTrigger.create({onUpdate:function(s){boost=Math.min(10,Math.abs(s.getVelocity())/260)}});
+  gsap.ticker.add(function(){
+    var q=mq.scrollWidth/4; mx-=(.5+boost); boost*=.93;
+    if(mx<=-q) mx+=q;
+    mq.style.transform='translate3d('+mx+'px,0,0)';
+  });
 
   /* manifesto: words light up as you read */
   var words=splitWords(document.getElementById('bigText'));
