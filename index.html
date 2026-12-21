@@ -472,11 +472,9 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
 .manifesto{margin-top:30vh}
 @media (min-width:901px){.split>div:first-child{margin-left:auto;margin-right:0}.split>div:last-child{margin-right:auto;margin-left:0}}
 @media (min-width:901px){#experience{margin-left:var(--pad);margin-right:auto}}
-.hero .hero-name .ln.typing{position:relative}
-.hero .hero-name .ty-ghost{visibility:hidden}
-.hero .hero-name .ty{position:absolute;top:0;inset-inline-start:0;white-space:nowrap}
-.hero .hero-name .caret{display:inline-block;width:2px;height:.9em;margin-inline-start:.06em;vertical-align:-.08em;background:rgba(240,217,168,.85);box-shadow:0 0 12px rgba(240,217,168,.6);animation:caretBlink 1s steps(1) infinite}
-@keyframes caretBlink{50%{opacity:0}}
+@property --mp{syntax:'<percentage>';inherits:false;initial-value:100%}
+.hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 55%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 55%,transparent 100%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:calc(100% - var(--mp)) 0;mask-position:calc(100% - var(--mp)) 0;will-change:filter,opacity}
+html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(270deg,#000 0%,#000 45%,transparent 55%,transparent 100%);mask-image:linear-gradient(270deg,#000 0%,#000 45%,transparent 55%,transparent 100%);-webkit-mask-position:var(--mp) 0;mask-position:var(--mp) 0}
 </style>
 </head>
 <body>
@@ -770,7 +768,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
   gsap.registerPlugin(ScrollTrigger);
   var P=window.__pState={progress:0,alpha:1};
 
-  var lenis=new Lenis({lerp:.09});
+  var lenis=new Lenis({lerp:.07,wheelMultiplier:.8,touchMultiplier:1.1});
   window.__lenis=lenis;
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(function(t){lenis.raf(t*1000)});
@@ -792,28 +790,20 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
     .to('.hero .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7')
     .add(function(){loader.remove();lenis.start()},'-=1.4');
 
-  /* name types itself, erases, and types again (loop) */
-  function typeName(){
+  /* name: soft light-sweep reveal, holds, dissolves into mist, returns (loop) */
+  function nameLoop(){
     if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    var L=[document.querySelector('.hero .ln1'),document.querySelector('.hero .ln2')].map(function(el){
-      var t=Array.from(el.textContent.trim());
-      el.classList.add('typing'); el.textContent='';
-      var g=document.createElement('span'); g.className='ty-ghost'; g.textContent=t.join('');
-      var ty=document.createElement('span'); ty.className='ty'; ty.textContent=t.join('');
-      el.appendChild(g); el.appendChild(ty);
-      return {t:t,ty:ty,n:t.length};
-    });
-    var caret=document.createElement('i'); caret.className='caret';
-    function show(){L.forEach(function(l){l.ty.textContent=l.t.slice(0,l.n).join('')});
-      var a=L[1].n>0?L[1]:L[0]; a.ty.appendChild(caret)}
-    var total=L[0].t.length+L[1].t.length;
-    function setCount(c){L[0].n=Math.min(c,L[0].t.length);L[1].n=Math.max(0,c-L[0].t.length);show()}
-    var c=total;
-    function erase(){ if(c>0){c--;setCount(c);setTimeout(erase,55)} else setTimeout(type,650) }
-    function type(){ if(c<total){c++;setCount(c);setTimeout(type,c===L[0].t.length?260:115)} else setTimeout(erase,2600) }
-    show(); setTimeout(erase,2200);
+    var L=gsap.utils.toArray('.hero .hero-name .ln');
+    L.forEach(function(el){el.classList.add('sweep')});
+    var tl=gsap.timeline({repeat:-1,delay:3.2});
+    tl.to(L,{opacity:0,filter:'blur(14px)',y:'-0.12em',duration:1.5,ease:'power2.in',stagger:.18})
+      .set(L,{y:'0.1em','--mp':'0%'})
+      .to({},{duration:.7})
+      .to(L,{opacity:1,filter:'blur(0px)',y:0,duration:2.4,ease:'power2.out',stagger:.35})
+      .to(L,{'--mp':'100%',duration:2.8,ease:'power1.inOut',stagger:.35},'<')
+      .to({},{duration:4.2});
   }
-  setTimeout(typeName,3600);
+  nameLoop();
 
   /* journey: the descent through the clouds is a frame sequence driven by scroll */
   P.alpha=0; P.progress=1;
@@ -832,12 +822,12 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
     gsap.set('.hero-row',{autoAlpha:0});
     var heroEl=document.getElementById('hero');
     function cl(x){return x<0?0:x>1?1:x}
-    var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.5)/.1))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.6}});
+    var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.5)/.1))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:1.1}});
     tl.to(st,{f:E.b,ease:'none',duration:1,onUpdate:upd},0)
       .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},.4)
       .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},.54);
     /* atrium -> up to the org-chart floor */
-    gsap.fromTo(st,{f:E.b},{f:E.c,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 185%',end:'top 75%',scrub:.6}});
+    gsap.fromTo(st,{f:E.b},{f:E.c,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 185%',end:'top 75%',scrub:1.1}});
   })();
 
   /* marquee: always moving, speeds up with scroll */
@@ -879,7 +869,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
   gsap.to('#tlFill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#timeline',start:'top 70%',end:'bottom 70%',scrub:true}});
   gsap.utils.toArray('.job').forEach(function(j){gsap.from(j,{x:RTL?-40:40,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:j,start:'top 85%'}})});
 
-  gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top top',end:'+=110%',pin:true,scrub:.6}})
+  gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top top',end:'+=110%',pin:true,scrub:1.1}})
     .fromTo('#ctaBig',{y:function(){return innerHeight*.62},autoAlpha:0},{y:0,autoAlpha:1,ease:'power2.out',duration:.55},0)
     .fromTo('.contact-foot',{y:24,autoAlpha:0},{y:0,autoAlpha:1,ease:'none',duration:.25},.6)
     .to({}, {duration:.15});
@@ -916,12 +906,12 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
   /* real shots between the last stations: org floor -> corridor -> golden door -> office */
   if(window.__jst){
     var J=window.__jst;
-    gsap.fromTo(J.st,{f:J.E.c},{f:J.E.d,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:'top 170%',end:'top 78%',scrub:.6}});
-    gsap.fromTo(J.st,{f:J.E.d},{f:J.E.e,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 175%',end:'top 70%',scrub:.6}});
-    gsap.fromTo('#journey',{'--z':1},{'--z':9,ease:'power2.in',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 70%',end:'top top',scrub:.6}});
+    gsap.fromTo(J.st,{f:J.E.c},{f:J.E.d,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:'top 170%',end:'top 78%',scrub:1.1}});
+    gsap.fromTo(J.st,{f:J.E.d},{f:J.E.e,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 175%',end:'top 70%',scrub:1.1}});
+    gsap.fromTo('#journey',{'--z':1},{'--z':9,ease:'power2.in',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 70%',end:'top top',scrub:1.1}});
   }
   (function(){var o=document.getElementById('wOffice'),n=0;function again(){if(n++<4)setTimeout(function(){o.src='journey/office.jpg?r='+n},800*n)}o.addEventListener('error',again);if(o.complete&&!o.naturalWidth)again()})();
-  gsap.fromTo('#wOffice',{'--z':1.3,opacity:0},{'--z':1,opacity:1,ease:'power1.out',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 28%',end:'top top',scrub:.6}});
+  gsap.fromTo('#wOffice',{'--z':1.3,opacity:0},{'--z':1,opacity:1,ease:'power1.out',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 28%',end:'top top',scrub:1.1}});
 
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
