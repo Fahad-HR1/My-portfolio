@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fahad Almalki | HR & Organizational Development</title>
-<meta name="description" content="Fahad Almalki, HR and Organizational Development specialist in Jeddah. Performance management, KPIs, learning and development, and the Horizon ERP system.">
+<meta name="description" content="Fahad Almalki, HR and Organizational Development specialist. Performance management, KPIs, learning and development, and the Horizon ERP system.">
 <meta property="og:title" content="Fahad Almalki | HR & Organizational Development">
 <meta property="og:description" content="I search for the solution, and if I can't find one, I build it.">
 <meta property="og:type" content="profile">
@@ -465,14 +465,6 @@ html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
 html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
 @media (min-width:901px){.closing-line,html[dir="rtl"] .closing-line{top:18%;font-size:clamp(20px,2.3vw,38px);line-height:1.6;padding:20px 30px}}
 .hero .hero-meta div{gap:.3em}
-/* ---- drifting clouds over the name ---- */
-.hero-clouds{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.hero-clouds img{position:absolute;left:0;width:min(70vw,1000px);height:auto;will-change:transform;animation:drift linear infinite}
-.hero-clouds img:nth-child(1){top:30%;animation-duration:46s;animation-delay:-17s}
-.hero-clouds img:nth-child(2){top:41%;width:min(86vw,1250px);animation-duration:64s;animation-delay:-40s;opacity:.9}
-.hero-clouds img:nth-child(3){top:22%;width:min(58vw,820px);animation-duration:54s;animation-delay:-2s;opacity:.85}
-@keyframes drift{from{transform:translate3d(-105%,0,0)}to{transform:translate3d(100vw,0,0)}}
-@media (prefers-reduced-motion:reduce){.hero-clouds img{animation:none;transform:translate3d(20vw,0,0)}}
 </style>
 </head>
 <body>
@@ -510,13 +502,12 @@ html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
     </h1>
     <div class="hero-meta rv">
   <div><b data-en="HR &amp; Organizational Development" data-ar="موارد بشرية وتطوير تنظيمي">HR &amp; Organizational Development</b><span data-en="Specialist" data-ar="أخصائي">Specialist</span></div>
-  <div><b data-en="Jeddah" data-ar="جدة">Jeddah</b><span data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</span></div>
+  <div><b data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</b></div>
     </div>
     <div class="hero-row">
       <p class="hero-tag rv" data-en="I search for the solution <em>and if I can't find one I build it</em>" data-ar="أبحث عن الحل <em>وإن لم أجده أصنعه</em>">I search for the solution <em>and if I can't find one I build it</em></p>
     </div>
   </div>
-  <div class="hero-clouds" aria-hidden="true"><img src="journey/cloud1.webp" alt=""><img src="journey/cloud2.webp" alt=""><img src="journey/cloud3.webp" alt=""></div>
   <div class="scroll-cue" aria-hidden="true"><span data-en="Scroll" data-ar="انزل">Scroll</span><i></i></div>
 </section>
 
@@ -698,7 +689,7 @@ html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
     <h2 class="closing-line" id="ctaBig"><span class="ln" data-en="I see the organization as it is" data-ar="أرى المنظمة كما هي">I see the organization as it is</span><span class="ln ln2" data-en="I build it as it should be" data-ar="وأبنيها كما يجب أن تكون">I build it as it should be</span></h2>
   </div>
   <div class="contact-foot">
-  <div class="kicker" data-en="Open to opportunities in HR and OD" data-ar="متاح لفرص الموارد البشرية والتطوير التنظيمي">Open to opportunities in HR and OD</div>
+  <div class="kicker" data-en="Open to opportunities" data-ar="متاح للفرص">Open to opportunities</div>
   <div class="contact-row">
     <a class="mag primary" href="mailto:aafahad171@gmail.com"><span>aafahad171@gmail.com</span></a>
     <a class="mag" href="tel:+966565351223"><span>+966 565 351 223</span></a>
@@ -707,7 +698,7 @@ html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
   </div>
   <div class="contact-quote">
     <span data-en="Data is what you see, insight is what you understand." data-ar="البيانات هي ما تراه، والرؤية هي ما تدركه.">Data is what you see, insight is what you understand.</span>
-    <span data-en="Fahad Almalki, Jeddah 2026" data-ar="فهد المالكي، جدة 2026">Fahad Almalki, Jeddah 2026</span>
+    <span data-en="Fahad Almalki 2026" data-ar="فهد المالكي 2026">Fahad Almalki 2026</span>
   </div>
   </div>
 </section>
@@ -804,7 +795,6 @@ html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
     var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.6}});
     tl.to(st,{f:191,ease:'none',duration:1,onUpdate:upd},0)
       .to('#heroName,.hero-meta',{yPercent:-30,autoAlpha:0,ease:'none',duration:.1},.02)
-      .to('.hero-clouds',{autoAlpha:0,ease:'none',duration:.1},.02)
       .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},.4)
       .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},.54)
       .to('#hero',{'--veil':0,ease:'none',duration:.1},.5);
