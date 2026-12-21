@@ -470,6 +470,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
 #heroName,.hero .hero-meta{filter:opacity(var(--ho,1));position:relative;top:var(--hy,0)}
 #experience{margin-top:135vh}
 .manifesto{margin-top:30vh}
+@media (min-width:901px){.split>div:first-child{margin-left:auto;margin-right:0}.split>div:last-child{margin-right:auto;margin-left:0}}
 </style>
 </head>
 <body>
@@ -496,7 +497,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
   </div>
 </header>
 
-<div class="world" id="world" aria-hidden="true"><canvas class="journey" id="journey" width="1280" height="720"></canvas><img id="wGallery" src="journey/gallery.jpg" alt="" loading="lazy"><img id="wOffice" src="journey/office.jpg" alt=""></div>
+<div class="world" id="world" aria-hidden="true"><canvas class="journey" id="journey" width="1280" height="720"></canvas><img id="wOffice" src="journey/office.jpg" alt=""></div>
 <main id="top">
 <section class="hero" id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
@@ -890,7 +891,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
     gsap.fromTo(J.st,{f:J.E.d},{f:J.E.e,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 175%',end:'top 70%',scrub:.6}});
     gsap.fromTo('#journey',{'--z':1},{'--z':9,ease:'power2.in',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 70%',end:'top top',scrub:.6}});
   }
-  gsap.set('#wGallery',{opacity:0});
+  (function(){var o=document.getElementById('wOffice'),n=0;function again(){if(n++<4)setTimeout(function(){o.src='journey/office.jpg?r='+n},800*n)}o.addEventListener('error',again);if(o.complete&&!o.naturalWidth)again()})();
   gsap.fromTo('#wOffice',{'--z':1.3,opacity:0},{'--z':1,opacity:1,ease:'power1.out',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 28%',end:'top top',scrub:.6}});
 
   addEventListener('load',function(){ScrollTrigger.refresh()});
