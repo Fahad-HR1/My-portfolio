@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#06080f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700;800&family=Alexandria:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#06080f;
@@ -379,7 +379,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
 .hero .hero-tag{font-weight:400}
 .hero .hero-row::before{content:"";position:absolute;inset:-60px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(6,8,15,.5),transparent)}
 .scroll-cue{display:none}
-.marquee{border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin:34vh var(--pad) 0;white-space:normal;direction:inherit;overflow:visible;position:relative;z-index:1}
+.marquee{border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin:14vh var(--pad) 0;white-space:normal;direction:inherit;overflow:visible;position:relative;z-index:1}
 .marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0;font-size:13.5px!important;font-weight:400!important;letter-spacing:0}
 .marquee-track span,.marquee-track span:nth-child(even){display:inline-flex;gap:0;padding:9px 18px;border-radius:999px;color:#fff;-webkit-text-stroke:0;background:rgba(9,11,19,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(240,217,168,.45)}
 .marquee-track span::after{display:none}
@@ -465,6 +465,9 @@ html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
 html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
 @media (min-width:901px){.closing-line,html[dir="rtl"] .closing-line{top:18%;font-size:clamp(20px,2.3vw,38px);line-height:1.6;padding:20px 30px}}
 .hero .hero-meta div{gap:.3em}
+html[lang="en"]{--font:"Alexandria",system-ui,sans-serif}
+html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;font-weight:300;font-size:clamp(26px,4.4vw,74px);padding-inline-start:.2em}
+#heroName,.hero .hero-meta{filter:opacity(var(--ho,1));position:relative;top:var(--hy,0)}
 </style>
 </head>
 <body>
@@ -783,24 +786,26 @@ html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
   /* journey: the descent through the clouds is a frame sequence driven by scroll */
   P.alpha=0; P.progress=1;
   (function(){
-    var cv=document.getElementById('journey'), cx=cv.getContext('2d'), N=480, imgs=[], cur=-1, want=0;
+    var cv=document.getElementById('journey'), cx=cv.getContext('2d'), SEG={"a":[0,2,4,5,7,9,11,12,14,15,17,18,20,21,22,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,65,66,67,69,71,72,74,76,77,79,80,81,83,84,85,86,87,88,90,91,92],"b":[0,3,5,7,9,11,13,15,16,18,19,20,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,74,75,76,77,79,80,81,82,84,85,86,87,89,90,92,95],"c":[0,3,5,7,9,11,13,14,16,17,19,20,21,22,23,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,82,83,84,86,88,90,92,95],"d":[0,1,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,40,41,42,44,45,46,48,49,51,52,54,55,57,58,60,61,62,64,65,67,68,70,71,73,74,76,78,79,81,82,83,84,86,87,88,89,90,91,92,93,94,95],"e":[0,2,4,6,7,9,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50,51,52,54,55,57,58]}, FR=[], E={}, imgs=[], cur=-1, want=0;
     function draw(i){
       for(var k=i;k>=0;k--){ if(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth){ if(k!==cur){cx.drawImage(imgs[k],0,0,cv.width,cv.height);cur=k} return; } }
     }
-    for(var i=0;i<N;i++){(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(i<=want)draw(want)};im.src='journey/'+'abcde'[Math.floor(i/96)]+'/'+('00'+(i%96)).slice(-3)+'.webp';imgs[i]=im})(i)}
+    'abcde'.split('').forEach(function(k){SEG[k].forEach(function(n){FR.push('journey/'+k+'/'+('00'+n).slice(-3)+'.webp')});E[k]=FR.length-1});
+    var N=FR.length;
+    for(var i=0;i<N;i++){(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(i<=want)draw(want)};im.src=FR[i];imgs[i]=im})(i)}
     var st={f:0};
     function upd(){want=Math.round(st.f);draw(want)}
-    window.__jst={st:st,upd:upd};
+    window.__jst={st:st,upd:upd,E:E};
     /* clouds -> Jeddah tower -> through the glass -> atrium, one continuous shot */
     gsap.set('.hero-row',{autoAlpha:0});
-    var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.6}});
-    tl.to(st,{f:191,ease:'none',duration:1,onUpdate:upd},0)
-      .to('#heroName,.hero-meta',{yPercent:-30,autoAlpha:0,ease:'none',duration:.1},.02)
+    var heroEl=document.getElementById('hero');
+    function cl(x){return x<0?0:x>1?1:x}
+    var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.5)/.1))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.6}});
+    tl.to(st,{f:E.b,ease:'none',duration:1,onUpdate:upd},0)
       .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},.4)
-      .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},.54)
-      .to('#hero',{'--veil':0,ease:'none',duration:.1},.5);
+      .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},.54);
     /* atrium -> up to the org-chart floor */
-    gsap.fromTo(st,{f:191},{f:287,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 185%',end:'top 75%',scrub:.6}});
+    gsap.fromTo(st,{f:E.b},{f:E.c,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 185%',end:'top 75%',scrub:.6}});
   })();
 
   /* marquee: always moving, speeds up with scroll */
@@ -879,11 +884,12 @@ html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
   /* real shots between the last stations: org floor -> corridor -> golden door -> office */
   if(window.__jst){
     var J=window.__jst;
-    gsap.fromTo(J.st,{f:287},{f:383,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:'top 150%',end:'top 35%',scrub:.6}});
-    gsap.fromTo(J.st,{f:383},{f:479,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 170%',end:'top 35%',scrub:.6}});
+    gsap.fromTo(J.st,{f:J.E.c},{f:J.E.d,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:'top 150%',end:'top 35%',scrub:.6}});
+    gsap.fromTo(J.st,{f:J.E.d},{f:J.E.e,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 175%',end:'top 70%',scrub:.6}});
+    gsap.fromTo('#journey',{'--z':1},{'--z':9,ease:'power2.in',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 70%',end:'top top',scrub:.6}});
   }
   gsap.set('#wGallery',{opacity:0});
-  gsap.fromTo('#wOffice',{'--z':1.25,opacity:0},{'--z':1,opacity:1,ease:'power1.out',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 45%',end:'top top',scrub:.6}});
+  gsap.fromTo('#wOffice',{'--z':1.3,opacity:0},{'--z':1,opacity:1,ease:'power1.out',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 28%',end:'top top',scrub:.6}});
 
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
