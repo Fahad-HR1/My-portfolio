@@ -763,7 +763,7 @@ html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(function(t){lenis.raf(t*1000)});
   gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.4})}})});
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#contact'?document.documentElement.scrollHeight-innerHeight:t,{duration:a.getAttribute('href')==='#contact'?2.2:1.4})}})});
 
   /* intro: counter, curtain, name rises letter by letter */
   var c1=splitChars(document.querySelector('.ln1')), c2=splitChars(document.querySelector('.ln2'));
@@ -783,13 +783,14 @@ html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
   /* journey: the descent through the clouds is a frame sequence driven by scroll */
   P.alpha=0; P.progress=1;
   (function(){
-    var cv=document.getElementById('journey'), cx=cv.getContext('2d'), N=288, imgs=[], cur=-1, want=0;
+    var cv=document.getElementById('journey'), cx=cv.getContext('2d'), N=480, imgs=[], cur=-1, want=0;
     function draw(i){
       for(var k=i;k>=0;k--){ if(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth){ if(k!==cur){cx.drawImage(imgs[k],0,0,cv.width,cv.height);cur=k} return; } }
     }
-    for(var i=0;i<N;i++){(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(i<=want)draw(want)};im.src='journey/'+'abc'[Math.floor(i/96)]+'/'+('00'+(i%96)).slice(-3)+'.webp';imgs[i]=im})(i)}
+    for(var i=0;i<N;i++){(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(i<=want)draw(want)};im.src='journey/'+'abcde'[Math.floor(i/96)]+'/'+('00'+(i%96)).slice(-3)+'.webp';imgs[i]=im})(i)}
     var st={f:0};
     function upd(){want=Math.round(st.f);draw(want)}
+    window.__jst={st:st,upd:upd};
     /* clouds -> Jeddah tower -> through the glass -> atrium, one continuous shot */
     gsap.set('.hero-row',{autoAlpha:0});
     var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.6}});
@@ -875,14 +876,14 @@ html[lang="ar"] .hero .hero-name{font-size:clamp(58px,8.6vw,150px)}
   gsap.fromTo(P,{alpha:.18},{alpha:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 95%',end:'top 40%',scrub:1}});
 
   /* one continuous push-in: each scene is entered by flying into the previous one */
-  var W=[['#journey',null],['#wGallery','#experience'],['#wOffice','#contact']];
-  W.forEach(function(a,i){
-    if(!a[1]) return;
-    gsap.timeline({scrollTrigger:{trigger:a[1],start:i==2?'top 160%':'top 150%',end:i==2?'top top':'top 40%',scrub:.6}})
-      .fromTo(W[i-1][0],{'--z':1},{'--z':i==2?11:3.6,ease:'power2.in',duration:1,immediateRender:false},0)
-      .fromTo(a[0],{'--z':i==2?1.35:1.8,opacity:0},{'--z':1,opacity:1,ease:'power2.out',duration:i==2?.32:.55,immediateRender:false},i==2?.68:.45);
-  });
-  gsap.fromTo('#wGallery',{'--d':1},{'--d':1.14,ease:'none',scrollTrigger:{trigger:'#experience',start:'top bottom',endTrigger:'#contact',end:'top 150%',scrub:true}});
+  /* real shots between the last stations: org floor -> corridor -> golden door -> office */
+  if(window.__jst){
+    var J=window.__jst;
+    gsap.fromTo(J.st,{f:287},{f:383,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:'top 150%',end:'top 35%',scrub:.6}});
+    gsap.fromTo(J.st,{f:383},{f:479,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 170%',end:'top 35%',scrub:.6}});
+  }
+  gsap.set('#wGallery',{opacity:0});
+  gsap.fromTo('#wOffice',{'--z':1.25,opacity:0},{'--z':1,opacity:1,ease:'power1.out',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 45%',end:'top top',scrub:.6}});
 
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
