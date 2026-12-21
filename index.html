@@ -482,6 +482,14 @@ html[lang="en"] .hero .hero-meta .hm-role b{text-transform:uppercase;letter-spac
 @property --mp{syntax:'<percentage>';inherits:false;initial-value:100%}
 .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 47%,transparent 53%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 47%,transparent 53%,transparent 100%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:calc(100% - var(--mp)) 0;mask-position:calc(100% - var(--mp)) 0;will-change:filter,opacity}
 html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(270deg,#000 0%,#000 47%,transparent 53%,transparent 100%);mask-image:linear-gradient(270deg,#000 0%,#000 47%,transparent 53%,transparent 100%);-webkit-mask-position:var(--mp) 0;mask-position:var(--mp) 0}
+/* header: readable on any scene: glass pill with a soft gold LED edge */
+header{mix-blend-mode:normal;padding-block:16px}
+header .head-end{display:flex;align-items:center;gap:22px;padding:9px 12px 9px 22px;border-radius:999px;background:rgba(9,11,19,.42);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(240,217,168,.55);box-shadow:0 0 14px rgba(240,200,120,.32),0 0 44px rgba(240,200,120,.14),inset 0 0 10px rgba(240,200,120,.08)}
+html[dir="rtl"] header .head-end{padding:9px 22px 9px 12px}
+header nav a{color:#f6ecd9;opacity:.92;text-shadow:0 0 12px rgba(240,200,120,.35)}
+header nav a:hover{opacity:1;color:#fff}
+header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
+@media (max-width:900px){header .head-end{padding:6px;gap:0}}
 </style>
 </head>
 <body>
@@ -563,7 +571,6 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
 <section class="work" id="work">
   <div class="work-head">
     <h2 class="h2" data-en="Selected<br>work" data-ar="أعمال<br>مختارة">Selected<br>work</h2>
-    <p class="work-hint" data-en="Three projects, from a live ERP system to an approved L&amp;D framework." data-ar="ثلاثة مشاريع، من نظام ERP يعمل فعلياً إلى إطار تدريب معتمد.">Three projects, from a live ERP system to an approved L&amp;D framework.</p>
   </div>
   <div class="track-wrap" id="trackWrap">
     <div class="track" id="track">
@@ -937,6 +944,15 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
       else if(typeof v.start==='string'&&/top 1[5-9]\d%/.test(v.start)){R.push([a,b,v.trigger])}
     });
     if(cTop){R.forEach(function(r){if(r[2]==='#contact'){R.push([r[1],max])}})}
+    /* a shot starts and ends on a resting frame: previous card in place -> next card in place */
+    function topOf(sel){var el=document.querySelector(sel);return el?el.getBoundingClientRect().top+lenis.animatedScroll:0}
+    function centre(sel){var el=typeof sel==='string'?document.querySelector(sel):sel;if(!el)return 0;var r=el.getBoundingClientRect();return r.top+lenis.animatedScroll+Math.min(r.height,vh*.9)/2-vh/2+(r.height>vh*.9?r.height-vh*.9:0)}
+    var wp=null; ScrollTrigger.getAll().forEach(function(t){if(t.vars&&t.vars.trigger==='#work'&&t.vars.pin)wp=t});
+    R.forEach(function(r){
+      if(r[2]==='#work'&&wp){r[0]=Math.min(r[0],Math.max(0,centre('#numbers')));r[1]=wp.start}
+      if(r[2]==='#experience'){if(wp)r[0]=wp.end;r[1]=topOf('#experience')-vh*.09}
+      if(r[2]==='#contact'){var cs=document.querySelectorAll('.split>div');if(cs.length)r[0]=Math.min(r[0],centre(cs[cs.length-1]))}
+    });
     SNAP.shots=R.filter(function(r){return r[1]-r[0]>vh*.2}).sort(function(x,y){return x[0]-y[0]});
     window.__snap=SNAP;
   }
