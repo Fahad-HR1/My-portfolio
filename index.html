@@ -775,15 +775,13 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
   gsap.registerPlugin(ScrollTrigger);
   var P=window.__pState={progress:0,alpha:1};
 
-  var SNAP={st:[],busy:false,timer:0,touching:false};
-  var lenis=new Lenis({lerp:.075,wheelMultiplier:.9,touchMultiplier:1.1,virtualScroll:function(d){
-    /* speed range (narrowed): every input moves at least a calm minimum and never faster than a set maximum */
+  var SNAP={shots:[],busy:false,last:0,touching:false};
+  var lenis=new Lenis({lerp:.1,wheelMultiplier:1.15,touchMultiplier:1.2,virtualScroll:function(d){
     var v=d.deltaY; if(!v) return;
-    SNAP.busy=false;
-    var t=d.event.type.indexOf('touch')>-1, mn=t?7:28, mx=t?24:42;
-    var a=Math.min(Math.max(Math.abs(v),mn),mx); d.deltaY=v<0?-a:a;
-    var gap=lenis.targetScroll-lenis.animatedScroll, cap=innerHeight*.24;
-    if((v>0&&gap>cap)||(v<0&&gap<-cap)) return false;
+    SNAP.busy=false; SNAP.last=performance.now(); SNAP.dir=v>0?1:-1;
+    /* soft speed ceiling: the page may run at most ~0.8 screen ahead of what is shown; extra input is trimmed, never dropped */
+    var gap=lenis.targetScroll-lenis.animatedScroll, cap=innerHeight*.8;
+    if(v>0&&gap+v>cap) d.deltaY=Math.max(1,cap-gap); else if(v<0&&gap+v<-cap) d.deltaY=Math.min(-1,-cap-gap);
   }});
   window.__lenis=lenis;
   lenis.on('scroll',ScrollTrigger.update);
@@ -836,13 +834,13 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
     gsap.set('.hero-row',{autoAlpha:0});
     var heroEl=document.getElementById('hero');
     function cl(x){return x<0?0:x>1?1:x}
-    var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.5)/.1))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:1.1}});
+    var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.5)/.1))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.5}});
     window.__heroStop=E.a/E.b; /* the moment the tower is fully in view = the tagline stop */
     tl.to(st,{f:E.b,ease:'none',duration:1,onUpdate:upd},0)
       .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},window.__heroStop-.12)
       .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},window.__heroStop+.08);
     /* atrium -> up to the org-chart floor */
-    gsap.fromTo(st,{f:E.b},{f:E.c,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 185%',end:'top 75%',scrub:1.1}});
+    gsap.fromTo(st,{f:E.b},{f:E.c,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 185%',end:'top 75%',scrub:.5}});
   })();
 
   /* marquee: always moving, speeds up with scroll */
@@ -884,7 +882,7 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
   gsap.to('#tlFill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#timeline',start:'top 70%',end:'bottom 70%',scrub:true}});
   gsap.utils.toArray('.job').forEach(function(j){gsap.from(j,{x:RTL?-40:40,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:j,start:'top 85%'}})});
 
-  gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top top',end:'+=110%',pin:true,scrub:1.1}})
+  gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top top',end:'+=110%',pin:true,scrub:.5}})
     .fromTo('#ctaBig',{y:function(){return innerHeight*.62},autoAlpha:0},{y:0,autoAlpha:1,ease:'power2.out',duration:.55},0)
     .fromTo('.contact-foot',{y:24,autoAlpha:0},{y:0,autoAlpha:1,ease:'none',duration:.25},.6)
     .to({}, {duration:.15});
@@ -921,59 +919,40 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
   /* real shots between the last stations: org floor -> corridor -> golden door -> office */
   if(window.__jst){
     var J=window.__jst;
-    gsap.fromTo(J.st,{f:J.E.c},{f:J.E.d,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:'top 170%',end:'top 78%',scrub:1.1}});
-    gsap.fromTo(J.st,{f:J.E.d},{f:J.E.e,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 175%',end:'top 70%',scrub:1.1}});
-    gsap.fromTo('#journey',{'--z':1},{'--z':9,ease:'power2.in',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 70%',end:'top top',scrub:1.1}});
+    gsap.fromTo(J.st,{f:J.E.c},{f:J.E.d,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:'top 170%',end:'top 78%',scrub:.5}});
+    gsap.fromTo(J.st,{f:J.E.d},{f:J.E.e,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 175%',end:'top 70%',scrub:.5}});
+    gsap.fromTo('#journey',{'--z':1},{'--z':9,ease:'power2.in',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 70%',end:'top top',scrub:.5}});
   }
   (function(){var o=document.getElementById('wOffice'),n=0;function again(){if(n++<4)setTimeout(function(){o.src='journey/office.jpg?r='+n},800*n)}o.addEventListener('error',again);if(o.complete&&!o.naturalWidth)again()})();
-  gsap.fromTo('#wOffice',{'--z':1.3,opacity:0},{'--z':1,opacity:1,ease:'power1.out',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 28%',end:'top top',scrub:1.1}});
+  gsap.fromTo('#wOffice',{'--z':1.3,opacity:0},{'--z':1,opacity:1,ease:'power1.out',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 28%',end:'top top',scrub:.5}});
 
 
-  /* snap stations: scene ends (pins and camera shots) and centred content panels */
-  function buildStations(){
-    var vh=innerHeight, max=document.documentElement.scrollHeight-vh, pts=[0,max], scenes=[];
+  /* camera shots: ranges of scroll where the film plays. Content areas scroll freely; only a shot never stops half-way */
+  function buildShots(){
+    var vh=innerHeight, max=document.documentElement.scrollHeight-vh, R=[], cTop=null;
     ScrollTrigger.getAll().forEach(function(t){
-      var v=t.vars||{}, shot=v.pin||(typeof v.start==='string'&&/top 1[5-9]\d%/.test(v.start));
-      if(!shot) return;
-      var a=Math.max(0,Math.min(max,t.start)), b=Math.max(0,Math.min(max,t.end));
-      pts.push(a,b); scenes.push([a,b,v.trigger==='#work']);
-      if(v.trigger==='#hero'&&window.__heroStop){var m=a+(b-a)*window.__heroStop;pts.push(m);scenes.push([a,m,false],[m,b,false])}
+      var v=t.vars||{}, a=Math.max(0,Math.min(max,t.start)), b=Math.max(0,Math.min(max,t.end));
+      if(v.trigger==='#hero'&&v.pin){var m=a+(b-a)*(window.__heroStop||.5);R.push([a,m],[m,b])}
+      else if(v.trigger==='#contact'&&v.pin){cTop=[a,b]}
+      else if(typeof v.start==='string'&&/top 1[5-9]\d%/.test(v.start)){R.push([a,b,v.trigger])}
     });
-    document.querySelectorAll('#approach,#numbers,#experience,.split>div').forEach(function(el){
-      var r=el.getBoundingClientRect(), top=r.top+lenis.animatedScroll, h=r.height;
-      if(h<=vh*.86) pts.push(top+h/2-vh/2);
-      else for(var y=top-vh*.08;y<top+h-vh*.9;y+=vh*.72) pts.push(y), pts.push(Math.min(top+h-vh*.92,y+vh*.72));
-    });
-    pts=pts.map(function(p){return Math.round(Math.max(0,Math.min(max,p)))}).sort(function(x,y){return x-y});
-    var out=[];
-    pts.forEach(function(p){if(!out.length||p-out[out.length-1]>vh*.4) out.push(p)});
-    /* inside the projects strip: one stop per card; elsewhere outside a shot: no gap longer than ~0.9 screen */
-    var fill=[];
-    for(var k=0;k<out.length-1;k++){
-      var a=out[k], b=out[k+1], gap=b-a, inShot=false, work=false;
-      scenes.forEach(function(s){if(a>=s[0]-2&&b<=s[1]+2){inShot=true;work=work||s[2]}});
-      var step=work?Math.max(vh*.6,(document.querySelector('.panel')||{offsetWidth:vh}).offsetWidth*1.9):vh*.9;
-      if((!inShot||work)&&gap>step*1.15){var n=Math.ceil(gap/step);for(var m=1;m<n;m++) fill.push(Math.round(a+gap*m/n))}
-    }
-    SNAP.st=out.concat(fill).sort(function(x,y){return x-y});
+    if(cTop){R.forEach(function(r){if(r[2]==='#contact'){R.push([r[1],max])}})}
+    SNAP.shots=R.filter(function(r){return r[1]-r[0]>vh*.2}).sort(function(x,y){return x[0]-y[0]});
     window.__snap=SNAP;
   }
-  ScrollTrigger.addEventListener('refresh',buildStations);
-
-  /* settle: when the visitor lets go, glide to the right scene instead of stopping mid-shot (direction-aware) */
+  ScrollTrigger.addEventListener('refresh',buildShots);
   function settle(){
-    if(SNAP.busy||SNAP.touching||!SNAP.st.length) return;
-    var y=lenis.animatedScroll, S=SNAP.st, p=0, n=null;
-    for(var i=0;i<S.length;i++){ if(S[i]<=y+1) p=S[i]; else {n=S[i];break} }
-    if(n===null||Math.abs(y-p)<6||Math.abs(n-y)<6) return;
-    var f=(y-p)/(n-p), dir=lenis.direction||1, t=dir>0?(f>.18?n:p):(f<.82?p:n);
-    var dur=Math.min(3.2,Math.max(.7,Math.abs(t-y)/(innerHeight*1.1)));
+    var y=lenis.animatedScroll, r=null;
+    SNAP.shots.forEach(function(q){if(y>q[0]+8&&y<q[1]-8)r=q});
+    if(!r) return;
+    var t=(SNAP.dir||1)>0?r[1]:r[0], moving=Math.abs(lenis.velocity)>1.5;
+    var dur=Math.min(3,Math.max(.6,Math.abs(t-y)/(innerHeight*1.05)));
     SNAP.busy=true;
-    lenis.scrollTo(t,{duration:dur,easing:function(x){return -(Math.cos(Math.PI*x)-1)/2},onComplete:function(){SNAP.busy=false}});
+    lenis.scrollTo(t,{duration:dur,easing:moving?function(x){return Math.sin(x*Math.PI/2)}:function(x){return -(Math.cos(Math.PI*x)-1)/2},onComplete:function(){SNAP.busy=false}});
   }
-  lenis.on('scroll',function(){ if(SNAP.busy) return; clearTimeout(SNAP.timer); SNAP.timer=setTimeout(settle,matchMedia('(pointer:coarse)').matches?120:170) });
-  addEventListener('touchstart',function(){SNAP.touching=true;SNAP.busy=false;clearTimeout(SNAP.timer)},{passive:true});
-  addEventListener('touchend',function(){SNAP.touching=false;clearTimeout(SNAP.timer);SNAP.timer=setTimeout(settle,260)},{passive:true});
+  gsap.ticker.add(function(){ if(SNAP.busy||SNAP.touching||!SNAP.last) return; if(performance.now()-SNAP.last>300){SNAP.last=0;settle()} });
+  addEventListener('touchstart',function(){SNAP.touching=true;SNAP.busy=false},{passive:true});
+  addEventListener('touchend',function(){SNAP.touching=false;SNAP.last=performance.now()},{passive:true});
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
 
