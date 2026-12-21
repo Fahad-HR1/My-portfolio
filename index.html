@@ -429,6 +429,30 @@ html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
 .closing-line,html[dir="rtl"] .closing-line{font-weight:300;padding:22px 32px;border:1px solid rgba(240,210,150,.7);border-radius:16px;background:rgba(9,11,19,.2);box-shadow:0 0 12px rgba(240,200,120,.42),0 0 46px rgba(240,200,120,.16),inset 0 0 16px rgba(240,200,120,.08)}
 @media (max-width:900px){.hero .hero-row{top:34%;max-width:74vw}.closing-line,html[dir="rtl"] .closing-line{padding:14px 18px}.data-scene{padding:24px 22px}}
 @media (prefers-reduced-motion:reduce){.hero .hero-name .ln{animation:none}}
+/* ---- round 6 ---- */
+.manifesto,.exp,.split>div{width:min(660px,calc(100% - var(--pad)*2));padding:34px 40px;background:rgba(9,11,19,.62)}
+.manifesto,.exp,.data-scene{margin-block:28vh}
+.manifesto{margin-top:30vh}
+.manifesto .big-text{font-size:clamp(24px,2.3vw,36px)}
+.principles h3{font-size:17px}
+.principles p{font-size:14.5px;color:rgba(255,255,255,.9)}
+.job h3{font-size:21px}
+.job time,.job .co{font-size:14.5px}
+.job li{font-size:14.5px;color:rgba(255,255,255,.9)}
+.split{display:block;width:auto;margin:28vh var(--pad) 30vh;padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.split>div{position:relative;-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+.split>div:first-child{margin-inline-start:auto}
+.split>div:last-child{margin-top:30vh;margin-inline-end:auto}
+.sk-group h3{font-size:14px}
+.tags span{font-size:14px;padding:7px 15px}
+.cert b{font-size:15px}
+.cert time,.cert small{font-size:13px}
+.track{gap:50vw}
+.work,.work{margin-top:95vh}
+.contact{margin-top:45vh}
+.mag,.mag.primary{background:rgba(9,11,19,.28);color:#fff;border:1px solid rgba(240,210,150,.7);border-radius:14px;padding:11px 20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 10px rgba(240,200,120,.38),0 0 34px rgba(240,200,120,.14),inset 0 0 12px rgba(240,200,120,.07)}
+.mag:hover,.mag.primary:hover{background:rgba(240,210,150,.16);color:#fff;border-color:rgba(240,210,150,.95)}
+@media (max-width:900px){.manifesto,.exp,.split>div{width:100%;padding:24px 22px}.split{margin:20vh 16px}.manifesto,.exp,.data-scene{margin-block:20vh}.track{gap:40vw}}
 @media (prefers-reduced-motion:reduce){.panel{animation:none}}
 
 @media (prefers-reduced-motion:reduce){
@@ -467,7 +491,7 @@ html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-inner">
     <h1 class="hero-name" id="heroName">
-      <span class="ln ln1" data-en="Fahad" data-ar="فهد">Fahad</span>
+      <span class="ln ln1" data-en="Fahad" data-ar="فــهــد">Fahad</span>
       <span class="ln ln2" data-en="Almalki" data-ar="المالكي">Almalki</span>
     </h1>
     <div class="hero-meta rv">
@@ -762,14 +786,14 @@ html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
     function upd(){want=Math.round(st.f);draw(want)}
     /* clouds -> Jeddah tower -> through the glass -> atrium, one continuous shot */
     gsap.set('.hero-row',{autoAlpha:0});
-    var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=520%',pin:true,scrub:.6}});
+    var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.6}});
     tl.to(st,{f:191,ease:'none',duration:1,onUpdate:upd},0)
       .to('#heroName,.hero-meta',{yPercent:-30,autoAlpha:0,ease:'none',duration:.1},.02)
       .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},.4)
       .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},.54)
       .to('#hero',{'--veil':0,ease:'none',duration:.1},.5);
     /* atrium -> up to the org-chart floor */
-    gsap.fromTo(st,{f:191},{f:287,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 215%',end:'top 70%',scrub:.6}});
+    gsap.fromTo(st,{f:191},{f:287,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 185%',end:'top 75%',scrub:.6}});
   })();
 
   /* marquee: always moving, speeds up with scroll */
