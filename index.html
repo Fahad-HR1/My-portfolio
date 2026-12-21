@@ -946,7 +946,7 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
     SNAP.shots.forEach(function(q){if(y>q[0]+8&&y<q[1]-8)r=q});
     if(!r) return;
     var t=(SNAP.dir||1)>0?r[1]:r[0], moving=Math.abs(lenis.velocity)>1.5;
-    var dur=Math.min(3,Math.max(.6,Math.abs(t-y)/(innerHeight*1.05)));
+    var dur=Math.min(4.6,Math.max(1,Math.abs(t-y)/(innerHeight*.48)));
     SNAP.busy=true;
     lenis.scrollTo(t,{duration:dur,easing:moving?function(x){return Math.sin(x*Math.PI/2)}:function(x){return -(Math.cos(Math.PI*x)-1)/2},onComplete:function(){SNAP.busy=false}});
   }
