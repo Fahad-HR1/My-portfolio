@@ -278,10 +278,9 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 main{position:relative;z-index:1}
 .world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
 .world img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;will-change:opacity,transform}
-.world #wAtrium{opacity:1}
+.world .journey{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:50% 55%}
 .world::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,8,15,.3),rgba(6,8,15,.08) 45%,rgba(6,8,15,.4))}
 .world img{transform:scale(calc(var(--z,1)*var(--d,1)))}
-.world #wAtrium{transform-origin:52% 58%}
 .manifesto,.exp,.split,.data-scene{position:relative;display:block;width:min(540px,calc(100% - var(--pad)*2));min-height:0;margin:38vh var(--pad);margin-inline-end:auto;padding:32px 34px;background:rgba(9,11,19,.52);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
 .data-scene,.split{margin-inline-start:auto;margin-inline-end:var(--pad)}
 .manifesto{margin-top:52vh}
@@ -335,7 +334,7 @@ main{position:relative;z-index:1}
 .marquee-track span::after{width:6px;height:6px}
 .work{min-height:100vh;box-sizing:border-box}
 .data-scene .numbers{background:none}
-.work{background:none;margin-block:30vh}
+.work{background:none;margin:130vh 0 30vh}
 .work::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(6,8,15,.5),rgba(6,8,15,.12) 30%,rgba(6,8,15,.12) 70%,rgba(6,8,15,.4))}
 .marquee{background:rgba(6,8,15,.6);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .big-text{font-weight:500}
@@ -399,11 +398,10 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   </div>
 </header>
 
-<div class="world" id="world" aria-hidden="true"><img id="wAtrium" src="journey/atrium.jpg" alt=""><img id="wHolo" src="journey/holo.jpg" alt="" loading="lazy"><img id="wGallery" src="journey/gallery.jpg" alt="" loading="lazy"><img id="wOffice" src="journey/office.jpg" alt=""></div>
+<div class="world" id="world" aria-hidden="true"><canvas class="journey" id="journey" width="1280" height="720"></canvas><img id="wGallery" src="journey/gallery.jpg" alt="" loading="lazy"><img id="wOffice" src="journey/office.jpg" alt=""></div>
 <main id="top">
 <section class="hero" id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
-  <canvas class="journey" id="journey" width="1280" height="720" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <h1 class="hero-name" id="heroName">
       <span class="ln ln1" data-en="Fahad" data-ar="فهد">Fahad</span>
@@ -690,23 +688,23 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   /* journey: the descent through the clouds is a frame sequence driven by scroll */
   P.alpha=0; P.progress=1;
   (function(){
-    var cv=document.getElementById('journey'), cx=cv.getContext('2d'), N=96, imgs=[], cur=-1, want=0;
+    var cv=document.getElementById('journey'), cx=cv.getContext('2d'), N=288, imgs=[], cur=-1, want=0;
     function draw(i){
       for(var k=i;k>=0;k--){ if(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth){ if(k!==cur){cx.drawImage(imgs[k],0,0,cv.width,cv.height);cur=k} return; } }
     }
-    for(var i=0;i<N;i++){(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(i<=want)draw(want)};im.src='journey/a/'+('00'+i).slice(-3)+'.webp';imgs[i]=im})(i)}
-    cv.style.objectFit='cover';
+    for(var i=0;i<N;i++){(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(i<=want)draw(want)};im.src='journey/'+'abc'[Math.floor(i/96)]+'/'+('00'+(i%96)).slice(-3)+'.webp';imgs[i]=im})(i)}
     var st={f:0};
-    var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=360%',pin:true,scrub:.6}});
-    tl.to(st,{f:N-1,ease:'none',duration:1,onUpdate:function(){want=Math.round(st.f);draw(want)}},0)
-      .to('#heroName,.hero-meta',{yPercent:-30,autoAlpha:0,ease:'none',duration:.22},.04)
-      .fromTo('.hero-row',{autoAlpha:1},{autoAlpha:0,ease:'none',duration:.12,immediateRender:false},.04)
-      .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.16,immediateRender:false},.74)
-           .to('.hero-row',{autoAlpha:0,ease:'none',duration:.08},1)
-           .to(cv,{scale:7,transformOrigin:'51% 74%',ease:'power2.in',duration:.4},1)
-           .to('#hero',{'--veil':0,ease:'none',duration:.2},1.1)
-           .to(cv,{autoAlpha:0,ease:'none',duration:.14},1.26)
-           .fromTo('#wAtrium',{'--z':1.9},{'--z':1,ease:'power2.out',duration:.3,immediateRender:false},1.1);
+    function upd(){want=Math.round(st.f);draw(want)}
+    /* clouds -> Jeddah tower -> through the glass -> atrium, one continuous shot */
+    var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=520%',pin:true,scrub:.6}});
+    tl.to(st,{f:191,ease:'none',duration:1,onUpdate:upd},0)
+      .to('#heroName,.hero-meta',{yPercent:-30,autoAlpha:0,ease:'none',duration:.1},.02)
+      .fromTo('.hero-row',{autoAlpha:1},{autoAlpha:0,ease:'none',duration:.06,immediateRender:false},.02)
+      .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},.4)
+      .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},.54)
+      .to('#hero',{'--veil':0,ease:'none',duration:.1},.5);
+    /* atrium -> up to the org-chart floor */
+    gsap.fromTo(st,{f:191},{f:287,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 215%',end:'top 70%',scrub:.6}});
   })();
 
   /* marquee: always moving, speeds up with scroll */
@@ -785,16 +783,14 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   gsap.fromTo(P,{alpha:.18},{alpha:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 95%',end:'top 40%',scrub:1}});
 
   /* one continuous push-in: each scene is entered by flying into the previous one */
-  var W=[['#wAtrium',null],['#wHolo','#work'],['#wGallery','#experience'],['#wOffice','#contact']];
+  var W=[['#journey',null],['#wGallery','#experience'],['#wOffice','#contact']];
   W.forEach(function(a,i){
     if(!a[1]) return;
     gsap.timeline({scrollTrigger:{trigger:a[1],start:'top 150%',end:'top 40%',scrub:.6}})
       .fromTo(W[i-1][0],{'--z':1},{'--z':3.6,ease:'power2.in',duration:1,immediateRender:false},0)
       .fromTo(a[0],{'--z':1.8,opacity:0},{'--z':1,opacity:1,ease:'power2.out',duration:.55,immediateRender:false},.45);
   });
-  [['#wAtrium','#approach','#work'],['#wHolo','#work','#experience'],['#wGallery','#experience','#contact']].forEach(function(a){
-    gsap.fromTo(a[0],{'--d':1},{'--d':1.14,ease:'none',scrollTrigger:{trigger:a[1],start:'top bottom',endTrigger:a[2],end:'top 150%',scrub:true}});
-  });
+  gsap.fromTo('#wGallery',{'--d':1},{'--d':1.14,ease:'none',scrollTrigger:{trigger:'#experience',start:'top bottom',endTrigger:'#contact',end:'top 150%',scrub:true}});
 
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
