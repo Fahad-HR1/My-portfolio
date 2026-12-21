@@ -471,6 +471,12 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
 #experience{margin-top:135vh}
 .manifesto{margin-top:30vh}
 @media (min-width:901px){.split>div:first-child{margin-left:auto;margin-right:0}.split>div:last-child{margin-right:auto;margin-left:0}}
+@media (min-width:901px){#experience{margin-left:var(--pad);margin-right:auto}}
+.hero .hero-name .ln.typing{position:relative}
+.hero .hero-name .ty-ghost{visibility:hidden}
+.hero .hero-name .ty{position:absolute;top:0;inset-inline-start:0;white-space:nowrap}
+.hero .hero-name .caret{display:inline-block;width:2px;height:.9em;margin-inline-start:.06em;vertical-align:-.08em;background:rgba(240,217,168,.85);box-shadow:0 0 12px rgba(240,217,168,.6);animation:caretBlink 1s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
 </style>
 </head>
 <body>
@@ -785,6 +791,29 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.2em;fo
     .to(c2,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.95')
     .to('.hero .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7')
     .add(function(){loader.remove();lenis.start()},'-=1.4');
+
+  /* name types itself, erases, and types again (loop) */
+  function typeName(){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var L=[document.querySelector('.hero .ln1'),document.querySelector('.hero .ln2')].map(function(el){
+      var t=Array.from(el.textContent.trim());
+      el.classList.add('typing'); el.textContent='';
+      var g=document.createElement('span'); g.className='ty-ghost'; g.textContent=t.join('');
+      var ty=document.createElement('span'); ty.className='ty'; ty.textContent=t.join('');
+      el.appendChild(g); el.appendChild(ty);
+      return {t:t,ty:ty,n:t.length};
+    });
+    var caret=document.createElement('i'); caret.className='caret';
+    function show(){L.forEach(function(l){l.ty.textContent=l.t.slice(0,l.n).join('')});
+      var a=L[1].n>0?L[1]:L[0]; a.ty.appendChild(caret)}
+    var total=L[0].t.length+L[1].t.length;
+    function setCount(c){L[0].n=Math.min(c,L[0].t.length);L[1].n=Math.max(0,c-L[0].t.length);show()}
+    var c=total;
+    function erase(){ if(c>0){c--;setCount(c);setTimeout(erase,55)} else setTimeout(type,650) }
+    function type(){ if(c<total){c++;setCount(c);setTimeout(type,c===L[0].t.length?260:115)} else setTimeout(erase,2600) }
+    show(); setTimeout(erase,2200);
+  }
+  setTimeout(typeName,3600);
 
   /* journey: the descent through the clouds is a frame sequence driven by scroll */
   P.alpha=0; P.progress=1;
