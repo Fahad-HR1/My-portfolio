@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#06080f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700&family=Reem+Kufi:wght@500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#06080f;
@@ -368,6 +368,49 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   .closing-img img{object-position:70% 50%}
 }
 
+/* ---- round 4: his 10 notes ---- */
+.hero-inner{align-items:flex-start;justify-content:flex-end;text-align:start;padding:0 var(--pad) 11vh}
+.hero .hero-name,html[lang="ar"] .hero .hero-name,html[lang="en"] .hero .hero-name{font-family:"Reem Kufi","Alexandria",sans-serif;font-weight:500;font-size:clamp(40px,5.4vw,92px);line-height:1.25;letter-spacing:0;text-transform:none;padding:0;justify-content:flex-start;gap:.3em;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.hero .hero-name .ln2 .ch,.hero .hero-name .ln2:not(:has(.ch)){background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#f0d9a8}
+.hero .hero-meta{margin-top:16px;padding-top:14px;border-top:1px solid rgba(240,217,168,.7);justify-content:flex-start;font-size:clamp(12.5px,1vw,15px)}
+.hero .hero-row{position:absolute;inset:auto;top:38%;right:var(--pad);left:auto;bottom:auto;padding:0;display:block;max-width:min(38vw,520px);text-align:start}
+.hero .hero-tag{font-family:"IBM Plex Sans Arabic","Alexandria",sans-serif;font-size:clamp(24px,2.6vw,44px);font-weight:300;font-style:normal;line-height:1.65;max-width:none;text-shadow:0 2px 18px rgba(0,0,0,.7),0 0 50px rgba(0,0,0,.5)}
+.hero .hero-tag em{display:block;color:#f0d9a8}
+.hero .hero-tag{font-weight:400}
+.hero .hero-row::before{content:"";position:absolute;inset:-60px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(6,8,15,.5),transparent)}
+.scroll-cue{display:none}
+.marquee{border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin:34vh var(--pad) 0;white-space:normal;direction:inherit;overflow:visible;position:relative;z-index:1}
+.marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0;transform:none!important;font-size:13.5px!important;font-weight:400!important;letter-spacing:0}
+.marquee-track span,.marquee-track span:nth-child(even){display:inline-flex;gap:0;padding:9px 18px;border-radius:999px;color:#fff;-webkit-text-stroke:0;background:rgba(9,11,19,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(240,217,168,.45)}
+.marquee-track span::after{display:none}
+.manifesto{margin-top:34vh}
+/* projects: one at a time, gold LED edge */
+.track{gap:62vw;padding:0 calc(50vw - min(15vw,210px))}
+.panel{width:min(30vw,420px);border:1px solid rgba(240,217,168,.75);box-shadow:0 0 0 1px rgba(240,217,168,.25),0 0 18px rgba(240,200,120,.55),0 0 60px rgba(240,200,120,.28),inset 0 0 14px rgba(240,200,120,.12);animation:led 3.2s ease-in-out infinite}
+@keyframes led{50%{box-shadow:0 0 0 1px rgba(240,217,168,.35),0 0 26px rgba(240,200,120,.75),0 0 84px rgba(240,200,120,.38),inset 0 0 18px rgba(240,200,120,.16)}}
+#trackWrap{overflow:visible;padding:3vh 0 10vh}
+.work{overflow:hidden}
+/* closing: one fixed composition */
+#wGallery{transform-origin:50% 49%}
+.contact{height:100vh;min-height:560px;padding:0;margin-top:60vh}
+.contact::before{height:46vh}
+.closing-stage{position:absolute;inset:0;height:auto;margin:0;padding:0;display:block}
+.closing-line,html[dir="rtl"] .closing-line{position:absolute;top:30%;left:var(--pad);right:auto;margin:0;text-align:start;font-family:"IBM Plex Sans Arabic","Alexandria",sans-serif;font-weight:300;font-size:clamp(22px,2.5vw,42px);line-height:1.7}
+.contact-foot{position:absolute;inset:auto var(--pad) 22px var(--pad)}
+.contact .kicker{font-size:12px;margin-bottom:0}
+.contact-row{margin-top:12px;gap:10px}
+.mag{padding:9px 18px;font-size:12.5px;font-weight:500}
+.contact-quote{margin-top:18px;padding-top:12px;font-size:12px}
+.split{margin-bottom:40vh}
+@media (max-width:900px){
+  .hero .hero-row{top:30%;max-width:70vw}
+  .track{gap:40vw;padding:0 11vw}
+  .panel{width:78vw}
+  .closing-line,html[dir="rtl"] .closing-line{top:9%;left:16px;right:16px;white-space:normal;font-size:clamp(18px,5.2vw,26px)}
+  .contact-foot{inset:auto 16px 14px 16px}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
 @media (prefers-reduced-motion:reduce){
   body::after,.scroll-cue i,.chip.live::before{animation:none}
   .big-text .w{opacity:1}
@@ -595,6 +638,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
     <div class="closing-img" id="closingImg" aria-hidden="true"><img src="journey/office.jpg" alt="" width="1840" height="1028" loading="lazy"></div>
     <h2 class="closing-line" id="ctaBig"><span class="ln" data-en="I see the organization as it is." data-ar="أرى المنظمة كما هي،">I see the organization as it is.</span><span class="ln ln2" data-en="I build it as it should be." data-ar="وأبنيها كما يجب أن تكون.">I build it as it should be.</span></h2>
   </div>
+  <div class="contact-foot">
   <div class="kicker" data-en="Open to opportunities in HR and OD" data-ar="متاح لفرص الموارد البشرية والتطوير التنظيمي">Open to opportunities in HR and OD</div>
   <div class="contact-row">
     <a class="mag primary" href="mailto:aafahad171@gmail.com"><span>aafahad171@gmail.com</span></a>
@@ -605,6 +649,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   <div class="contact-quote">
     <span data-en="Data is what you see, insight is what you understand." data-ar="البيانات هي ما تراه، والرؤية هي ما تدركه.">Data is what you see, insight is what you understand.</span>
     <span data-en="Fahad Almalki, Jeddah 2026" data-ar="فهد المالكي، جدة 2026">Fahad Almalki, Jeddah 2026</span>
+  </div>
   </div>
 </section>
 </main>
@@ -696,10 +741,10 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
     var st={f:0};
     function upd(){want=Math.round(st.f);draw(want)}
     /* clouds -> Jeddah tower -> through the glass -> atrium, one continuous shot */
+    gsap.set('.hero-row',{autoAlpha:0});
     var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=520%',pin:true,scrub:.6}});
     tl.to(st,{f:191,ease:'none',duration:1,onUpdate:upd},0)
       .to('#heroName,.hero-meta',{yPercent:-30,autoAlpha:0,ease:'none',duration:.1},.02)
-      .fromTo('.hero-row',{autoAlpha:1},{autoAlpha:0,ease:'none',duration:.06,immediateRender:false},.02)
       .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},.4)
       .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},.54)
       .to('#hero',{'--veil':0,ease:'none',duration:.1},.5);
@@ -708,15 +753,7 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   })();
 
   /* marquee: always moving, speeds up with scroll */
-  var mq=document.getElementById('marquee');
-  mq.innerHTML+=mq.innerHTML;
-  var mx=0, boost=0;
-  ScrollTrigger.create({onUpdate:function(s){boost=Math.min(14,Math.abs(s.getVelocity())/220)}});
-  gsap.ticker.add(function(){
-    var half=mq.scrollWidth/2; mx-=(.7+boost); boost*=.93;
-    if(mx<=-half) mx+=half;
-    mq.style.transform='translate3d('+mx+'px,0,0)';
-  });
+  gsap.from('#marquee span',{y:24,autoAlpha:0,duration:.9,ease:'power3.out',stagger:.09,scrollTrigger:{trigger:'#marquee',start:'top 88%'}});
 
   /* manifesto: words light up as you read */
   var words=splitWords(document.getElementById('bigText'));
@@ -746,13 +783,10 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   gsap.to('#tlFill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#timeline',start:'top 70%',end:'bottom 70%',scrub:true}});
   gsap.utils.toArray('.job').forEach(function(j){gsap.from(j,{x:RTL?-40:40,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:j,start:'top 85%'}})});
 
-  gsap.set('#closingImg',{autoAlpha:0});
-  gsap.timeline({scrollTrigger:{trigger:'#closing',start:'top 45%'}})
-    .to('#closingImg',{autoAlpha:.7,duration:.06}).to('#closingImg',{autoAlpha:.12,duration:.09})
-    .to('#closingImg',{autoAlpha:.9,duration:.05}).to('#closingImg',{autoAlpha:.3,duration:.12})
-    .to('#closingImg',{autoAlpha:1,duration:.7,ease:'power2.out'})
-    .from('#ctaBig .ln',{y:30,autoAlpha:0,duration:1.2,ease:'expo.out',stagger:.5},'-=.2');
-  gsap.from('.contact-row .mag',{y:30,autoAlpha:0,duration:.9,ease:'power3.out',stagger:.07,scrollTrigger:{trigger:'.contact-row',start:'top 95%'}});
+  gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top top',end:'+=110%',pin:true,scrub:.6}})
+    .fromTo('#ctaBig',{y:function(){return innerHeight*.62},autoAlpha:0},{y:0,autoAlpha:1,ease:'power2.out',duration:.55},0)
+    .fromTo('.contact-foot',{y:24,autoAlpha:0},{y:0,autoAlpha:1,ease:'none',duration:.25},.6)
+    .to({}, {duration:.15});
 
   if(fine){
     var cur=document.getElementById('cursor'), ring=document.getElementById('cursorRing');
@@ -786,9 +820,9 @@ html[lang="en"] .hero .hero-name{text-transform:uppercase;letter-spacing:.22em;f
   var W=[['#journey',null],['#wGallery','#experience'],['#wOffice','#contact']];
   W.forEach(function(a,i){
     if(!a[1]) return;
-    gsap.timeline({scrollTrigger:{trigger:a[1],start:'top 150%',end:'top 40%',scrub:.6}})
-      .fromTo(W[i-1][0],{'--z':1},{'--z':3.6,ease:'power2.in',duration:1,immediateRender:false},0)
-      .fromTo(a[0],{'--z':1.8,opacity:0},{'--z':1,opacity:1,ease:'power2.out',duration:.55,immediateRender:false},.45);
+    gsap.timeline({scrollTrigger:{trigger:a[1],start:i==2?'top 160%':'top 150%',end:i==2?'top top':'top 40%',scrub:.6}})
+      .fromTo(W[i-1][0],{'--z':1},{'--z':i==2?11:3.6,ease:'power2.in',duration:1,immediateRender:false},0)
+      .fromTo(a[0],{'--z':i==2?1.35:1.8,opacity:0},{'--z':1,opacity:1,ease:'power2.out',duration:i==2?.32:.55,immediateRender:false},i==2?.68:.45);
   });
   gsap.fromTo('#wGallery',{'--d':1},{'--d':1.14,ease:'none',scrollTrigger:{trigger:'#experience',start:'top bottom',endTrigger:'#contact',end:'top 150%',scrub:true}});
 
