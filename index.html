@@ -837,9 +837,10 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
     var heroEl=document.getElementById('hero');
     function cl(x){return x<0?0:x>1?1:x}
     var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.5)/.1))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:1.1}});
+    window.__heroStop=E.a/E.b; /* the moment the tower is fully in view = the tagline stop */
     tl.to(st,{f:E.b,ease:'none',duration:1,onUpdate:upd},0)
-      .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},.4)
-      .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},.54);
+      .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},window.__heroStop-.12)
+      .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},window.__heroStop+.08);
     /* atrium -> up to the org-chart floor */
     gsap.fromTo(st,{f:E.b},{f:E.c,ease:'none',immediateRender:false,onUpdate:upd,scrollTrigger:{trigger:'#work',start:'top 185%',end:'top 75%',scrub:1.1}});
   })();
@@ -936,6 +937,7 @@ html[dir="rtl"] .hero .hero-name .ln.sweep{-webkit-mask-image:linear-gradient(27
       if(!shot) return;
       var a=Math.max(0,Math.min(max,t.start)), b=Math.max(0,Math.min(max,t.end));
       pts.push(a,b); scenes.push([a,b,v.trigger==='#work']);
+      if(v.trigger==='#hero'&&window.__heroStop){var m=a+(b-a)*window.__heroStop;pts.push(m);scenes.push([a,m,false],[m,b,false])}
     });
     document.querySelectorAll('#approach,#numbers,#experience,.split>div').forEach(function(el){
       var r=el.getBoundingClientRect(), top=r.top+lenis.animatedScroll, h=r.height;
