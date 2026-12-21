@@ -490,6 +490,9 @@ header nav a{color:#f6ecd9;opacity:.92;text-shadow:0 0 12px rgba(240,200,120,.35
 header nav a:hover{opacity:1;color:#fff}
 header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 @media (max-width:900px){header .head-end{padding:6px;gap:0}}
+.hero .hero-row::before{content:none}
+.hero .hero-tag{display:inline-block;font-size:clamp(20px,2.3vw,38px);line-height:1.6;padding:20px 30px;border:1px solid rgba(240,210,150,.7);border-radius:16px;background:rgba(9,11,19,.2);box-shadow:0 0 12px rgba(240,200,120,.42),0 0 46px rgba(240,200,120,.16),inset 0 0 16px rgba(240,200,120,.08);text-shadow:0 2px 30px rgba(0,0,0,.6)}
+@media (max-width:900px){.hero .hero-tag{padding:14px 18px;font-size:clamp(18px,5.2vw,26px)}.hero .hero-row{left:16px;right:16px;max-width:none;text-align:center}}
 </style>
 </head>
 <body>
@@ -950,8 +953,8 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
     var wp=null; ScrollTrigger.getAll().forEach(function(t){if(t.vars&&t.vars.trigger==='#work'&&t.vars.pin)wp=t});
     R.forEach(function(r){
       if(r[2]==='#work'&&wp){r[0]=Math.min(r[0],Math.max(0,centre('#numbers')));r[1]=wp.start}
-      if(r[2]==='#experience'){if(wp)r[0]=wp.end;r[1]=topOf('#experience')-vh*.09}
-      if(r[2]==='#contact'){var cs=document.querySelectorAll('.split>div');if(cs.length)r[0]=Math.min(r[0],centre(cs[cs.length-1]))}
+      if(r[2]==='#experience'){if(wp)r[0]=wp.end;r[1]=topOf('#experience')-Math.max(vh*.15,128)}
+      if(r[2]==='#contact'){var cs=document.querySelectorAll('.split>div');if(cs.length){var cr=cs[cs.length-1].getBoundingClientRect();/* never start while the certificates are still being read: only once the whole card has been seen */ r[0]=Math.min(r[1]-vh*.25,Math.max(r[0],cr.top+lenis.animatedScroll+cr.height-vh*.86))}}
     });
     SNAP.shots=R.filter(function(r){return r[1]-r[0]>vh*.2}).sort(function(x,y){return x[0]-y[0]});
     window.__snap=SNAP;
