@@ -533,7 +533,7 @@ main{overflow-x:clip}
   </div>
 </header>
 
-<div class="world" id="world" aria-hidden="true"><canvas class="journey" id="journey" width="1280" height="720"></canvas></div>
+<div class="world" id="world" aria-hidden="true"><canvas class="journey" id="journey" width="1280" height="720"></canvas><img id="wOffice" src="journey/office-wide.jpg" alt=""></div>
 <main id="top">
 <section class="hero" id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
@@ -1013,8 +1013,10 @@ main{overflow-x:clip}
     gsap.fromTo(J.st,{f:J.E.d},{f:J.E.e,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 175%',end:'top 80%',scrub:.5}});
     /* the golden door opens: he sits far, the camera pushes in and settles on the office still */
     gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 80%',end:'max',scrub:.5}})
-      .fromTo(J.st,{f:J.E.e},{f:J.E.f,ease:'none',duration:1,immediateRender:false,onUpdate:J.upd},0);
+      .fromTo(J.st,{f:J.E.e},{f:J.E.f,ease:'none',duration:1,immediateRender:false,onUpdate:J.upd},0)
+      .fromTo('#wOffice',{'--z':1,opacity:0},{'--z':1,opacity:1,ease:'none',duration:.015,immediateRender:false},.985);
   }
+  (function(){var o=document.getElementById('wOffice'),n=0;function again(){if(n++<4)setTimeout(function(){o.src='journey/office-wide.jpg?r='+n},800*n)}o.addEventListener('error',again);if(o.complete&&!o.naturalWidth)again()})();
 
 
   /* camera shots: ranges of scroll where the film plays. Content areas scroll freely; only a shot never stops half-way */
