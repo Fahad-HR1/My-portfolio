@@ -497,6 +497,13 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 .hero .hero-tag{display:inline-block;font-size:clamp(28px,3.1vw,54px);line-height:1.55;padding:26px 40px;border:1px solid rgba(240,210,150,.7);border-radius:16px;background:rgba(9,11,19,.2);box-shadow:0 0 12px rgba(240,200,120,.42),0 0 46px rgba(240,200,120,.16),inset 0 0 16px rgba(240,200,120,.08);text-shadow:0 2px 30px rgba(0,0,0,.6)}
 @media (max-width:900px){.hero .hero-tag{padding:14px 18px;font-size:clamp(18px,5.2vw,26px)}.hero .hero-row{left:16px;right:16px;max-width:none;text-align:center}}
 @media (max-width:900px){html:not([dir="rtl"]) .hero .hero-tag{font-size:clamp(13px,4vw,24px)}}
+.films{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 10px 0}
+.film{position:relative;display:block;padding:0;border:1px solid rgba(240,217,168,.4);border-radius:10px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:4/5}
+.film img,.film video{display:block;width:100%;height:100%;object-fit:cover}
+.film-play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(240,217,168,.9);background:rgba(9,11,19,.55);backdrop-filter:blur(4px)}
+.film-play::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-35%,-50%);border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #f0d9a8}
+.film-name{position:absolute;inset-inline:0;bottom:0;padding:18px 10px 8px;font-size:12.5px;color:#f3ead9;text-align:center;background:linear-gradient(transparent,rgba(5,6,12,.85))}
+.film.on .film-play,.film.on .film-name{display:none}
 </style>
 </head>
 <body>
@@ -623,6 +630,18 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
           <div class="panel-idx">03</div>
           <h3 data-en="Training and development framework" data-ar="إطار التعلم والتطوير">Training and development framework</h3>
           <p data-en="Designed and built a comprehensive L&amp;D framework from scratch using the Kirkpatrick Model and grounded in academic research. Presented to and approved by Al Nahdi Transportation Company management, with a structured 90-day implementation plan." data-ar="صمّمت وبنيت إطار تعلم وتطوير شامل من الصفر باستخدام نموذج كيركباتريك ومستند إلى أبحاث أكاديمية. عُرض وتمت الموافقة عليه من قِبل إدارة شركة النهدي للنقليات، مع خطة تنفيذ منظمة لمدة 90 يوماً.">Designed and built a comprehensive L&amp;D framework from scratch using the Kirkpatrick Model and grounded in academic research. Presented to and approved by Al Nahdi Transportation Company management, with a structured 90-day implementation plan.</p>
+        </div>
+      </article>
+
+      <article class="panel panel-films">
+        <div class="films">
+          <button class="film" type="button" data-film="media/leak.mp4" aria-label="Play"><img src="media/leak.webp" alt="" width="600" height="750" loading="lazy"><span class="film-play"></span><span class="film-name" data-en="Attrition" data-ar="التسرب">Attrition</span></button>
+          <button class="film" type="button" data-film="media/dot.mp4" aria-label="Play"><img src="media/dot.webp" alt="" width="600" height="750" loading="lazy"><span class="film-play"></span><span class="film-name" data-en="The Dot" data-ar="النقطة">The Dot</span></button>
+        </div>
+        <div class="panel-body">
+          <div class="panel-idx">04</div>
+          <h3 data-en="Short films" data-ar="أعمال مرئية">Short films</h3>
+          <p data-en="Two short films I made about HR and organization development. Tap to play." data-ar="مقطعان قصيران من صناعتي عن الموارد البشرية والتطوير التنظيمي. اضغط للتشغيل.">Two short films I made about HR and organization development. Tap to play.</p>
         </div>
       </article>
     </div>
@@ -997,6 +1016,14 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
   document.getElementById('vClose').onclick=function(){dlg.close()};
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 })();
+</script>
+<script>
+document.querySelectorAll('.film').forEach(function(b){b.addEventListener('click',function(){
+  if(b.classList.contains('on'))return;
+  document.querySelectorAll('.film video').forEach(function(v){v.pause()});
+  var v=document.createElement('video');v.src=b.dataset.film;v.controls=true;v.playsInline=true;v.preload='auto';
+  b.querySelector('img').replaceWith(v);b.classList.add('on');v.play();
+})});
 </script>
 </body>
 </html>
