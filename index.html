@@ -815,7 +815,7 @@ main{overflow-x:clip}
 
   var heroVisible=true;
   var loader=document.getElementById('loader');
-  if(reduce||!window.gsap||!window.Lenis){ window.__pState.progress=1; loader.remove(); document.getElementById('cursor').remove(); document.getElementById('cursorRing').remove(); return; }
+  if(reduce||!window.gsap||!window.Lenis||!window.ScrollTrigger){ window.__pState.progress=1; loader.remove(); document.getElementById('cursor').remove(); document.getElementById('cursorRing').remove(); return; }
 
   gsap.registerPlugin(ScrollTrigger);
   var P=window.__pState={progress:0,alpha:1};
@@ -902,7 +902,7 @@ main{overflow-x:clip}
       while(nextLow<N&&imgs[nextLow]) nextLow++;
       return nextLow<N?nextLow:-1;
     }
-    function done(i,ok){ inflight--; if(ok){ if(i<HERO)heroDone++; if(Math.abs(i-want)<=AHEAD+KEEP) prep(want); else if(!useBlob&&i<=want&&i>cur) draw(want) } pump() }
+    function done(i,ok){ inflight--; if(i<HERO)heroDone++; if(ok){ if(Math.abs(i-want)<=AHEAD+KEEP) prep(want); else if(!useBlob&&i<=want&&i>cur) draw(want) } pump() }
     function pump(){
       while(inflight<MAXQ){
         var i=pick(); if(i<0) return;
