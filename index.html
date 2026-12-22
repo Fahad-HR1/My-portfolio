@@ -503,7 +503,7 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 #filmDlg video{display:block;max-height:86vh;max-width:92vw;border-radius:12px;background:#000}
 #filmDlg .x{position:absolute;top:-14px;inset-inline-end:-14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(240,217,168,.7);background:#0b0d16;color:#f0d9a8;font-size:16px;cursor:pointer}
 #filmDlg{overflow:visible}
-.panel.film-card{align-self:flex-start}.film-card .panel-body{padding:11px 16px 12px;display:block;text-align:center}.film-card h3{font-size:15px;font-weight:400;line-height:1.4}
+.panel.film-card{align-self:stretch;display:flex;flex-direction:column}.film-card .film-media{flex:1 1 auto;aspect-ratio:auto;min-height:0;background:#000}.film-card .film-media > img{height:100%;object-fit:cover}.film-card .panel-body{padding:11px 16px 12px;display:block;text-align:center}.film-card h3{font-size:15px;font-weight:400;line-height:1.4}
 </style>
 </head>
 <body>
@@ -636,7 +636,7 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
       <article class="panel film-card">
         <div class="panel-media film-media" data-film="media/leak.mp4">
           <div class="chips"><span class="chip" data-en="Film" data-ar="مقطع">Film</span></div>
-          <img src="media/leak.webp" alt="" width="1080" height="486" loading="lazy">
+          <img src="media/leak.webp" alt="" width="720" height="900" loading="lazy">
           <span class="film-play"></span>
           <button class="chip gallery-btn" type="button" data-en="Watch the film" data-ar="شاهد المقطع">Watch the film</button>
         </div>
@@ -648,7 +648,7 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
       <article class="panel film-card">
         <div class="panel-media film-media" data-film="media/dot.mp4">
           <div class="chips"><span class="chip" data-en="Film" data-ar="مقطع">Film</span></div>
-          <img src="media/dot.webp" alt="" width="1080" height="486" loading="lazy">
+          <img src="media/dot.webp" alt="" width="720" height="900" loading="lazy">
           <span class="film-play"></span>
           <button class="chip gallery-btn" type="button" data-en="Watch the film" data-ar="شاهد المقطع">Watch the film</button>
         </div>
@@ -822,6 +822,8 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 
   var SNAP={shots:[],busy:false,last:0,touching:false};
   var lenis=new Lenis({lerp:.1,wheelMultiplier:1.15,touchMultiplier:1.2,virtualScroll:function(d){
+    /* sideways wheel / trackpad swipe also moves the page */
+    if(d.event&&d.event.type==='wheel'&&Math.abs(d.deltaX)>Math.abs(d.deltaY)) d.deltaY=(document.documentElement.dir==='rtl'?-1:1)*d.deltaX;
     var v=d.deltaY; if(!v) return;
     SNAP.busy=false; SNAP.last=performance.now(); SNAP.dir=v>0?1:-1;
     /* soft speed ceiling: the page may run at most ~0.8 screen ahead of what is shown; extra input is trimmed, never dropped */
