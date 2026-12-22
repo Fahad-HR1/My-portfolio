@@ -422,7 +422,6 @@ html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
 .marquee-track{display:inline-flex;flex-wrap:nowrap;justify-content:flex-start;gap:0;font-size:15px!important;font-weight:400!important}
 .marquee-track span,.marquee-track span:nth-child(even){display:inline-flex;align-items:center;gap:0;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#f6e7c4;text-shadow:0 0 12px rgba(240,200,120,.6)}
 .marquee-track span::after{display:block;content:"";width:5px;height:5px;margin:0 30px;border-radius:0;transform:rotate(45deg);background:#f0d296;box-shadow:0 0 10px #f0c878}
-.marquee{padding:1px 0;font-size:0;line-height:0;border-block:1px solid rgba(240,210,150,.5);box-shadow:0 0 8px rgba(240,200,120,.22)}.marquee-track{font-size:10px!important;font-weight:300!important;letter-spacing:.03em;line-height:14px;vertical-align:top}.marquee-track span,.marquee-track span:nth-child(even){text-shadow:0 0 8px rgba(240,200,120,.35)}.marquee-track span::after{width:3px;height:3px;margin:0 24px}
 .data-scene{width:min(660px,calc(100% - var(--pad)*2));padding:34px 40px;background:rgba(9,11,19,.62)}
 .numbers{gap:34px 44px}
 .num b{font-size:clamp(46px,4.8vw,80px);font-weight:400}
@@ -504,6 +503,8 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 #filmDlg .x{position:absolute;top:-14px;inset-inline-end:-14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(240,217,168,.7);background:#0b0d16;color:#f0d9a8;font-size:16px;cursor:pointer}
 #filmDlg{overflow:visible}
 .panel.film-card{align-self:stretch;display:flex;flex-direction:column}.film-card .film-media{flex:1 1 auto;aspect-ratio:auto;min-height:0;background:#000}.film-card .film-media > img{height:100%;object-fit:cover}.film-card .panel-body{padding:11px 16px 12px;display:block;text-align:center}.film-card h3{font-size:15px;font-weight:400;line-height:1.4}
+header .head-end{padding:4px 7px 4px 18px;gap:20px}html[dir="rtl"] header .head-end{padding:4px 18px 4px 7px}header nav{font-size:13.5px;gap:24px}header .lang{padding:3px 12px;font-size:12.5px}
+@media (max-width:900px){header .head-end,html[dir="rtl"] header .head-end{padding:4px;gap:0}}
 </style>
 </head>
 <body>
