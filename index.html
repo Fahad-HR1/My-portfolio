@@ -497,13 +497,12 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 .hero .hero-tag{display:inline-block;font-size:clamp(28px,3.1vw,54px);line-height:1.55;padding:26px 40px;border:1px solid rgba(240,210,150,.7);border-radius:16px;background:rgba(9,11,19,.2);box-shadow:0 0 12px rgba(240,200,120,.42),0 0 46px rgba(240,200,120,.16),inset 0 0 16px rgba(240,200,120,.08);text-shadow:0 2px 30px rgba(0,0,0,.6)}
 @media (max-width:900px){.hero .hero-tag{padding:14px 18px;font-size:clamp(18px,5.2vw,26px)}.hero .hero-row{left:16px;right:16px;max-width:none;text-align:center}}
 @media (max-width:900px){html:not([dir="rtl"]) .hero .hero-tag{font-size:clamp(13px,4vw,24px)}}
-.films{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 10px 0}
-.film{position:relative;display:block;padding:0;border:1px solid rgba(240,217,168,.4);border-radius:10px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:4/5}
-.film img,.film video{display:block;width:100%;height:100%;object-fit:cover}
-.film-play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(240,217,168,.9);background:rgba(9,11,19,.55);backdrop-filter:blur(4px)}
-.film-play::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-35%,-50%);border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #f0d9a8}
-.film-name{position:absolute;inset-inline:0;bottom:0;padding:18px 10px 8px;font-size:12.5px;color:#f3ead9;text-align:center;background:linear-gradient(transparent,rgba(5,6,12,.85))}
-.film.on .film-play,.film.on .film-name{display:none}
+.film-media{cursor:pointer}.film-media > img{width:100%;object-position:center}
+.film-play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;border:1px solid rgba(240,217,168,.9);background:rgba(9,11,19,.55);z-index:2}
+.film-play::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-35%,-50%);border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent #f0d9a8}
+#filmDlg video{display:block;max-height:86vh;max-width:92vw;border-radius:12px;background:#000}
+#filmDlg .x{position:absolute;top:-14px;inset-inline-end:-14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(240,217,168,.7);background:#0b0d16;color:#f0d9a8;font-size:16px;cursor:pointer}
+#filmDlg{overflow:visible}
 </style>
 </head>
 <body>
@@ -633,15 +632,31 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
         </div>
       </article>
 
-      <article class="panel panel-films">
-        <div class="films">
-          <button class="film" type="button" data-film="media/leak.mp4" aria-label="Play"><img src="media/leak.webp" alt="" width="600" height="750" loading="lazy"><span class="film-play"></span><span class="film-name" data-en="Attrition" data-ar="التسرب">Attrition</span></button>
-          <button class="film" type="button" data-film="media/dot.mp4" aria-label="Play"><img src="media/dot.webp" alt="" width="600" height="750" loading="lazy"><span class="film-play"></span><span class="film-name" data-en="The Dot" data-ar="النقطة">The Dot</span></button>
+      <article class="panel">
+        <div class="panel-media film-media" data-film="media/leak.mp4">
+          <div class="chips"><span class="chip" data-en="Film" data-ar="مقطع">Film</span></div>
+          <img src="media/leak.webp" alt="" width="1080" height="486" loading="lazy">
+          <span class="film-play"></span>
+          <button class="chip gallery-btn" type="button" data-en="Watch the film" data-ar="شاهد المقطع">Watch the film</button>
         </div>
         <div class="panel-body">
           <div class="panel-idx">04</div>
-          <h3 data-en="Short films" data-ar="أعمال مرئية">Short films</h3>
-          <p data-en="Two short films I made about HR and organization development. Tap to play." data-ar="مقطعان قصيران من صناعتي عن الموارد البشرية والتطوير التنظيمي. اضغط للتشغيل.">Two short films I made about HR and organization development. Tap to play.</p>
+          <h3 data-en="Attrition" data-ar="التسرب">Attrition</h3>
+          <p data-en="A short film I made about employee attrition." data-ar="مقطع قصير من صناعتي عن التسرب الوظيفي.">A short film I made about employee attrition.</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-media film-media" data-film="media/dot.mp4">
+          <div class="chips"><span class="chip" data-en="Film" data-ar="مقطع">Film</span></div>
+          <img src="media/dot.webp" alt="" width="1080" height="486" loading="lazy">
+          <span class="film-play"></span>
+          <button class="chip gallery-btn" type="button" data-en="Watch the film" data-ar="شاهد المقطع">Watch the film</button>
+        </div>
+        <div class="panel-body">
+          <div class="panel-idx">05</div>
+          <h3 data-en="The Dot" data-ar="النقطة">The Dot</h3>
+          <p data-en="A short film I made: every organization is people in motion." data-ar="مقطع قصير من صناعتي: كل منظمة ناس في حركة دائمة.">A short film I made: every organization is people in motion.</p>
         </div>
       </article>
     </div>
@@ -853,7 +868,7 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
   /* journey: the descent through the clouds is a frame sequence driven by scroll */
   P.alpha=0; P.progress=1;
   (function(){
-    var cv=document.getElementById('journey'), cx=cv.getContext('2d'), SEG={"a":[0,2,4,6,8,9,10,12,14,16,18,20,22,23,24,26,28,29,30,32,34,35,36,38,40,41,42,43,44,46,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,128,130,131,132,133,134,136,138,140,142,143,144,146,148,150,152,153,154,156,158,159,160,161,162,164,166,167,168,169,170,171,172,173,174,175,176,178,180,181,182,183,184],"b":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138],"c":[0,3,5,7,9,11,13,14,16,17,19,20,21,22,23,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,82,83,84,86,88,90,92,95],"d":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,202,204,206,208,210,212,214,216,218,220,222,224,226,228,230,232,234,236,238,240,242,244,246,248,250,252,254,256,258,260,262,264,266,268,270,272,274,276,278,280,282,284,286,288,290,292,294,296,298,300,302,304,306,308,310,312,314,316,318,320,322,324,326,328,330,332,334,336,338,340,342,344,346,348,350,352,354,356,358,360,362,364,366,368,370,372,374,376,378,380,382,384,386,388,390,391],"e":[0,2,4,6,7,9,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50],"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135]}, FR=[], E={}, imgs=[], cur=-1, want=0;
+    var cv=document.getElementById('journey'), cx=cv.getContext('2d'), SEG={"a":[0,2,4,6,8,9,10,12,14,16,18,20,22,23,24,26,28,29,30,32,34,35,36,38,40,41,42,43,44,46,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,128,130,131,132,133,134,136,138,140,142,143,144,146,148,150,152,153,154,156,158,159,160,161,162,164,166,167,168,169,170,171,172,173,174,175,176,178,180,181,182,183,184],"b":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96],"c":[0,3,5,7,9,11,13,14,16,17,19,20,21,22,23,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,82,83,84,86,88,90,92,95],"d":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,202,204,206,208,210,212,214,216,218,220,222,224,226,228,230,232,234,236,238,240,242,244,246,248,250,252,254,256,258,260,262,264,266,268,270,272,274,276,278,280,282,284,286,288,290,292,294,296,298,300,302,304,306,308,310,312,314,316,318,320,322,324,326,328,330,332,334,336,338,340,342,344,346,348,350,352,354,356,358,360,362,364,366,368,370,372,374,376,378,380,382,384,386,388,390,391],"e":[0,2,4,6,7,9,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50],"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135]}, FR=[], E={}, imgs=[], cur=-1, want=0;
     function draw(i){
       for(var k=i;k>=0;k--){ if(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth){ if(k!==cur){cx.drawImage(imgs[k],0,0,cv.width,cv.height);cur=k} return; } }
     }
@@ -867,9 +882,9 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
     gsap.set('.hero-row',{autoAlpha:0});
     var heroEl=document.getElementById('hero');
     function cl(x){return x<0?0:x>1?1:x}
-    var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.42)/.09))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=480%',pin:true,scrub:.5}});
-    window.__heroStop=.41; /* the moment the tower is fully in view = the tagline stop */
-    tl.to(st,{f:E.a,ease:'none',duration:.41,onUpdate:upd},0).to(st,{f:E.b,ease:'none',duration:.59,onUpdate:upd},.41)
+    var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.5)/.1))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.5}});
+    window.__heroStop=.49; /* the moment the tower is fully in view = the tagline stop */
+    tl.to(st,{f:E.a,ease:'none',duration:.49,onUpdate:upd},0).to(st,{f:E.b,ease:'none',duration:.51,onUpdate:upd},.49)
       .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},window.__heroStop-.12)
       .to('.hero-row',{autoAlpha:0,ease:'none',duration:.06},window.__heroStop+.08);
     /* atrium -> up to the org-chart floor */
@@ -1017,13 +1032,15 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 })();
 </script>
+<dialog id="filmDlg" aria-label="Film"><button class="x" type="button" id="filmX" aria-label="Close">✕</button><video id="filmV" controls playsinline preload="none"></video></dialog>
 <script>
-document.querySelectorAll('.film').forEach(function(b){b.addEventListener('click',function(){
-  if(b.classList.contains('on'))return;
-  document.querySelectorAll('.film video').forEach(function(v){v.pause()});
-  var v=document.createElement('video');v.src=b.dataset.film;v.controls=true;v.playsInline=true;v.preload='auto';
-  b.querySelector('img').replaceWith(v);b.classList.add('on');v.play();
-})});
+(function(){var d=document.getElementById('filmDlg'),v=document.getElementById('filmV');
+  document.querySelectorAll('[data-film]').forEach(function(m){m.addEventListener('click',function(){v.src=m.dataset.film;d.showModal();v.play()})});
+  function shut(){v.pause();d.close()}
+  document.getElementById('filmX').onclick=shut;
+  d.addEventListener('click',function(e){if(e.target===d)shut()});
+  d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load()});
+})();
 </script>
 </body>
 </html>
