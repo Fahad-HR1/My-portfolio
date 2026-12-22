@@ -505,6 +505,8 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 .panel.film-card{align-self:stretch;display:flex;flex-direction:column}.film-card .film-media{flex:1 1 auto;aspect-ratio:auto;min-height:0;background:#000}.film-card .film-media > img{height:100%;object-fit:cover}.film-card .panel-body{padding:11px 16px 12px;display:block;text-align:center}.film-card h3{font-size:15px;font-weight:400;line-height:1.4}
 header .head-end{padding:4px 7px 4px 18px;gap:20px}html[dir="rtl"] header .head-end{padding:4px 18px 4px 7px}header nav{font-size:13.5px;gap:24px}header .lang{padding:3px 12px;font-size:12.5px}
 @media (max-width:900px){header .head-end,html[dir="rtl"] header .head-end{padding:4px;gap:0}}
+/* nothing may push the page sideways on phones (cards slide in from the side): clip, which keeps pinned scenes working */
+main{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -842,26 +844,34 @@ header .head-end{padding:4px 7px 4px 18px;gap:20px}html[dir="rtl"] header .head-
   gsap.set([c1,c2],{yPercent:115});
   gsap.set('.hero .rv,.scroll-cue,header',{autoAlpha:0,y:20});
   lenis.stop();
-  var count={v:0}, cnt=document.getElementById('loaderCount');
-  gsap.timeline()
-    .to(count,{v:100,duration:1.3,ease:'power2.inOut',onUpdate:function(){cnt.textContent=Math.round(count.v)}})
-    .to('#loaderBar',{scaleX:1,duration:1.3,ease:'power2.inOut'},0)
+  /* the counter follows the real download of the opening shot (clouds -> tower -> atrium), so the first scroll never plays half-loaded frames */
+  var count={v:0}, cnt=document.getElementById('loaderCount'), introT0=performance.now(), shown=0;
+  var intro=gsap.timeline({paused:true})
     .to(loader,{yPercent:-100,duration:.9,ease:'expo.inOut'},'+=.1')
     .to(c1,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.35')
     .to(c2,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.95')
     .to('.hero .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7')
     .add(function(){loader.remove();lenis.start()},'-=1.4');
+  function introTick(){
+    var t=Math.min(1,(performance.now()-introT0)/1300), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    var r=window.__heroLoad?window.__heroLoad():1; if(performance.now()-introT0>9000) r=1;
+    var v=Math.min(e,r); if(v>shown) shown=shown+(v-shown)*.25+.002; if(shown>v) shown=v;
+    cnt.textContent=Math.round(shown*100); gsap.set('#loaderBar',{scaleX:shown});
+    if(shown>=.999){gsap.ticker.remove(introTick);cnt.textContent='100';intro.play()}
+  }
+  gsap.ticker.add(introTick);
 
   /* name loop: words descend softly from above and settle, hold, then sink slowly downward and dissolve */
   function nameLoop(){
     if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     var C=gsap.utils.toArray('.hero .hero-name .ch');
-    gsap.timeline({repeat:-1,delay:3.4})
+    var nl=gsap.timeline({repeat:-1,delay:3.4})
       .to({},{duration:5})
       .to(C,{y:'0.45em',opacity:0,filter:'blur(10px)',duration:3,ease:'sine.inOut',stagger:{each:RTL?.35:.08}})
       .set(C,{y:'-0.6em',filter:'blur(12px)'})
       .to({},{duration:1})
       .to(C,{y:0,opacity:1,filter:'blur(0px)',duration:3.2,ease:'power3.out',stagger:{each:RTL?.4:.09}});
+    window.__nameLoop=nl;
   }
   nameLoop();
 
@@ -869,20 +879,57 @@ header .head-end{padding:4px 7px 4px 18px;gap:20px}html[dir="rtl"] header .head-
   P.alpha=0; P.progress=1;
   (function(){
     var cv=document.getElementById('journey'), cx=cv.getContext('2d'), SEG={"a":[0,2,4,6,8,9,10,12,14,16,18,20,22,23,24,26,28,29,30,32,34,35,36,38,40,41,42,43,44,46,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,128,130,131,132,133,134,136,138,140,142,143,144,146,148,150,152,153,154,156,158,159,160,161,162,164,166,167,168,169,170,171,172,173,174,175,176,178,180,181,182,183,184],"b":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96],"c":[0,3,5,7,9,11,13,14,16,17,19,20,21,22,23,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,82,83,84,86,88,90,92,95],"d":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,202,204,206,208,210,212,214,216,218,220,222,224,226,228,230,232,234,236,238,240,242,244,246,248,250,252,254,256,258,260,262,264,266,268,270,272,274,276,278,280,282,284,286,288,290,292,294,296,298,300,302,304,306,308,310,312,314,316,318,320,322,324,326,328,330,332,334,336,338,340,342,344,346,348,350,352,354,356,358,360,362,364,366,368,370,372,374,376,378,380,382,384,386,388,390,391],"e":[0,2,4,6,7,9,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50],"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191]}, FR=[], E={}, imgs=[], cur=-1, want=0;
+    /* frames arrive as small compressed files; only the ones around the playhead are decoded (off the main thread),
+       so scrolling never waits on image decoding and memory stays low on phones */
+    var touch=matchMedia('(pointer:coarse)').matches, AHEAD=touch?18:40, KEEP=touch?16:36, blobs=[], bm={}, decoding=0, MAXD=touch?4:6;
+    var useBlob=!!(window.createImageBitmap&&window.fetch);
+    function src(k){ if(bm[k]) return bm[k]; if(!useBlob){var im=imgs[k];return im&&im.complete&&im.naturalWidth?im:null} return null }
     function draw(i){
-      for(var k=i;k>=0;k--){ if(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth){ if(k!==cur){cx.drawImage(imgs[k],0,0,cv.width,cv.height);cur=k} return; } }
+      for(var k=i;k>=0;k--){ var o=src(k); if(o){ if(k!==cur){cx.drawImage(o,0,0,cv.width,cv.height);cur=k} break; } }
+      prep(i);
+    }
+    function prep(i){
+      if(!useBlob) return;
+      for(var k in bm){ k=+k; if(k<i-KEEP||k>i+AHEAD+KEEP){ if(bm[k]&&bm[k].close)bm[k].close(); delete bm[k]; } }
+      for(var d=0;d<=AHEAD+KEEP&&decoding<MAXD;d++){
+        var j=d<=AHEAD?i+d:i-(d-AHEAD); if(j<0||j>=N||j in bm||!blobs[j]) continue;
+        (function(j){ bm[j]=0; decoding++;
+          createImageBitmap(blobs[j]).then(function(b){ decoding--; if(!(j in bm)||Math.abs(j-want)>AHEAD+KEEP){b.close&&b.close();delete bm[j]}else{bm[j]=b; if(j<=want&&j>cur)draw(want)} prep(want) },
+                                    function(){ decoding--; delete bm[j]; });
+        })(j);
+      }
     }
     'abcdef'.split('').forEach(function(k){SEG[k].forEach(function(n){FR.push('journey/'+k+'/'+('00'+n).slice(-3)+'.webp')});E[k]=FR.length-1});
-    var N=FR.length;
-    for(var i=0;i<N;i++){(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(i<=want)draw(want)};im.src=FR[i];imgs[i]=im})(i)}
+    var N=FR.length, HERO=E.a+21, heroDone=0, inflight=0, MAXQ=12, nextLow=0;
+    window.__heroLoad=function(){return Math.min(1,heroDone/HERO)};
+    /* a few downloads at a time, nearest to what the visitor is about to see first; the opening shot always comes first */
+    function pick(){
+      for(var k=Math.max(0,want);k<N&&k<want+120;k++) if(!imgs[k]) return k;
+      while(nextLow<N&&imgs[nextLow]) nextLow++;
+      return nextLow<N?nextLow:-1;
+    }
+    function done(i,ok){ inflight--; if(ok){ if(i<HERO)heroDone++; if(Math.abs(i-want)<=AHEAD+KEEP) prep(want); else if(!useBlob&&i<=want&&i>cur) draw(want) } pump() }
+    function pump(){
+      while(inflight<MAXQ){
+        var i=pick(); if(i<0) return;
+        inflight++;
+        if(useBlob){ imgs[i]=1;
+          (function(i,tries){ (function go(){ fetch(FR[i]).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){blobs[i]=b;done(i,1)},function(){ if(tries++<2) setTimeout(go,600); else done(i,0) }) })() })(i,0);
+        } else {
+          (function(i){ var im=new Image(); im.decoding='async'; imgs[i]=im;
+            im.onload=function(){done(i,1)}; im.onerror=function(){done(i,0)}; im.src=FR[i]; })(i);
+        }
+      }
+    }
+    pump();
     var st={f:0};
-    function upd(){want=Math.round(st.f);draw(want)}
+    function upd(){var w=Math.round(st.f);if(w!==want){want=w;draw(want);pump()}}
     window.__jst={st:st,upd:upd,E:E};
     /* clouds -> Jeddah tower -> through the glass -> atrium, one continuous shot */
     gsap.set('.hero-row',{autoAlpha:0});
     var heroEl=document.getElementById('hero');
     function cl(x){return x<0?0:x>1?1:x}
-    var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.5)/.1))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.5}});
+    var tl=gsap.timeline({onUpdate:function(){var p=this.progress(),o=1-cl((p-.02)/.1);if(window.__nameLoop){if(o<=0&&!window.__nameLoop.paused())window.__nameLoop.pause();else if(o>0&&window.__nameLoop.paused())window.__nameLoop.resume()}heroEl.style.setProperty('--ho',o);heroEl.style.setProperty('--hy',(-6*(1-o))+'vh');heroEl.style.setProperty('--veil',1-cl((p-.5)/.1))},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=400%',pin:true,scrub:.5}});
     window.__heroStop=.49; /* the moment the tower is fully in view = the tagline stop */
     tl.to(st,{f:E.a,ease:'none',duration:.49,onUpdate:upd},0).to(st,{f:E.b,ease:'none',duration:.51,onUpdate:upd},.49)
       .fromTo('.hero-row',{autoAlpha:0,y:30},{autoAlpha:1,y:0,ease:'none',duration:.08,immediateRender:false},window.__heroStop-.12)
@@ -894,10 +941,14 @@ header .head-end{padding:4px 7px 4px 18px;gap:20px}html[dir="rtl"] header .head-
   /* marquee: always moving, speeds up with scroll */
   var mq=document.getElementById('marquee');
   mq.innerHTML+=mq.innerHTML+mq.innerHTML+mq.innerHTML;
-  var mx=0, boost=0;
+  var mx=0, boost=0, mqW=0, mqOn=true;
+  function mqMeasure(){mqW=mq.scrollWidth/4}
+  mqMeasure(); addEventListener('resize',mqMeasure); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mqMeasure);
+  if(window.IntersectionObserver) new IntersectionObserver(function(e){mqOn=e[0].isIntersecting}).observe(mq.parentNode);
   ScrollTrigger.create({onUpdate:function(s){boost=Math.min(10,Math.abs(s.getVelocity())/260)}});
   gsap.ticker.add(function(){
-    var q=mq.scrollWidth/4; mx-=(.5+boost); boost*=.93;
+    if(!mqOn) return;
+    var q=mqW; mx-=(.5+boost); boost*=.93;
     if(mx<=-q) mx+=q;
     mq.style.transform='translate3d('+mx+'px,0,0)';
   });
@@ -954,18 +1005,6 @@ header .head-end{padding:4px 7px 4px 18px;gap:20px}html[dir="rtl"] header .head-
   } else {
     document.getElementById('cursor').remove(); document.getElementById('cursorRing').remove();
   }
-  /* particles morph with the story: name -> people network -> data -> work -> reach out */
-  function morph(trigger,from,to,start,end,alpha){
-    var v={progress:to};
-    if(alpha!==undefined) v.alpha=alpha;
-    gsap.fromTo(P,{progress:from},Object.assign(v,{ease:'none',immediateRender:false,scrollTrigger:{trigger:trigger,start:start||'top 85%',end:end||'top 15%',scrub:1}}));
-  }
-  gsap.fromTo(P,{progress:1,alpha:0},{progress:2,alpha:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#approach',start:'top 85%',end:'top 15%',scrub:1}});
-  morph('#numbers',2,3);
-  morph('#work',3,4,'top 85%','top top',0.45);
-  gsap.fromTo(P,{alpha:.45},{alpha:.18,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#experience',start:'top 80%',end:'top 20%',scrub:1}});
-  gsap.fromTo(P,{alpha:.18},{alpha:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#contact',start:'top 95%',end:'top 40%',scrub:1}});
-
   /* one continuous push-in: each scene is entered by flying into the previous one */
   /* real shots between the last stations: org floor -> corridor -> golden door -> office */
   if(window.__jst){
