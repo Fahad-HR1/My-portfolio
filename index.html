@@ -867,6 +867,13 @@ main{overflow-x:clip}
     /* sideways wheel / trackpad swipe also moves the page */
     if(d.event&&d.event.type==='wheel'&&Math.abs(d.deltaX)>Math.abs(d.deltaY)) d.deltaY=(document.documentElement.dir==='rtl'?-1:1)*d.deltaX;
     var v=d.deltaY; if(!v) return;
+    /* phone width: a wheel that keeps turning still stops at the end of a shot, and rests there until the wheel pauses */
+    if(innerWidth<=900&&d.event&&d.event.type==='wheel'){
+      var now=performance.now(), y0=lenis.animatedScroll, quiet=now-(SNAP.wheelAt||0); SNAP.wheelAt=now;
+      if(SNAP.hold!==undefined&&(v<0||quiet>400||Math.abs(y0-SNAP.hold)>innerHeight)) SNAP.hold=undefined;
+      if(SNAP.hold===undefined&&v>0) SNAP.shots.forEach(function(q){if(y0>=q[0]-innerHeight*.8&&y0<q[1]-8&&lenis.targetScroll+v*1.15>=q[1]) SNAP.hold=q[1]});
+      if(SNAP.hold!==undefined){ if(!SNAP.busy&&Math.abs(y0-SNAP.hold)>2){SNAP.busy=true;lenis.scrollTo(SNAP.hold,{duration:Math.min(2,Math.max(.6,Math.abs(SNAP.hold-y0)/(innerHeight*.6))),onComplete:function(){SNAP.busy=false}})} d.deltaY=0; if(d.event.cancelable) d.event.preventDefault(); return false; }
+    }
     SNAP.busy=false; SNAP.last=performance.now(); SNAP.dir=v>0?1:-1;
     /* soft speed ceiling: the page may run at most ~0.8 screen ahead of what is shown; extra input is trimmed, never dropped */
     var gap=lenis.targetScroll-lenis.animatedScroll, cap=innerHeight*.8;
