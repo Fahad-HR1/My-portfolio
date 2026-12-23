@@ -1046,7 +1046,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
       function gend(g){ var s=segOf(g); return Math.min(g+GOP,s.b+s.n) }
       function ready(g){ var s=segOf(g); return s.have>=s.off[gend(g)-s.b]||part[g]===2 }
       /* jumping ahead: only the group on screen is asked for, instead of waiting for its whole shot to arrive */
-      var part={}, parts=0, warm=0, jumpT=0;
+      var hurried=-1, OPT=new URLSearchParams(location.search), PACE=OPT.has('pace')?+OPT.get('pace'):10, HW=OPT.get('hw')||'', part={}, parts=0, warm=0, jumpT=0;
       function jump(g){
         var s=segOf(g), a=s.off[g-s.b], z=s.off[gend(g)-s.b]; if(part[g]||parts>1||lite||s.have>a-60000) return;
         part[g]=1; parts++; s.buf=s.buf||new Uint8Array(s.size);
@@ -1066,7 +1066,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
       function drop(k){ var b=bits[k]; if(b&&b.close) b.close(); delete bits[k] }
       /* the decoder lives in a worker, so the page never waits for it: groups go in as bytes, bitmaps come back */
       function workerMain(){
-        var dec=null, seg='', cur=-1, cfg={}, viaCanvas=0, left=0, flushed=0;
+        var dec=null, seg='', cur=-1, cfg={}, viaCanvas=0, left=0, flushed=0, pace=0;
         function end(g){ if(g===cur&&flushed&&left<=0){ cur=-1; postMessage({done:g}) } }
         function err(e){ var g=cur; cur=-1; try{dec&&dec.state!=='closed'&&dec.close()}catch(x){} dec=null; seg=''; postMessage({err:String(e),g:g}) }
         function send(i,b,g){ postMessage({i:i,b:b},[b]); left--; end(g) }
@@ -1077,20 +1077,27 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
           createImageBitmap(f).then(function(b){f.close();send(i,b,g)},function(){ viaCanvas=1; try{draw()}catch(e){f.close();err(e)} });
         }
         onmessage=function(m){
-          m=m.data; if(m.cfg){ cfg=m.cfg; return }
-          cur=m.g; left=m.c.length; flushed=0;
+          m=m.data; if(m.cfg){ cfg=m.cfg; return } if(m.hurry){ pace=0; return }
+          cur=m.g; left=m.c.length; flushed=0; pace=m.p;
           try{
             if(!dec||dec.state==='closed'){ dec=new VideoDecoder({output:out,error:err}); seg='' }
             if(seg!==m.k){ dec.configure(cfg[m.k]); seg=m.k }
-            m.c.forEach(function(c,j){ dec.decode(new EncodedVideoChunk({type:j?'delta':'key',timestamp:c[0]*1e4,duration:1e4,data:new Uint8Array(m.d,c[1],c[2])})) });
-            dec.flush().then(function(){ if(cur===m.g){flushed=1;end(m.g)} },function(e){ if(cur===m.g) err(e) });
+            /* a group that is not on screen yet is decoded a frame at a time, so the graphics chip is never hit with 16 frames at once */
+            var j=0; (function step(){
+              if(cur!==m.g) return;
+              try{
+                do{ var c=m.c[j]; dec.decode(new EncodedVideoChunk({type:j?'delta':'key',timestamp:c[0]*1e4,duration:1e4,data:new Uint8Array(m.d,c[1],c[2])})); j++ }while(!pace&&j<m.c.length);
+                if(j<m.c.length){ setTimeout(step,pace); return }
+                dec.flush().then(function(){ if(cur===m.g){flushed=1;end(m.g)} },function(e){ if(cur===m.g) err(e) });
+              }catch(e){ err(e) }
+            })();
           }catch(e){ err(e) }
         };
       }
       function retry(g){ clearTimeout(busyT); busy=false; delete state[g]; if(++errs>3) fail(); else setTimeout(work,60) }
       function boot(){
         wk=new Worker(URL.createObjectURL(new Blob(['('+workerMain+')()'],{type:'text/javascript'})));
-        var c={}; KS.split('').forEach(function(k){c[k]=segs[k].cfg}); wk.postMessage({cfg:c});
+        var c={}; KS.split('').forEach(function(k){c[k]=segs[k].cfg; if(HW) c[k].hardwareAcceleration=HW}); wk.postMessage({cfg:c});
         wk.onerror=function(){fail()};
         wk.onmessage=function(m){ m=m.data;
           if(m.b){ if(dead||!state[gid(m.i)]){ m.b.close(); return } drop(m.i); bits[m.i]=m.b; if(cur!==want&&(cur<0||Math.abs(m.i-want)<Math.abs(cur-want))) self.draw(want,1); return }
@@ -1099,25 +1106,25 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
         };
       }
       function decode(g){
-        var s=segOf(g), a=g-s.b, z=gend(g)-s.b, c=[], d=s.buf.slice(s.off[a],s.off[z]).buffer; busy=true; busyG=g; state[g]=1;
+        var s=segOf(g), a=g-s.b, z=gend(g)-s.b, c=[], d=s.buf.slice(s.off[a],s.off[z]).buffer; busy=true; busyG=g; hurried=-1; state[g]=1;
         for(var j=a;j<z;j++) c.push([s.b+j+s.o[j],s.off[j]-s.off[a],s.off[j+1]-s.off[j]]);
-        wk.postMessage({g:g,k:s.k,c:c,d:d},[d]);
+        wk.postMessage({g:g,k:s.k,c:c,d:d,p:g===gid(Math.max(0,want))?0:PACE},[d]);
         clearTimeout(busyT); busyT=setTimeout(function(){ if(dead||document.hidden) return; wk.terminate(); boot(); retry(g) },5000); /* a decoder that hangs is replaced */
       }
       /* only the group on screen, the next one in the scroll direction, and the one behind while we have just crossed into this one */
       function wantList(){ var i=Math.max(0,want), g=gid(i), L=[g], p=g>0?gid(g-1):-1, f=gend(g)<N?gend(g):-1;
-        if(self.dir<0){ L.push(p); if(gend(g)-i<4) L.push(f) } else { L.push(f); if(i-g<4) L.push(p) }
+        if(self.dir<0){ L.push(p); if(gend(g)-i<4) L.push(f) } else { L.push(f); if(f>=0&&gend(f)<N&&(MOB||segOf(i).k!=='f')) L.push(gend(f)); if(i-g<4) L.push(p) }
         return L.filter(function(x){return x>=0}) }
       function work(){
         if(dead) return; var L=wantList();
         for(var g in state) if(L.indexOf(+g)<0){ delete state[g]; for(var k=+g;k<gend(+g);k++) drop(k) }
         for(var x=0;x<2&&x<L.length;x++) if(!ready(L[x])&&!part[L[x]]&&segs.a.on===2){ if(!jumpT) (function(at){ jumpT=setTimeout(function(){ jumpT=0; if(dead) return; var Q=wantList(); if(Q[0]!==at) return work(); for(var y=0;y<2&&y<Q.length;y++) if(!ready(Q[y])) jump(Q[y]) },90) })(L[0]); break }
-        if(busy) return;
+        if(busy){ if(hurried!==busyG&&(busyG===L[0]||(!state[L[0]]&&ready(L[0])))){ hurried=busyG; wk.postMessage({hurry:1}) } return }
         for(x=0;x<L.length;x++) if(!state[L[x]]&&ready(L[x])){ decode(L[x]); return }
       }
       function still(i){ var im=pics[i]; return im&&im.complete&&im.naturalWidth?im:null }
       function loadStill(i){ if(pics[i]) return; var im=pics[i]=new Image(); im.decoding='async'; im.onload=function(){ if(cur!==want) self.draw(want,1) }; im.src=P+'s'+i+'.webp'+V }
-      var self={dir:1,last:0, loading:function(){ return segs.d.on!==2||parts>0 },
+      var self={dir:1,last:0, loading:function(){ return !dead&&(parts>0||KS.split('').some(function(k){return segs[k].on!==2})) },
         draw:function(i,quiet){
           if(!quiet&&i!==self.last){ self.dir=i<self.last?-1:1; self.last=i }
           var o=(i===0||i===N-1)?still(i):null, k=i;
@@ -1317,11 +1324,11 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 </script>
 <dialog id="filmDlg" aria-label="Film"><button class="x" type="button" id="filmX" aria-label="Close">✕</button><video id="filmV" controls playsinline preload="none"></video></dialog>
 <script>
-(function(){var d=document.getElementById('filmDlg'),v=document.getElementById('filmV'), film={}, warmed=false;
+(function(){var d=document.getElementById('filmDlg'),v=document.getElementById('filmV'), film={}, ctl={}, warmed=false;
   /* both short films are fetched while the visitor is still on the way to the projects, so a tap plays at once */
-  function warm(){ if(warmed) return; if(window.__jst&&__jst.busy()){ setTimeout(warm,700); return } warmed=true; var L=[].map.call(document.querySelectorAll('[data-film]'),function(m){return m.dataset.film}); (function go(){ var u=L.shift(); if(u) fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){film[u]=URL.createObjectURL(b);go()},function(){}) })() }
+  function warm(){ if(warmed) return; if(window.__jst&&__jst.busy()){ setTimeout(warm,700); return } warmed=true; var L=[].map.call(document.querySelectorAll('[data-film]'),function(m){return m.dataset.film}); (function go(){ var u=L.shift(); if(u) fetch(u,{signal:(ctl[u]=new AbortController()).signal,priority:'low'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){film[u]=URL.createObjectURL(b);delete ctl[u];go()},function(){}) })() }
   if(window.IntersectionObserver){ var io=new IntersectionObserver(function(e){ if(e.some(function(x){return x.isIntersecting})){ io.disconnect(); warm() } },{rootMargin:'150% 0px'}); io.observe(document.getElementById('work')) }
-  document.querySelectorAll('[data-film]').forEach(function(m){m.addEventListener('click',function(){var im=m.querySelector('img');v.poster=im?im.currentSrc||im.src:'';v.src=film[m.dataset.film]||m.dataset.film;d.showModal();var q=v.play();q&&q.catch(function(){})})});
+  document.querySelectorAll('[data-film]').forEach(function(m){m.addEventListener('click',function(){var im=m.querySelector('img');v.poster=im?im.currentSrc||im.src:'';var u=m.dataset.film;if(!film[u]&&ctl[u]){ctl[u].abort();delete ctl[u]}v.src=film[u]||u;d.showModal();var q=v.play();q&&q.catch(function(){})})});
   function shut(){v.pause();d.close()}
   document.getElementById('filmX').onclick=shut;
   d.addEventListener('click',function(e){if(e.target===d)shut()});
