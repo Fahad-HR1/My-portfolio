@@ -549,6 +549,19 @@ main{overflow-x:clip}
 }
 @media (max-width:360px){header nav{gap:8px;font-size:11px}header .head-end{gap:8px}header .lang{padding:3px 8px;font-size:11px}}
 .contact-quote{justify-content:center}
+/* opening title: design 6 (fine geometric name, role between two gold lines) */
+.hero .hero-name .ln{animation:none}
+.hero .hero-name,html[lang="ar"] .hero .hero-name{font-family:Alexandria,system-ui,sans-serif;font-weight:200;font-size:clamp(50px,7.4vw,136px);line-height:1.35;letter-spacing:0;gap:.26em;color:#f6f2f6;text-shadow:0 2px 22px rgba(24,16,32,.45)}
+html[lang="en"] .hero .hero-name{font-family:Alexandria,system-ui,sans-serif;font-weight:200;font-size:clamp(21px,5.35vw,98px);line-height:1.35;letter-spacing:.3em;padding-inline-start:.3em;gap:.22em;color:#f6f2f6;text-shadow:0 2px 22px rgba(24,16,32,.45)}
+.hero .hero-meta{margin-top:clamp(18px,2vw,34px);gap:clamp(16px,1.6vw,26px);text-shadow:0 2px 22px rgba(24,16,32,.45)}
+.hero .hero-meta .hm-role{align-items:center;gap:clamp(14px,1.7vw,28px)}
+.hero .hero-meta .hm-role::before,.hero .hero-meta .hm-role::after{content:"";width:clamp(52px,8.6vw,150px);height:1px;background:linear-gradient(90deg,transparent,#f0d9a8)}
+.hero .hero-meta .hm-role::after{transform:scaleX(-1)}
+.hero .hero-meta .hm-role b,html[lang="ar"] .hero .hero-meta .hm-role b{font-family:Alexandria,system-ui,sans-serif;font-weight:300;font-size:clamp(16px,1.5vw,26px);letter-spacing:0;white-space:nowrap;color:#fff}
+html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);letter-spacing:.3em;padding-inline-start:.3em}
+.hero .hero-meta .hm-tags{font-size:clamp(11px,.94vw,16px);letter-spacing:.42em;padding-left:.42em;color:#fff;white-space:nowrap}
+.hero .hero-meta .hm-tags span+span::before{margin:0 .8em 0 .38em;color:#f0d9a8}
+@media (max-width:900px){.hero .hero-name,html[lang="ar"] .hero .hero-name{font-size:clamp(42px,13.3vw,84px)}html[lang="en"] .hero .hero-name{font-size:clamp(18px,5.6vw,44px);font-weight:300}html[lang="en"] .hero .hero-meta .hm-role b{letter-spacing:.2em;padding-inline-start:.2em}.hero .hero-meta .hm-tags{letter-spacing:.18em;padding-left:.18em}.hero .hero-meta .hm-tags span+span::before{margin:0 .6em 0 .42em}}
 </style>
 </head>
 <body>
@@ -885,38 +898,21 @@ main{overflow-x:clip}
   gsap.ticker.lagSmoothing(0);
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#contact'?document.documentElement.scrollHeight-innerHeight:t,{duration:a.getAttribute('href')==='#contact'?2.2:1.4})}})});
 
-  /* intro: counter, curtain, name rises letter by letter */
+  /* the name and role are simply there from the first moment: no entrance, no loop (his choice) */
   var c1=splitChars(document.querySelector('.ln1')), c2=splitChars(document.querySelector('.ln2'));
-  gsap.set([c1,c2],{yPercent:115});
-  gsap.set('.hero .rv,.scroll-cue,header',{autoAlpha:0,y:20});
+  gsap.set('.hero .rv:not(.hero-meta),.scroll-cue,header',{autoAlpha:0,y:20});
   lenis.stop();
-  /* no loading screen: the name rises at once over the dark sky; scrolling unlocks as soon as the opening shot is downloaded, so the first scroll never plays half-loaded frames */
+  /* no loading screen; scrolling unlocks as soon as the opening shot is downloaded, so the first scroll never plays half-loaded frames */
   loader.remove();
   var introT0=performance.now();
   gsap.timeline()
-    .to(c1,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},.15)
-    .to(c2,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.95')
-    .to('.hero .rv,.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},'-=.7');
+    .to('.hero .rv:not(.hero-meta),.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},.3);
   function introTick(){
     var r=window.__heroLoad?window.__heroLoad():1, dt=performance.now()-introT0;
     if(dt>9000) r=1;
     if(r>=1&&dt>1200){gsap.ticker.remove(introTick);lenis.start()}
   }
   gsap.ticker.add(introTick);
-
-  /* name loop: words descend softly from above and settle, hold, then sink slowly downward and dissolve */
-  function nameLoop(){
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches||innerWidth<=900) return;
-    var C=gsap.utils.toArray('.hero .hero-name .ch');
-    var nl=gsap.timeline({repeat:-1,delay:3.4})
-      .to({},{duration:5})
-      .to(C,{y:'0.45em',opacity:0,filter:'blur(10px)',duration:3,ease:'sine.inOut',stagger:{each:RTL?.35:.08}})
-      .set(C,{y:'-0.6em',filter:'blur(12px)'})
-      .to({},{duration:1})
-      .to(C,{y:0,opacity:1,filter:'blur(0px)',duration:3.2,ease:'power3.out',stagger:{each:RTL?.4:.09}});
-    window.__nameLoop=nl;
-  }
-  nameLoop();
 
   /* journey: the descent through the clouds is a frame sequence driven by scroll */
   P.alpha=0; P.progress=1;
