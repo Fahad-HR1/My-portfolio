@@ -16,7 +16,7 @@
 /* phones in portrait get their own light frames: the same shots, already cropped to the part a phone shows */
 document.documentElement.classList.add('booting');
 window.__mob=matchMedia('(pointer:coarse)').matches&&innerWidth<=600&&innerWidth/innerHeight<=.62;
-(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='journey/'+(window.__mob?'m/':'')+'a/000.webp';l.fetchPriority='high';document.head.appendChild(l);
+(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='journey/'+(window.__mob?'m/':'')+'a/000.webp?v=2';l.fetchPriority='high';document.head.appendChild(l);
 if(window.__mob)document.documentElement.classList.add('mob')})();
 </script>
 <style>
@@ -94,7 +94,7 @@ header{position:fixed}
 .hero-portrait::before{content:"";position:absolute;inset:-12% -22% 0 -22%;background:radial-gradient(closest-side,rgba(201,160,99,.28),rgba(201,160,99,.08) 55%,transparent 75%);z-index:-1}
 .hero-portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
 .hero-inner{z-index:2}
-.journey{position:absolute;inset:0;width:100%;height:100%;display:block;background:#caa27a url(journey/a/000.webp) center/cover no-repeat}
+.journey{position:absolute;inset:0;width:100%;height:100%;display:block;background:#caa27a url(journey/a/000.webp?v=2) center/cover no-repeat}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--veil,1);background:linear-gradient(rgba(6,8,15,.38),transparent 22%,transparent 52%,rgba(6,8,15,.62) 88%,var(--bg))}
 .hero .hero-name{color:#fff;text-shadow:0 6px 60px rgba(40,20,0,.45)}
 .hero .hero-name .ln2 .ch,.hero .hero-name .ln2:not(:has(.ch)){background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
@@ -581,7 +581,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 .hero .hero-meta .hm-tags span+span::before{margin:0 .8em 0 .38em;color:#f0d9a8}
 @media (max-width:900px){.hero .hero-name,html[lang="ar"] .hero .hero-name{font-size:clamp(42px,13.3vw,84px)}html[lang="en"] .hero .hero-name{font-size:clamp(18px,5.6vw,44px);font-weight:300}html[lang="en"] .hero .hero-meta .hm-role b{letter-spacing:.2em;padding-inline-start:.2em}.hero .hero-meta .hm-tags{letter-spacing:.18em;padding-left:.18em}.hero .hero-meta .hm-tags span+span::before{margin:0 .6em 0 .42em}}
 /* opening: the abbreviations appear one by one while the first scenes download */
-.mob .journey{background-image:url(journey/m/a/000.webp)}
+.mob .journey{background-image:url(journey/m/a/000.webp?v=2)}
 .booting .marquee{visibility:hidden}
 .booting,.booting body{touch-action:none}
 .hm-tags span{transition:opacity .5s ease}
@@ -988,7 +988,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
         })(j);
       }
     }
-    'abcdef'.split('').forEach(function(k){SEG[k].forEach(function(n){FR.push('journey/'+(MOB?'m/':'')+k+'/'+('00'+n).slice(-3)+'.webp')});E[k]=FR.length-1});
+    'abcdef'.split('').forEach(function(k){SEG[k].forEach(function(n){FR.push('journey/'+(MOB?'m/':'')+k+'/'+('00'+n).slice(-3)+'.webp?v=2')});E[k]=FR.length-1});
     /* the page opens once the first two shots are in (every second frame is enough to play them); after 4 s the first shot alone will do */
     var N=FR.length, HERO=E.a+21, GATE=E.b+1, got={}, inflight=0, MAXQ=12, order=[], next=0;
     window.__heroLoad=function(dt){
