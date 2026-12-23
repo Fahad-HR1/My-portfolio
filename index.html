@@ -16,9 +16,9 @@
 /* phones in portrait get their own light frames: the same shots, already cropped to the part a phone shows */
 document.documentElement.classList.add('booting');
 window.__mob=matchMedia('(pointer:coarse)').matches&&innerWidth<=600&&innerWidth/innerHeight<=.62;
-(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='journey/v/'+(window.__mob?'m':'d')+'-s0.webp?v=2';l.fetchPriority='high';document.head.appendChild(l);
+(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='journey/v/'+(window.__mob?'m':'d')+'-s0.webp?v=3';l.fetchPriority='high';document.head.appendChild(l);
 if(window.__mob)document.documentElement.classList.add('mob');
-if(window.VideoDecoder)window.__vidx=fetch('journey/v/'+(window.__mob?'m':'d')+'.json?v=2').then(function(r){return r.json()})})();
+if(window.VideoDecoder)window.__vidx=fetch('journey/v/'+(window.__mob?'m':'d')+'.json?v=3').then(function(r){return r.json()})})();
 </script>
 <style>
 @font-face{font-family:Alexandria;font-style:normal;font-weight:200 600;font-display:swap;src:url(fonts/alexandria-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
@@ -95,7 +95,7 @@ header{position:fixed}
 .hero-portrait::before{content:"";position:absolute;inset:-12% -22% 0 -22%;background:radial-gradient(closest-side,rgba(201,160,99,.28),rgba(201,160,99,.08) 55%,transparent 75%);z-index:-1}
 .hero-portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
 .hero-inner{z-index:2}
-.journey{position:absolute;inset:0;width:100%;height:100%;display:block;background:#caa27a url(journey/v/d-s0.webp?v=2) center/cover no-repeat}
+.journey{position:absolute;inset:0;width:100%;height:100%;display:block;background:#caa27a url(journey/v/d-s0.webp?v=3) center/cover no-repeat}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--veil,1);background:linear-gradient(rgba(6,8,15,.38),transparent 22%,transparent 52%,rgba(6,8,15,.62) 88%,var(--bg))}
 .hero .hero-name{color:#fff;text-shadow:0 6px 60px rgba(40,20,0,.45)}
 .hero .hero-name .ln2 .ch,.hero .hero-name .ln2:not(:has(.ch)){background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
@@ -582,7 +582,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 .hero .hero-meta .hm-tags span+span::before{margin:0 .8em 0 .38em;color:#f0d9a8}
 @media (max-width:900px){.hero .hero-name,html[lang="ar"] .hero .hero-name{font-size:clamp(42px,13.3vw,84px)}html[lang="en"] .hero .hero-name{font-size:clamp(18px,5.6vw,44px);font-weight:300}html[lang="en"] .hero .hero-meta .hm-role b{letter-spacing:.2em;padding-inline-start:.2em}.hero .hero-meta .hm-tags{letter-spacing:.18em;padding-left:.18em}.hero .hero-meta .hm-tags span+span::before{margin:0 .6em 0 .42em}}
 /* opening: the abbreviations appear one by one while the first scenes download */
-.mob .journey{background-image:url(journey/v/m-s0.webp?v=2)}
+.mob .journey{background-image:url(journey/v/m-s0.webp?v=3)}
 .booting .marquee{visibility:hidden}
 .booting,.booting body{touch-action:none}
 .hm-tags span{transition:opacity .5s ease}
@@ -1037,7 +1037,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
     /* main engine: every shot is one small H.264 stream, decoded by the phone's / laptop's video hardware (WebCodecs).
        groups of 16 frames are decoded around the playhead and kept as bitmaps; the frames above are only the fallback for old browsers */
     function videoEngine(X){
-      var GOP=16, KS='abcdef', S=MOB?'m':'d', P='journey/v/'+S+'-', V='?v=2', base={}, segs={}, n0=0, bits={}, state={}, wk=null, busy=false, busyG=-1, busyT=0, errs=0, dead=false, pics={};
+      var GOP=16, KS='abcdef', S=MOB?'m':'d', P='journey/v/'+S+'-', V='?v=3', base={}, segs={}, n0=0, bits={}, state={}, wk=null, busy=false, busyG=-1, busyT=0, errs=0, dead=false, pics={};
       var STILLS=[0,E.a,E.b,E.c,E.c+60,E.c+120,E.c+175,E.d,E.e,E.e+50,E.e+100,N-1];
       KS.split('').forEach(function(k){ var q=X[k], off=[0]; q.z.forEach(function(z,j){off.push(off[j]+z)});
         base[k]=n0; segs[k]={k:k,b:n0,n:q.z.length,off:off,size:off[q.z.length],have:0,buf:null,on:0,cfg:{codec:q.c,codedWidth:q.w,codedHeight:q.h,description:Uint8Array.from(atob(q.d),function(c){return c.charCodeAt(0)}),optimizeForLatency:false},o:q.o}; n0+=q.z.length });
@@ -1134,7 +1134,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
     (function(){
       function no(){ if(VID===null){VID=false;pump()} }
       if(!window.VideoDecoder||!window.EncodedVideoChunk||!window.createImageBitmap||!window.Worker||/[?&]frames=1/.test(location.search)){ VID=false; return }
-      (window.__vidx||fetch('journey/v/'+(MOB?'m':'d')+'.json?v=2').then(function(r){return r.json()})).then(function(X){
+      (window.__vidx||fetch('journey/v/'+(MOB?'m':'d')+'.json?v=3').then(function(r){return r.json()})).then(function(X){
         return Promise.all(['a','f'].map(function(k){return VideoDecoder.isConfigSupported({codec:X[k].c,codedWidth:X[k].w,codedHeight:X[k].h})})).then(function(q){
           if(!q[0].supported||!q[1].supported) return no();
           VID=videoEngine(X); if(began!==0) pump(); draw(want) }) }).catch(no);
