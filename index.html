@@ -527,7 +527,12 @@ main{overflow-x:clip}
 @media (max-width:900px){
   .film-card .film-media{flex:none;aspect-ratio:4/5}
   .manifesto > *,.has-gl .manifesto > *{max-width:100%}
-  .manifesto .principles,.has-gl .manifesto .principles{grid-template-columns:1fr;gap:0}
+  .manifesto .principles,.has-gl .manifesto .principles{grid-template-columns:1fr 1fr;gap:0 16px;margin-top:14px}
+  .manifesto{padding:18px 18px 14px}
+  .manifesto .big-text{font-size:19px;line-height:1.45}
+  .manifesto .pr,html[dir="rtl"] .manifesto .pr{padding:10px 0 4px}
+  .manifesto .pr h3{font-size:14.5px;margin:6px 0 5px}
+  .manifesto .pr p{font-size:12.5px;line-height:1.55}
   .manifesto .pr,.has-gl .manifesto .pr{border-inline-end:0}
   header nav{display:flex;gap:13px;font-size:12.5px}
   .manifesto,.exp{width:auto;margin-inline:16px}
