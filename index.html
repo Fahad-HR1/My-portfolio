@@ -16,9 +16,9 @@
 /* phones in portrait get their own light frames: the same shots, already cropped to the part a phone shows */
 document.documentElement.classList.add('booting');
 window.__mob=matchMedia('(pointer:coarse)').matches&&innerWidth<=600&&innerWidth/innerHeight<=.62;
-(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='journey/v/'+(window.__mob?'m':'d')+'-s0.webp?v=1';l.fetchPriority='high';document.head.appendChild(l);
+(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='journey/v/'+(window.__mob?'m':'d')+'-s0.webp?v=2';l.fetchPriority='high';document.head.appendChild(l);
 if(window.__mob)document.documentElement.classList.add('mob');
-if(window.VideoDecoder)window.__vidx=fetch('journey/v/'+(window.__mob?'m':'d')+'.json?v=1').then(function(r){return r.json()})})();
+if(window.VideoDecoder)window.__vidx=fetch('journey/v/'+(window.__mob?'m':'d')+'.json?v=2').then(function(r){return r.json()})})();
 </script>
 <style>
 @font-face{font-family:Alexandria;font-style:normal;font-weight:200 600;font-display:swap;src:url(fonts/alexandria-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
@@ -95,7 +95,7 @@ header{position:fixed}
 .hero-portrait::before{content:"";position:absolute;inset:-12% -22% 0 -22%;background:radial-gradient(closest-side,rgba(201,160,99,.28),rgba(201,160,99,.08) 55%,transparent 75%);z-index:-1}
 .hero-portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
 .hero-inner{z-index:2}
-.journey{position:absolute;inset:0;width:100%;height:100%;display:block;background:#caa27a url(journey/v/d-s0.webp?v=1) center/cover no-repeat}
+.journey{position:absolute;inset:0;width:100%;height:100%;display:block;background:#caa27a url(journey/v/d-s0.webp?v=2) center/cover no-repeat}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--veil,1);background:linear-gradient(rgba(6,8,15,.38),transparent 22%,transparent 52%,rgba(6,8,15,.62) 88%,var(--bg))}
 .hero .hero-name{color:#fff;text-shadow:0 6px 60px rgba(40,20,0,.45)}
 .hero .hero-name .ln2 .ch,.hero .hero-name .ln2:not(:has(.ch)){background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
@@ -582,7 +582,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 .hero .hero-meta .hm-tags span+span::before{margin:0 .8em 0 .38em;color:#f0d9a8}
 @media (max-width:900px){.hero .hero-name,html[lang="ar"] .hero .hero-name{font-size:clamp(42px,13.3vw,84px)}html[lang="en"] .hero .hero-name{font-size:clamp(18px,5.6vw,44px);font-weight:300}html[lang="en"] .hero .hero-meta .hm-role b{letter-spacing:.2em;padding-inline-start:.2em}.hero .hero-meta .hm-tags{letter-spacing:.18em;padding-left:.18em}.hero .hero-meta .hm-tags span+span::before{margin:0 .6em 0 .42em}}
 /* opening: the abbreviations appear one by one while the first scenes download */
-.mob .journey{background-image:url(journey/v/m-s0.webp?v=1)}
+.mob .journey{background-image:url(journey/v/m-s0.webp?v=2)}
 .booting .marquee{visibility:hidden}
 .booting,.booting body{touch-action:none}
 .hm-tags span{transition:opacity .5s ease}
@@ -827,7 +827,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 
 <section class="contact" id="contact">
   <div class="closing-stage" id="closing">
-    <div class="closing-img" id="closingImg" aria-hidden="true"><img src="journey/office-end.jpg" alt="" width="1840" height="1028" loading="lazy"></div>
+    <div class="closing-img" id="closingImg" aria-hidden="true"><img src="journey/office-end.jpg?v=1" alt="" width="1840" height="1028" loading="lazy"></div>
     <h2 class="closing-line" id="ctaBig"><span class="ln" data-en="I see the organization as it is" data-ar="أرى المنظمة كما هي">I see the organization as it is</span><span class="ln ln2" data-en="I build it as it should be" data-ar="وأبنيها كما يجب أن تكون">I build it as it should be</span></h2>
   </div>
   <div class="contact-foot">
@@ -939,7 +939,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
   addEventListener('keydown',holdKeys);
   function introTick(){
     var now=performance.now(), dt=now-introT0, r=window.__heroLoad?window.__heroLoad(dt):1;
-    if(dt>8000||scrollY>innerHeight) r=1;
+    if(dt>12000||(dt>8000&&(!window.__jst||__jst.dbg().cur>=0))||scrollY>innerHeight) r=1;
     while(tagN<tags.length&&r>=(tagN+1)/tags.length-.001&&(now-tagAt>280||scrollY>innerHeight)){tags[tagN++].classList.add('on');tagAt=now}
     if(tagN>=tags.length&&now-tagAt>350){gsap.ticker.remove(introTick);removeEventListener('keydown',holdKeys);html.classList.remove('booting');lenis.start()}
   }
@@ -951,7 +951,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
     var cv=document.getElementById('journey'), cx=cv.getContext('2d',{alpha:false}), SEG={"a":[0,2,4,6,8,9,10,12,14,16,18,20,22,23,24,26,28,29,30,32,34,35,36,38,40,41,42,43,44,46,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,128,130,131,132,133,134,136,138,140,142,143,144,146,148,150,152,153,154,156,158,159,160,161,162,164,166,167,168,169,170,171,172,173,174,175,176,178,180,181,182,183,184],"b":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96],"c":[0,3,5,7,9,11,13,14,16,17,19,20,21,22,23,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,82,83,84,86,88,90,92,95],"d":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,202,204,206,208,210,212,214,216,218,220,222,224,226,228,230,232,234,236,238,240,242,244,246,248,250,252,254,256,258,260,262,264,266,268,270,272,274,276,278,280,282,284,286,288,290,292,294,296,298,300,302,304,306,308,310,312,314,316,318,320,322,324,326,328,330,332,334,336,338,340,342,344,346,348,350,352,354,356,358,360,362,364,366,368,370,372,374,376,378,380,382,384,386,388,390,391],"e":[0,2,4,6,7,9,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50],"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169]}, FR=[], E={}, imgs=[], cur=-1, want=0;
     /* frames arrive as small compressed files; only the ones around the playhead are decoded (off the main thread),
        so scrolling never waits on image decoding and memory stays low on phones */
-    var MOB=!!window.__mob, touch=matchMedia('(pointer:coarse)').matches, AHEAD=touch?18:40, KEEP=touch?16:36, blobs=[], bm={}, decoding=0, MAXD=touch?4:6;
+    var MOB=!!window.__mob, touch=matchMedia('(pointer:coarse)').matches, AHEAD=touch?14:32, KEEP=touch?10:20, blobs=[], bm={}, decoding=0, MAXD=touch?4:6;
     var useBlob=!!(window.createImageBitmap&&window.fetch);
     function src(k){ if(bm[k]) return bm[k]; if(!useBlob){var im=imgs[k];return im&&im.complete&&im.naturalWidth?im:null} return null }
     /* the canvas matches the screen and its pixel density; each frame is cover-cropped like the CSS did */
@@ -994,7 +994,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
         })(j);
       }
     }
-    'abcdef'.split('').forEach(function(k){SEG[k].forEach(function(n){FR.push('journey/'+(MOB?'m/':'')+k+'/'+('00'+n).slice(-3)+'.webp?v=3')});E[k]=FR.length-1});
+    'abcdef'.split('').forEach(function(k){SEG[k].forEach(function(n){FR.push('journey/'+(MOB?'m/':'')+k+'/'+('00'+n).slice(-3)+'.webp?v=4')});E[k]=FR.length-1});
     /* the page opens once the first two shots are in (every second frame is enough to play them); after 4 s the first shot alone will do */
     var N=FR.length, HERO=E.a+21, GATE=E.b+1, got={}, inflight=0, MAXQ=12, order=[], next=0;
     window.__heroLoad=function(dt){
@@ -1019,7 +1019,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
       if(next>=order.length||(lite&&order[next]>=GATE)) return -1;
       return order[next];
     }
-    function done(i,ok){ inflight--; got[i]=1; if(ok){ if(Math.abs(i-want)<=AHEAD+KEEP) prep(want); else if(!useBlob&&i<=want&&i>cur) draw(want) } pump() }
+    function done(i,ok){ inflight--; if(ok){ got[i]=1; if(Math.abs(i-want)<=AHEAD+KEEP) prep(want); else if(!useBlob&&i<=want&&i>cur) draw(want) } pump() }
     function pump(){
       if(VID===null) return;
       if(VID){ VID.pump(); return }
@@ -1037,7 +1037,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
     /* main engine: every shot is one small H.264 stream, decoded by the phone's / laptop's video hardware (WebCodecs).
        groups of 16 frames are decoded around the playhead and kept as bitmaps; the frames above are only the fallback for old browsers */
     function videoEngine(X){
-      var GOP=16, KS='abcdef', S=MOB?'m':'d', P='journey/v/'+S+'-', V='?v=1', base={}, segs={}, n0=0, bits={}, state={}, dec=null, decSeg='', busy=false, dead=false, pics={};
+      var GOP=16, KS='abcdef', S=MOB?'m':'d', P='journey/v/'+S+'-', V='?v=2', base={}, segs={}, n0=0, bits={}, state={}, wk=null, busy=false, busyG=-1, busyT=0, errs=0, dead=false, pics={};
       var STILLS=[0,E.a,E.b,E.c,E.c+60,E.c+120,E.c+175,E.d,E.e,E.e+50,E.e+100,N-1];
       KS.split('').forEach(function(k){ var q=X[k], off=[0]; q.z.forEach(function(z,j){off.push(off[j]+z)});
         base[k]=n0; segs[k]={k:k,b:n0,n:q.z.length,off:off,size:off[q.z.length],have:0,buf:null,on:0,cfg:{codec:q.c,codedWidth:q.w,codedHeight:q.h,description:Uint8Array.from(atob(q.d),function(c){return c.charCodeAt(0)}),optimizeForLatency:false},o:q.o}; n0+=q.z.length });
@@ -1052,28 +1052,53 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
           if(!r.body||!r.body.getReader) return r.arrayBuffer().then(function(b){s.buf.set(new Uint8Array(b).subarray(0,s.size));s.have=s.size;work()});
           var rd=r.body.getReader();
           return (function go(){ return rd.read().then(function(x){ if(x.done){ if(s.have<s.size) throw 0; work(); return } s.buf.set(x.value,s.have); s.have+=x.value.length; work(); return go() }) })();
-        }).then(function(){s.on=2;self.pump()},function(){ if((tries||0)<4) setTimeout(function(){fetchSeg(s,(tries||0)+1)},700); });
+        }).then(function(){s.on=2;self.pump()},function(){ if((tries||0)<4) setTimeout(function(){fetchSeg(s,(tries||0)+1)},700); else fail() });
       }
-      function fail(){ if(dead) return; dead=true; for(var k in bits) drop(+k); try{dec&&dec.close()}catch(e){} VID=false; cur=-1; pump(); draw(want) }
+      function fail(){ if(dead) return; dead=true; for(var k in bits) drop(+k); clearTimeout(busyT); if(wk) wk.terminate(); VID=false; cur=-1; pump(); draw(want) }
       function drop(k){ var b=bits[k]; if(b&&b.close) b.close(); delete bits[k] }
-      function keep(f){
-        var i=Math.round(f.timestamp/1e4);
-        if(!state[gid(i)]){ f.close(); return }
-        function got(b){ f.close(); if(dead||!state[gid(i)]){b.close&&b.close();return} drop(i); bits[i]=b; if(cur!==want&&(cur<0||Math.abs(i-want)<Math.abs(cur-want))) self.draw(want,1) }
-        function viaCanvas(){ var c=document.createElement('canvas'); c.width=f.displayWidth; c.height=f.displayHeight; c.getContext('2d').drawImage(f,0,0,c.width,c.height); got(c) }
-        if(keep.canvas) viaCanvas(); else createImageBitmap(f).then(got,function(){ keep.canvas=1; try{viaCanvas()}catch(e){f.close();fail()} });
+      /* the decoder lives in a worker, so the page never waits for it: groups go in as bytes, bitmaps come back */
+      function workerMain(){
+        var dec=null, seg='', cur=-1, cfg={}, viaCanvas=0, left=0, flushed=0;
+        function end(g){ if(g===cur&&flushed&&left<=0){ cur=-1; postMessage({done:g}) } }
+        function err(e){ var g=cur; cur=-1; try{dec&&dec.state!=='closed'&&dec.close()}catch(x){} dec=null; seg=''; postMessage({err:String(e),g:g}) }
+        function send(i,b,g){ postMessage({i:i,b:b},[b]); left--; end(g) }
+        function out(f){
+          var i=Math.round(f.timestamp/1e4), g=cur;
+          function draw(){ var c=new OffscreenCanvas(f.displayWidth,f.displayHeight); c.getContext('2d').drawImage(f,0,0,c.width,c.height); f.close(); send(i,c.transferToImageBitmap(),g) }
+          if(viaCanvas){ try{draw()}catch(e){f.close();err(e)} return }
+          createImageBitmap(f).then(function(b){f.close();send(i,b,g)},function(){ viaCanvas=1; try{draw()}catch(e){f.close();err(e)} });
+        }
+        onmessage=function(m){
+          m=m.data; if(m.cfg){ cfg=m.cfg; return }
+          cur=m.g; left=m.c.length; flushed=0;
+          try{
+            if(!dec||dec.state==='closed'){ dec=new VideoDecoder({output:out,error:err}); seg='' }
+            if(seg!==m.k){ dec.configure(cfg[m.k]); seg=m.k }
+            m.c.forEach(function(c,j){ dec.decode(new EncodedVideoChunk({type:j?'delta':'key',timestamp:c[0]*1e4,duration:1e4,data:new Uint8Array(m.d,c[1],c[2])})) });
+            dec.flush().then(function(){ if(cur===m.g){flushed=1;end(m.g)} },function(e){ if(cur===m.g) err(e) });
+          }catch(e){ err(e) }
+        };
+      }
+      function retry(g){ clearTimeout(busyT); busy=false; delete state[g]; if(++errs>3) fail(); else setTimeout(work,60) }
+      function boot(){
+        wk=new Worker(URL.createObjectURL(new Blob(['('+workerMain+')()'],{type:'text/javascript'})));
+        var c={}; KS.split('').forEach(function(k){c[k]=segs[k].cfg}); wk.postMessage({cfg:c});
+        wk.onerror=function(){fail()};
+        wk.onmessage=function(m){ m=m.data;
+          if(m.b){ if(dead||!state[gid(m.i)]){ m.b.close(); return } drop(m.i); bits[m.i]=m.b; if(cur!==want&&(cur<0||Math.abs(m.i-want)<Math.abs(cur-want))) self.draw(want,1); return }
+          if(m.err){ if(busy) retry(busyG); return }
+          clearTimeout(busyT); busy=false; errs=0; work();
+        };
       }
       function decode(g){
-        var s=segOf(g), a=g-s.b, z=gend(g)-s.b; busy=true; state[g]=1;
-        try{
-          if(!dec||dec.state==='closed'){ dec=new VideoDecoder({output:keep,error:fail}); decSeg='' }
-          if(decSeg!==s.k){ dec.configure(s.cfg); decSeg=s.k }
-          for(var j=a;j<z;j++) dec.decode(new EncodedVideoChunk({type:j===a?'key':'delta',timestamp:(s.b+j+s.o[j])*1e4,duration:1e4,data:s.buf.subarray(s.off[j],s.off[j+1])}));
-          dec.flush().then(function(){busy=false;work()},fail);
-        }catch(e){ fail() }
+        var s=segOf(g), a=g-s.b, z=gend(g)-s.b, c=[], d=s.buf.slice(s.off[a],s.off[z]).buffer; busy=true; busyG=g; state[g]=1;
+        for(var j=a;j<z;j++) c.push([s.b+j+s.o[j],s.off[j]-s.off[a],s.off[j+1]-s.off[j]]);
+        wk.postMessage({g:g,k:s.k,c:c,d:d},[d]);
+        clearTimeout(busyT); busyT=setTimeout(function(){ if(dead||document.hidden) return; wk.terminate(); boot(); retry(g) },5000); /* a decoder that hangs is replaced */
       }
-      function wantList(){ var i=Math.max(0,want), g=gid(i), L=[g], dir=self.dir, e=gend(g), p=g>0?gid(g-1):-1, f=e<N?e:-1, f2=f>=0&&gend(f)<N?gend(f):-1;
-        if(dir<0) L.push(p,f); else { L.push(f); if(e-i<8) L.push(f2); if(i-g<8||L.length<3) L.push(p) }
+      /* only the group on screen, the next one in the scroll direction, and the one behind while we have just crossed into this one */
+      function wantList(){ var i=Math.max(0,want), g=gid(i), L=[g], p=g>0?gid(g-1):-1, f=gend(g)<N?gend(g):-1;
+        if(self.dir<0){ L.push(p); if(gend(g)-i<4) L.push(f) } else { L.push(f); if(i-g<4) L.push(p) }
         return L.filter(function(x){return x>=0}) }
       function work(){
         if(dead) return; var L=wantList();
@@ -1102,12 +1127,14 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
           for(var x=0;x<6&&on<2;x++) if(!segs[KS[x]].on){ if(lite&&x>1&&KS.indexOf(s.k)<x-1) break; fetchSeg(segs[KS[x]]); on++ }
           work();
         }};
+      boot();
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden&&!dead&&busy) { wk.terminate(); boot(); clearTimeout(busyT); busy=false; delete state[busyG]; work() } });
       return self;
     }
     (function(){
       function no(){ if(VID===null){VID=false;pump()} }
-      if(!window.VideoDecoder||!window.EncodedVideoChunk||!window.createImageBitmap||/[?&]frames=1/.test(location.search)){ VID=false; return }
-      (window.__vidx||fetch('journey/v/'+(MOB?'m':'d')+'.json?v=1').then(function(r){return r.json()})).then(function(X){
+      if(!window.VideoDecoder||!window.EncodedVideoChunk||!window.createImageBitmap||!window.Worker||/[?&]frames=1/.test(location.search)){ VID=false; return }
+      (window.__vidx||fetch('journey/v/'+(MOB?'m':'d')+'.json?v=2').then(function(r){return r.json()})).then(function(X){
         return Promise.all(['a','f'].map(function(k){return VideoDecoder.isConfigSupported({codec:X[k].c,codedWidth:X[k].w,codedHeight:X[k].h})})).then(function(q){
           if(!q[0].supported||!q[1].supported) return no();
           VID=videoEngine(X); if(began!==0) pump(); draw(want) }) }).catch(no);
