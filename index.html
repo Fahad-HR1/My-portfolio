@@ -1085,7 +1085,7 @@ main{overflow-x:clip}
       var v=t.vars||{}, a=Math.max(0,Math.min(max,t.start)), b=Math.max(0,Math.min(max,t.end));
       if(v.trigger==='#hero'&&v.pin){var m=a+(b-a)*(window.__heroStop||.5);R.push([a,m],[m,b])}
       else if(v.trigger==='#contact'&&v.pin){cTop=[a,b]}
-      else{var vs=typeof v.start==='function'?v.start():v.start;if(typeof vs==='string'&&/top (1[5-9]\d|[23]\d\d)%/.test(vs)&&!(v.trigger==='#experience'&&innerWidth<=900)){R.push([a,b,v.trigger])}}
+      else{var vs=typeof v.start==='function'?v.start():v.start;if(typeof vs==='string'&&/top (1[5-9]\d|[23]\d\d)%/.test(vs)){R.push([a,b,v.trigger])}}
     });
     if(cTop){R.forEach(function(r){if(r[2]==='#contact'){r[1]=max}})} /* door shot runs straight through into the office: no stop at the closed door */
     /* a shot starts and ends on a resting frame: previous card in place -> next card in place */
@@ -1098,18 +1098,28 @@ main{overflow-x:clip}
     R.forEach(function(r){
       if(r[2]==='#work'&&wp){r[0]=Math.max(0,centre('#numbers'));r[3]=bottomAt('#numbers',.5);r[1]=wp.start}
       if(r[2]==='#work'&&!wp){var p0=document.querySelector('.panel');r[0]=Math.max(0,centre('#numbers'));r[3]=bottomAt('#numbers',.5);if(p0)r[1]=topOf('#work')-Math.max(vh*.1,70)}
-      if(r[2]==='#experience'){if(wp){r[0]=wp.end;var pn=document.querySelectorAll('.panel');r[3]=pn.length?Math.max(wp.end+vh*.2,bottomAt(pn[pn.length-1],.5)):wp.end+vh*.35}r[1]=topOf('#experience')-Math.max(vh*.15,128)}
+      if(r[2]==='#experience'){if(wp){r[0]=wp.end;var pn=document.querySelectorAll('.panel');r[3]=pn.length?Math.max(wp.end+vh*.2,bottomAt(pn[pn.length-1],.5)):wp.end+vh*.35}else{var lp=document.querySelectorAll('.panel');if(lp.length){lp=lp[lp.length-1];r[0]=centre(lp);r[3]=bottomAt(lp,.62)}}r[1]=topOf('#experience')-Math.max(vh*.15,128)}
       if(r[2]==='#contact'){var cs=document.querySelectorAll('.split>div');if(cs.length){var c=cs[cs.length-1];r[0]=bottomAt(c,.86);r[3]=bottomAt(c,.6)}}
       if(r[3]!==undefined)r[3]=Math.min(r[1]-vh*.15,Math.max(r[0],r[3]));
     });
     SNAP.shots=R.filter(function(r){return r[1]-r[0]>vh*.2}).sort(function(x,y){return x[0]-y[0]});
+    SNAP.H=document.documentElement.scrollHeight;
     window.__snap=SNAP;
   }
   ScrollTrigger.addEventListener('refresh',buildShots);
   function settle(){
+    if(SNAP.H&&SNAP.H!==document.documentElement.scrollHeight){ScrollTrigger.refresh()} /* content above may have changed height since the shots were measured */
     var y=lenis.animatedScroll, r=null;
     SNAP.shots.forEach(function(q){if(y>(q[3]===undefined?q[0]:q[3])+8&&y<q[1]-8)r=q});
-    if(!r) return;
+    if(!r){ /* phones: a project card that is almost in place settles in the middle of the screen */
+      if(innerWidth>900) return;
+      var vh=innerHeight, best=null, bd=1e9;
+      document.querySelectorAll('#work .panel').forEach(function(p){var q=p.getBoundingClientRect(), c=y+q.top+Math.min(q.height,vh*.9)/2-vh/2+(q.height>vh*.9?q.height-vh*.9:0)+(q.height<vh-150?-24:0), d=Math.abs(c-y), dr=SNAP.dir||1; if((dr>0?c<y-vh*.12:c>y+vh*.12)) return; if(d<bd){bd=d;best=c}});
+      var near=false; SNAP.shots.forEach(function(q){if(Math.abs(y-q[1])<12||Math.abs(y-q[0])<12)near=true});
+      if(best===null||near||bd<6||bd>vh) return;
+      SNAP.busy=true; lenis.scrollTo(best,{duration:.7,easing:function(x){return -(Math.cos(Math.PI*x)-1)/2},onComplete:function(){SNAP.busy=false}});
+      return;
+    }
     var t=(SNAP.dir||1)>0?r[1]:r[0], moving=Math.abs(lenis.velocity)>1.5;
     var dur=Math.min(5.6,Math.max(1.2,Math.abs(t-y)/(innerHeight*.39)));
     SNAP.busy=true;
