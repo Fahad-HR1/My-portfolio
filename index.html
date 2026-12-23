@@ -940,8 +940,8 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
   function introTick(){
     var now=performance.now(), dt=now-introT0, r=window.__heroLoad?window.__heroLoad(dt):1;
     if(dt>12000||(dt>8000&&(!window.__jst||__jst.dbg().cur>=0))||scrollY>innerHeight) r=1;
-    while(tagN<tags.length&&r>=(tagN+1)/tags.length-.001&&(now-tagAt>280||scrollY>innerHeight)){tags[tagN++].classList.add('on');tagAt=now}
-    if(tagN>=tags.length&&now-tagAt>350){gsap.ticker.remove(introTick);removeEventListener('keydown',holdKeys);html.classList.remove('booting');lenis.start()}
+    while(tagN<tags.length&&r>=(tagN+1)/tags.length-.001&&(now-tagAt>190||scrollY>innerHeight)){tags[tagN++].classList.add('on');tagAt=now}
+    if(tagN>=tags.length&&now-tagAt>200){gsap.ticker.remove(introTick);removeEventListener('keydown',holdKeys);html.classList.remove('booting');lenis.start()}
   }
   gsap.ticker.add(introTick);
 
@@ -1118,12 +1118,13 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
             if(best>=0&&cur!==-2-best){ paint(still(best),best); cur=-2-best } }
           if(!quiet) work();
         },
-        load:function(dt){ var h=segs.a.have+(dt>4000?0:segs.b.have), t=segs.a.size+(dt>4000?0:segs.b.size), r=h/t; return r>=1&&!bits[0]&&!bits[1]&&dt<7000?.99:r },
+        load:function(dt){ var r=segs.a.have/segs.a.size; return r>=1&&!bits[0]&&!bits[1]&&dt<7000?.99:r },
         pump:function(){
           if(dead) return; loadStill(0);
           var i=Math.max(0,want), s=segOf(i); if(!s.on) fetchSeg(s);
           var on=KS.split('').filter(function(k){return segs[k].on===1}).length;
-          if(segs.a.on===2) STILLS.forEach(loadStill);
+          if(segs.a.on!==2&&!lite&&s===segs.a) return work(); /* the opening shot gets the whole line; the page unlocks on it while the next shot arrives */
+          if(segs.b.on===2||want>E.a) STILLS.forEach(loadStill);
           for(var x=0;x<6&&on<2;x++) if(!segs[KS[x]].on){ if(lite&&x>1&&KS.indexOf(s.k)<x-1) break; fetchSeg(segs[KS[x]]); on++ }
           work();
         }};
@@ -1305,8 +1306,11 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 </script>
 <dialog id="filmDlg" aria-label="Film"><button class="x" type="button" id="filmX" aria-label="Close">✕</button><video id="filmV" controls playsinline preload="none"></video></dialog>
 <script>
-(function(){var d=document.getElementById('filmDlg'),v=document.getElementById('filmV');
-  document.querySelectorAll('[data-film]').forEach(function(m){m.addEventListener('click',function(){v.src=m.dataset.film;d.showModal();v.play()})});
+(function(){var d=document.getElementById('filmDlg'),v=document.getElementById('filmV'), film={}, warmed=false;
+  /* both short films are fetched while the visitor is still on the way to the projects, so a tap plays at once */
+  function warm(){ if(warmed) return; warmed=true; var L=[].map.call(document.querySelectorAll('[data-film]'),function(m){return m.dataset.film}); (function go(){ var u=L.shift(); if(u) fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){film[u]=URL.createObjectURL(b);go()},function(){}) })() }
+  if(window.IntersectionObserver){ var io=new IntersectionObserver(function(e){ if(e.some(function(x){return x.isIntersecting})){ io.disconnect(); warm() } },{rootMargin:'150% 0px'}); io.observe(document.getElementById('work')) }
+  document.querySelectorAll('[data-film]').forEach(function(m){m.addEventListener('click',function(){var im=m.querySelector('img');v.poster=im?im.currentSrc||im.src:'';v.src=film[m.dataset.film]||m.dataset.film;d.showModal();var q=v.play();q&&q.catch(function(){})})});
   function shut(){v.pause();d.close()}
   document.getElementById('filmX').onclick=shut;
   d.addEventListener('click',function(e){if(e.target===d)shut()});
