@@ -878,10 +878,20 @@ main{overflow-x:clip}
     var touch=matchMedia('(pointer:coarse)').matches, AHEAD=touch?18:40, KEEP=touch?16:36, blobs=[], bm={}, decoding=0, MAXD=touch?4:6;
     var useBlob=!!(window.createImageBitmap&&window.fetch);
     function src(k){ if(bm[k]) return bm[k]; if(!useBlob){var im=imgs[k];return im&&im.complete&&im.naturalWidth?im:null} return null }
+    /* the canvas matches the screen and its pixel density; each frame is cover-cropped like the CSS did */
+    function fit(){
+      var d=Math.min(window.devicePixelRatio||1,2), W=Math.round((cv.clientWidth||innerWidth)*d), H=Math.round((cv.clientHeight||innerHeight)*d);
+      if(W>0&&H>0&&(cv.width!==W||cv.height!==H)){ cv.width=W; cv.height=H; cur=-1; draw(want); }
+    }
     function draw(i){
-      for(var k=i;k>=0;k--){ var o=src(k); if(o){ if(k!==cur){cx.drawImage(o,0,0,cv.width,cv.height);cur=k} break; } }
+      for(var k=i;k>=0;k--){ var o=src(k); if(o){ if(k!==cur){
+        var sw=o.width||o.naturalWidth, sh=o.height||o.naturalHeight;
+        var s=Math.max(cv.width/sw,cv.height/sh), cw=cv.width/s, ch=cv.height/s;
+        cx.drawImage(o,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,cv.width,cv.height);cur=k} break; } }
       prep(i);
     }
+    addEventListener('resize',function(){ clearTimeout(fit._t); fit._t=setTimeout(fit,150) });
+    fit();
     function prep(i){
       if(!useBlob) return;
       for(var k in bm){ k=+k; if(k<i-KEEP||k>i+AHEAD+KEEP){ if(bm[k]&&bm[k].close)bm[k].close(); delete bm[k]; } }
@@ -897,8 +907,11 @@ main{overflow-x:clip}
     var N=FR.length, HERO=E.a+21, heroDone=0, inflight=0, MAXQ=12, nextLow=0;
     window.__heroLoad=function(){return Math.min(1,heroDone/HERO)};
     /* a few downloads at a time, nearest to what the visitor is about to see first; the opening shot always comes first */
+    /* with Data Saver or a slow connection, only the opening and the frames near the playhead are fetched */
+    var lite=(function(){var c=navigator.connection;return !!(c&&(c.saveData||/\b[23]g\b/.test(c.effectiveType||'')))})();
     function pick(){
       for(var k=Math.max(0,want);k<N&&k<want+120;k++) if(!imgs[k]) return k;
+      if(lite){ for(var k=0;k<HERO;k++) if(!imgs[k]) return k; return -1 }
       while(nextLow<N&&imgs[nextLow]) nextLow++;
       return nextLow<N?nextLow:-1;
     }
