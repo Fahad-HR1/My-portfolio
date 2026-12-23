@@ -434,7 +434,7 @@ html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
   #trackWrap{padding:2vh 0 8vh}
 .hero .hero-row{top:34%;max-width:74vw}.closing-line,html[dir="rtl"] .closing-line{padding:14px 18px}.data-scene{padding:24px 22px}
   .hero .hero-name,html[lang="ar"] .hero .hero-name,html[lang="en"] .hero .hero-name{font-size:clamp(26px,8.6vw,48px)}
-  .marquee{margin:4vh 0 0}
+  .marquee{margin:-24vh 0 0}
   .panel-body{padding:16px 18px 18px;gap:8px 14px}
   .panel-idx{font-size:34px}
   .panel p{font-size:13.5px}
@@ -530,6 +530,10 @@ main{overflow-x:clip}
   .manifesto .principles,.has-gl .manifesto .principles{grid-template-columns:1fr;gap:0}
   .manifesto .pr,.has-gl .manifesto .pr{border-inline-end:0}
   header nav{display:flex;gap:13px;font-size:12.5px}
+  .manifesto,.exp{width:auto;margin-inline:16px}
+  #experience{margin-top:345vh}
+  .contact-quote{font-size:10.5px;gap:6px 16px;padding-top:10px}
+  .contact-quote span:last-child{font-size:9.5px;opacity:.8}
   header nav a{white-space:nowrap}
   header .head-end,html[dir="rtl"] header .head-end{padding:4px 6px 4px 14px;gap:12px}
   html[dir="rtl"] header .head-end{padding:4px 14px 4px 6px}
@@ -916,11 +920,18 @@ main{overflow-x:clip}
       if(coarse&&cv.width===W&&cv.height!==H) return; /* phone address bar: width unchanged, skip the jumpy refit */
       if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; cur=-1; draw(want); }
     }
+    /* on tall screens the frame is cropped sideways: follow the subject of each shot (tower, the two men, the walker) */
+    var FOC=null;
+    function focus(i){
+      if(!FOC) FOC=[[0,.5],[E.a-45,.5],[E.a,.375],[E.a+28,.5],[E.c-25,.5],[E.c,.58],[E.c+12,.58],[E.c+45,.5],[E.c+125,.5],[E.c+150,.56],[E.d,.56],[E.d+12,.5],[1e9,.5]];
+      for(var q=1;q<FOC.length;q++) if(i<=FOC[q][0]){var A=FOC[q-1],B=FOC[q],t=(i-A[0])/(B[0]-A[0]||1);t=t*t*(3-2*t);return A[1]+(B[1]-A[1])*t}
+      return .5;
+    }
     function draw(i){
       for(var k=i;k>=0;k--){ var o=src(k); if(o){ if(k!==cur){
         var sw=o.width||o.naturalWidth, sh=o.height||o.naturalHeight;
         var s=Math.max(cv.width/sw,cv.height/sh), cw=cv.width/s, ch=cv.height/s;
-        cx.drawImage(o,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,cv.width,cv.height);cur=k} break; } }
+        cx.drawImage(o,Math.min(Math.max(focus(k)*sw-cw/2,0),sw-cw),(sh-ch)/2,cw,ch,0,0,cv.width,cv.height);cur=k} break; } }
       prep(i);
     }
     addEventListener('resize',function(){ clearTimeout(fit._t); fit._t=setTimeout(fit,150) });
@@ -1051,7 +1062,7 @@ main{overflow-x:clip}
   /* real shots between the last stations: org floor -> corridor -> golden door -> office */
   if(window.__jst){
     var J=window.__jst;
-    gsap.fromTo(J.st,{f:J.E.c},{f:J.E.d,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:function(){return 'top '+(innerWidth>900?285:235)+'%'},end:'top 78%',scrub:.5,invalidateOnRefresh:true}});
+    gsap.fromTo(J.st,{f:J.E.c},{f:J.E.d,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:function(){return 'top '+(innerWidth>900?285:325)+'%'},end:'top 78%',scrub:.5,invalidateOnRefresh:true}});
     gsap.fromTo(J.st,{f:J.E.d},{f:J.E.e,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 175%',end:'top 80%',scrub:.5}});
     /* the golden door opens: he sits far, the camera pushes in and settles on the office still */
     gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 80%',end:'max',scrub:.5}})
@@ -1066,7 +1077,7 @@ main{overflow-x:clip}
       var v=t.vars||{}, a=Math.max(0,Math.min(max,t.start)), b=Math.max(0,Math.min(max,t.end));
       if(v.trigger==='#hero'&&v.pin){var m=a+(b-a)*(window.__heroStop||.5);R.push([a,m],[m,b])}
       else if(v.trigger==='#contact'&&v.pin){cTop=[a,b]}
-      else if(typeof v.start==='string'&&/top (1[5-9]\d|2\d\d)%/.test(v.start)){R.push([a,b,v.trigger])}
+      else{var vs=typeof v.start==='function'?v.start():v.start;if(typeof vs==='string'&&/top (1[5-9]\d|[23]\d\d)%/.test(vs)){R.push([a,b,v.trigger])}}
     });
     if(cTop){R.forEach(function(r){if(r[2]==='#contact'){r[1]=max}})} /* door shot runs straight through into the office: no stop at the closed door */
     /* a shot starts and ends on a resting frame: previous card in place -> next card in place */
@@ -1078,6 +1089,7 @@ main{overflow-x:clip}
     function bottomAt(el,f){el=typeof el==='string'?document.querySelector(el):el;if(!el)return 0;var q=el.getBoundingClientRect();return q.top+lenis.animatedScroll+q.height-vh*f}
     R.forEach(function(r){
       if(r[2]==='#work'&&wp){r[0]=Math.max(0,centre('#numbers'));r[3]=bottomAt('#numbers',.5);r[1]=wp.start}
+      if(r[2]==='#work'&&!wp){var p0=document.querySelector('.panel');r[0]=Math.max(0,centre('#numbers'));r[3]=bottomAt('#numbers',.5);if(p0)r[1]=topOf('#work')-Math.max(vh*.1,70)}
       if(r[2]==='#experience'){if(wp){r[0]=wp.end;var pn=document.querySelectorAll('.panel');r[3]=pn.length?Math.max(wp.end+vh*.2,bottomAt(pn[pn.length-1],.5)):wp.end+vh*.35}r[1]=topOf('#experience')-Math.max(vh*.15,128)}
       if(r[2]==='#contact'){var cs=document.querySelectorAll('.split>div');if(cs.length){var c=cs[cs.length-1];r[0]=bottomAt(c,.86);r[3]=bottomAt(c,.6)}}
       if(r[3]!==undefined)r[3]=Math.min(r[1]-vh*.15,Math.max(r[0],r[3]));
