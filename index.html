@@ -1046,7 +1046,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
       function gend(g){ var s=segOf(g); return Math.min(g+GOP,s.b+s.n) }
       function ready(g){ var s=segOf(g); return s.have>=s.off[gend(g)-s.b]||part[g]===2 }
       /* jumping ahead: only the group on screen is asked for, instead of waiting for its whole shot to arrive */
-      var hurried=-1, OPT=new URLSearchParams(location.search), PACE=OPT.has('pace')?+OPT.get('pace'):10, HW=OPT.get('hw')||'', part={}, parts=0, warm=0, jumpT=0;
+      var hurried=-1, OPT=new URLSearchParams(location.search), PACE=OPT.has('pace')?+OPT.get('pace'):touch?10:20, HW=OPT.get('hw')||(X.soft?'prefer-software':'') /* measured on an Intel laptop: the graphics chip hitches while it decodes and draws together, the processor does not */, part={}, parts=0, warm=0, jumpT=0;
       function jump(g){
         var s=segOf(g), a=s.off[g-s.b], z=s.off[gend(g)-s.b]; if(part[g]||parts>1||lite||s.have>a-60000) return;
         part[g]=1; parts++; s.buf=s.buf||new Uint8Array(s.size);
@@ -1155,7 +1155,8 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
       (window.__vidx||fetch('journey/v/'+(MOB?'m':'d')+'.json?v=4').then(function(r){return r.json()})).then(function(X){
         return Promise.all(['a','f'].map(function(k){return VideoDecoder.isConfigSupported({codec:X[k].c,codedWidth:X[k].w,codedHeight:X[k].h})})).then(function(q){
           if(!q[0].supported||!q[1].supported) return no();
-          VID=videoEngine(X); if(began!==0) pump(); draw(want) }) }).catch(no);
+          return touch?0:VideoDecoder.isConfigSupported({codec:X.f.c,codedWidth:X.f.w,codedHeight:X.f.h,hardwareAcceleration:'prefer-software'}).then(function(z){X.soft=z.supported},function(){}) }).then(function(){
+          if(VID===false) return; VID=videoEngine(X); if(began!==0) pump(); draw(want) }) }).catch(no);
     })();
     /* let the first screen paint before the downloads start competing with it */
     var began; if(document.readyState==='complete') pump(); else { began=0; var begin=function(){if(!began){began=1;pump()}}; addEventListener('load',function(){requestAnimationFrame(function(){setTimeout(begin,0)})}); setTimeout(begin,1500) }
