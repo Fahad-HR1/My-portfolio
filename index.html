@@ -427,7 +427,12 @@ html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
 .num b{font-size:clamp(46px,4.8vw,80px);font-weight:400}
 .num span{font-size:15px;color:rgba(255,255,255,.92);margin-top:10px}
 .closing-line,html[dir="rtl"] .closing-line{font-weight:300;padding:22px 32px;border:1px solid rgba(240,210,150,.7);border-radius:16px;background:rgba(9,11,19,.2);box-shadow:0 0 12px rgba(240,200,120,.42),0 0 46px rgba(240,200,120,.16),inset 0 0 16px rgba(240,200,120,.08)}
-@media (max-width:900px){.hero .hero-row{top:34%;max-width:74vw}.closing-line,html[dir="rtl"] .closing-line{padding:14px 18px}.data-scene{padding:24px 22px}
+@media (max-width:900px){.world{height:100vh;height:100lvh}
+  .track-wrap{display:block;min-height:0;overflow:visible}
+  .track{flex-direction:column;width:auto;gap:44px;padding:0 16px}
+  .panel{width:100%}
+  #trackWrap{padding:2vh 0 8vh}
+.hero .hero-row{top:34%;max-width:74vw}.closing-line,html[dir="rtl"] .closing-line{padding:14px 18px}.data-scene{padding:24px 22px}
   .hero .hero-name,html[lang="ar"] .hero .hero-name,html[lang="en"] .hero .hero-name{font-size:clamp(26px,8.6vw,48px)}
   .marquee{margin:4vh 0 0}
   .panel-body{padding:16px 18px 18px;gap:8px 14px}
@@ -829,6 +834,7 @@ main{overflow-x:clip}
   if(reduce||!window.gsap||!window.Lenis||!window.ScrollTrigger){ window.__pState.progress=1; loader.remove(); document.getElementById('cursor').remove(); document.getElementById('cursorRing').remove(); return; }
 
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize:true});
   var P=window.__pState={progress:0,alpha:1};
 
   var SNAP={shots:[],busy:false,last:0,touching:false};
@@ -890,9 +896,12 @@ main{overflow-x:clip}
     var useBlob=!!(window.createImageBitmap&&window.fetch);
     function src(k){ if(bm[k]) return bm[k]; if(!useBlob){var im=imgs[k];return im&&im.complete&&im.naturalWidth?im:null} return null }
     /* the canvas matches the screen and its pixel density; each frame is cover-cropped like the CSS did */
+    var coarse=matchMedia('(pointer:coarse)').matches;
     function fit(){
       var d=Math.min(window.devicePixelRatio||1,2), W=Math.round((cv.clientWidth||innerWidth)*d), H=Math.round((cv.clientHeight||innerHeight)*d);
-      if(W>0&&H>0&&(cv.width!==W||cv.height!==H)){ cv.width=W; cv.height=H; cur=-1; draw(want); }
+      if(W<1||H<1) return;
+      if(coarse&&cv.width===W&&cv.height!==H) return; /* phone address bar: width unchanged, skip the jumpy refit */
+      if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; cur=-1; draw(want); }
     }
     function draw(i){
       for(var k=i;k>=0;k--){ var o=src(k); if(o){ if(k!==cur){
@@ -991,12 +1000,14 @@ main{overflow-x:clip}
   });
 
   /* projects: pinned, scroll moves them sideways */
-  var tr=document.getElementById('track');
+  var tr=document.getElementById('track'), hs=null;
+  if(innerWidth>900){
   function dist(){return Math.max(0,tr.scrollWidth-innerWidth)}
-  var hs=gsap.to(tr,{x:function(){return (RTL?1:-1)*dist()},ease:'none',scrollTrigger:{trigger:'#work',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+  hs=gsap.to(tr,{x:function(){return (RTL?1:-1)*dist()},ease:'none',scrollTrigger:{trigger:'#work',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
   gsap.utils.toArray('[data-parallax]').forEach(function(img){
     gsap.fromTo(img,{xPercent:0},{xPercent:-13,ease:'none',scrollTrigger:{trigger:img.closest('.panel'),containerAnimation:hs,start:RTL?'right left':'left right',end:RTL?'left right':'right left',scrub:true}});
   });
+  }
 
   gsap.to('#tlFill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#timeline',start:'top 70%',end:'bottom 70%',scrub:true}});
   gsap.utils.toArray('.job').forEach(function(j){gsap.from(j,{x:RTL?-40:40,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:j,start:'top 85%'}})});
