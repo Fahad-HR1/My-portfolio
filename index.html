@@ -529,7 +529,13 @@ main{overflow-x:clip}
   .manifesto > *,.has-gl .manifesto > *{max-width:100%}
   .manifesto .principles,.has-gl .manifesto .principles{grid-template-columns:1fr;gap:0}
   .manifesto .pr,.has-gl .manifesto .pr{border-inline-end:0}
+  header nav{display:flex;gap:13px;font-size:12.5px}
+  header nav a{white-space:nowrap}
+  header .head-end,html[dir="rtl"] header .head-end{padding:4px 6px 4px 14px;gap:12px}
+  html[dir="rtl"] header .head-end{padding:4px 14px 4px 6px}
+  header .lang{padding:3px 10px;font-size:12px}
 }
+@media (max-width:360px){header nav{gap:8px;font-size:11px}header .head-end{gap:8px}header .lang{padding:3px 8px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -881,7 +887,7 @@ main{overflow-x:clip}
 
   /* name loop: words descend softly from above and settle, hold, then sink slowly downward and dissolve */
   function nameLoop(){
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches||innerWidth<=900) return;
     var C=gsap.utils.toArray('.hero .hero-name .ch');
     var nl=gsap.timeline({repeat:-1,delay:3.4})
       .to({},{duration:5})
