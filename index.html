@@ -10,10 +10,28 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://fahad-hr.vercel.app/">
 <meta name="theme-color" content="#06080f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700;800&family=Alexandria:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* phones in portrait get their own light frames: the same shots, already cropped to the part a phone shows */
+document.documentElement.classList.add('booting');
+window.__mob=matchMedia('(pointer:coarse)').matches&&innerWidth<=600&&innerWidth/innerHeight<=.62;
+(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='journey/'+(window.__mob?'m/':'')+'a/000.webp';l.fetchPriority='high';document.head.appendChild(l);
+if(window.__mob)document.documentElement.classList.add('mob')})();
+</script>
 <style>
+@font-face{font-family:Alexandria;font-style:normal;font-weight:200 600;font-display:swap;src:url(fonts/alexandria-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Alexandria;font-style:normal;font-weight:200 600;font-display:swap;src:url(fonts/alexandria-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Zain;font-style:normal;font-weight:200;font-display:swap;src:url(fonts/zain-arabic-200.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Zain;font-style:normal;font-weight:200;font-display:swap;src:url(fonts/zain-latin-200.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Zain;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/zain-arabic-300.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Zain;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/zain-latin-300.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Zain;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/zain-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Zain;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/zain-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Zain;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/zain-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Zain;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/zain-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Zain;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/zain-arabic-800.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Zain;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/zain-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --bg:#06080f;
   --bg2:#0b101c;
@@ -562,6 +580,12 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 .hero .hero-meta .hm-tags{font-size:clamp(11px,.94vw,16px);letter-spacing:.42em;padding-left:.42em;color:#fff;white-space:nowrap}
 .hero .hero-meta .hm-tags span+span::before{margin:0 .8em 0 .38em;color:#f0d9a8}
 @media (max-width:900px){.hero .hero-name,html[lang="ar"] .hero .hero-name{font-size:clamp(42px,13.3vw,84px)}html[lang="en"] .hero .hero-name{font-size:clamp(18px,5.6vw,44px);font-weight:300}html[lang="en"] .hero .hero-meta .hm-role b{letter-spacing:.2em;padding-inline-start:.2em}.hero .hero-meta .hm-tags{letter-spacing:.18em;padding-left:.18em}.hero .hero-meta .hm-tags span+span::before{margin:0 .6em 0 .42em}}
+/* opening: the abbreviations appear one by one while the first scenes download */
+.mob .journey{background-image:url(journey/m/a/000.webp)}
+.booting .marquee{visibility:hidden}
+.booting,.booting body{touch-action:none}
+.hm-tags span{transition:opacity .5s ease}
+.booting .hm-tags span:not(.on){opacity:0}
 </style>
 </head>
 <body>
@@ -646,7 +670,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
       <article class="panel">
         <div class="panel-media horizon-media">
           <div class="chips"><span class="chip live" data-en="Live" data-ar="يعمل الآن">Live</span></div>
-          <img src="horizon-logo-light.webp" alt="Horizon logo" width="420" height="262">
+          <img src="horizon-logo-light.webp" loading="lazy" alt="Horizon logo" width="420" height="262">
           <dl class="hz-stats">
             <div><dt data-en="Lines of code" data-ar="سطر كود">Lines of code</dt><dd>41,000+</dd></div>
             <div><dt data-en="Routes" data-ar="مسار">Routes</dt><dd>230</dd></div>
@@ -665,7 +689,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
       <article class="panel">
         <div class="panel-media">
           <div class="chips"><span class="chip">Power BI</span><span class="chip">Excel</span></div>
-          <img src="pbi-dashboard.webp" alt="Power BI executive attrition dashboard" width="975" height="550" data-parallax>
+          <img src="pbi-dashboard.webp" loading="lazy" alt="Power BI executive attrition dashboard" width="975" height="550" data-parallax>
           <button class="chip gallery-btn" type="button" data-gallery="pbi-dashboard.webp,excel-summary.webp,excel-salary-tenure.webp,excel-income.webp" data-en="View 4 screens" data-ar="عرض 4 صور">View 4 screens</button>
         </div>
         <div class="panel-body">
@@ -678,7 +702,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
       <article class="panel">
         <div class="panel-media">
           <div class="chips"><span class="chip">Kirkpatrick</span><span class="chip">TNA</span><span class="chip" data-en="Approved" data-ar="معتمد">Approved</span></div>
-          <img src="canva-cover.webp" alt="Training and development framework cover" width="1328" height="748" data-parallax>
+          <img src="canva-cover.webp" loading="lazy" alt="Training and development framework cover" width="1328" height="748" data-parallax>
           <button class="chip gallery-btn" type="button" data-gallery="canva-cover.webp,canva-summary.webp,canva-references.webp" data-en="View 3 pages" data-ar="عرض 3 صفحات">View 3 pages</button>
         </div>
         <div class="panel-body">
@@ -825,9 +849,9 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
   <img id="viewerImg" src="" alt="">
 </dialog>
 
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
 <script>window.__pState={progress:0,alpha:1};</script>
 <script>
 (function(){
@@ -852,6 +876,8 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
     var u=new URL(location.href); u.searchParams.set('lang',n); location.href=u.toString();
   });
 
+  /* everything below needs the animation libraries: they load without holding up the first paint */
+  document.addEventListener('DOMContentLoaded',function(){
   function splitChars(el){
     var t=el.textContent.trim(); el.textContent='';
     var parts=RTL?t.split(/(\s+)/):Array.from(t);   // Arabic letters must stay joined
@@ -869,7 +895,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 
   var heroVisible=true;
   var loader=document.getElementById('loader');
-  if(reduce||!window.gsap||!window.Lenis||!window.ScrollTrigger){ window.__pState.progress=1; loader.remove(); document.getElementById('cursor').remove(); document.getElementById('cursorRing').remove(); return; }
+  if(reduce||!window.gsap||!window.Lenis||!window.ScrollTrigger){ html.classList.remove('booting'); window.__pState.progress=1; loader.remove(); document.getElementById('cursor').remove(); document.getElementById('cursorRing').remove(); return; }
 
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
@@ -902,15 +928,19 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
   var c1=splitChars(document.querySelector('.ln1')), c2=splitChars(document.querySelector('.ln2'));
   gsap.set('.hero .rv:not(.hero-meta),.scroll-cue,header',{autoAlpha:0,y:20});
   lenis.stop();
-  /* no loading screen; scrolling unlocks as soon as the opening shot is downloaded, so the first scroll never plays half-loaded frames */
+  /* no loading screen: each abbreviation appears as another sixth of the opening scenes arrives; scrolling unlocks after the last one */
   loader.remove();
-  var introT0=performance.now();
+  var introT0=performance.now(), tags=document.querySelectorAll('.hm-tags span'), tagN=0, tagAt=introT0;
   gsap.timeline()
     .to('.hero .rv:not(.hero-meta),.scroll-cue,header',{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08},.3);
+  var SCROLLKEYS={' ':1,PageDown:1,PageUp:1,ArrowDown:1,ArrowUp:1,End:1,Home:1};
+  function holdKeys(e){if(SCROLLKEYS[e.key]) e.preventDefault()}
+  addEventListener('keydown',holdKeys);
   function introTick(){
-    var r=window.__heroLoad?window.__heroLoad():1, dt=performance.now()-introT0;
-    if(dt>9000) r=1;
-    if(r>=1&&dt>1200){gsap.ticker.remove(introTick);lenis.start()}
+    var now=performance.now(), dt=now-introT0, r=window.__heroLoad?window.__heroLoad(dt):1;
+    if(dt>8000||scrollY>innerHeight) r=1;
+    while(tagN<tags.length&&r>=(tagN+1)/tags.length-.001&&(now-tagAt>280||scrollY>innerHeight)){tags[tagN++].classList.add('on');tagAt=now}
+    if(tagN>=tags.length&&now-tagAt>350){gsap.ticker.remove(introTick);removeEventListener('keydown',holdKeys);html.classList.remove('booting');lenis.start()}
   }
   gsap.ticker.add(introTick);
 
@@ -920,7 +950,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
     var cv=document.getElementById('journey'), cx=cv.getContext('2d'), SEG={"a":[0,2,4,6,8,9,10,12,14,16,18,20,22,23,24,26,28,29,30,32,34,35,36,38,40,41,42,43,44,46,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,128,130,131,132,133,134,136,138,140,142,143,144,146,148,150,152,153,154,156,158,159,160,161,162,164,166,167,168,169,170,171,172,173,174,175,176,178,180,181,182,183,184],"b":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96],"c":[0,3,5,7,9,11,13,14,16,17,19,20,21,22,23,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,82,83,84,86,88,90,92,95],"d":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,202,204,206,208,210,212,214,216,218,220,222,224,226,228,230,232,234,236,238,240,242,244,246,248,250,252,254,256,258,260,262,264,266,268,270,272,274,276,278,280,282,284,286,288,290,292,294,296,298,300,302,304,306,308,310,312,314,316,318,320,322,324,326,328,330,332,334,336,338,340,342,344,346,348,350,352,354,356,358,360,362,364,366,368,370,372,374,376,378,380,382,384,386,388,390,391],"e":[0,2,4,6,7,9,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50],"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169]}, FR=[], E={}, imgs=[], cur=-1, want=0;
     /* frames arrive as small compressed files; only the ones around the playhead are decoded (off the main thread),
        so scrolling never waits on image decoding and memory stays low on phones */
-    var touch=matchMedia('(pointer:coarse)').matches, AHEAD=touch?18:40, KEEP=touch?16:36, blobs=[], bm={}, decoding=0, MAXD=touch?4:6;
+    var MOB=!!window.__mob, touch=matchMedia('(pointer:coarse)').matches, AHEAD=touch?18:40, KEEP=touch?16:36, blobs=[], bm={}, decoding=0, MAXD=touch?4:6;
     var useBlob=!!(window.createImageBitmap&&window.fetch);
     function src(k){ if(bm[k]) return bm[k]; if(!useBlob){var im=imgs[k];return im&&im.complete&&im.naturalWidth?im:null} return null }
     /* the canvas matches the screen and its pixel density; each frame is cover-cropped like the CSS did */
@@ -942,10 +972,10 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
       for(var k=i;k>=0;k--){ var o=src(k); if(o){ if(k!==cur){
         var sw=o.width||o.naturalWidth, sh=o.height||o.naturalHeight;
         var s=Math.max(cv.width/sw,cv.height/sh), cw=cv.width/s, ch=cv.height/s;
-        cx.drawImage(o,Math.min(Math.max(focus(k)*sw-cw/2,0),sw-cw),(sh-ch)/2,cw,ch,0,0,cv.width,cv.height);cur=k} break; } }
+        cx.drawImage(o,Math.min(Math.max((MOB?.5:focus(k))*sw-cw/2,0),sw-cw),(sh-ch)/2,cw,ch,0,0,cv.width,cv.height);cur=k} break; } }
       prep(i);
     }
-    addEventListener('resize',function(){ clearTimeout(fit._t); fit._t=setTimeout(fit,150) });
+    addEventListener('resize',function(){ if(MOB&&innerWidth/innerHeight>.8&&innerWidth>600){location.reload();return} clearTimeout(fit._t); fit._t=setTimeout(fit,150) });
     fit();
     function prep(i){
       if(!useBlob) return;
@@ -958,32 +988,44 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
         })(j);
       }
     }
-    'abcdef'.split('').forEach(function(k){SEG[k].forEach(function(n){FR.push('journey/'+k+'/'+('00'+n).slice(-3)+'.webp')});E[k]=FR.length-1});
-    var N=FR.length, HERO=E.a+21, heroDone=0, inflight=0, MAXQ=12, nextLow=0;
-    window.__heroLoad=function(){return Math.min(1,heroDone/HERO)};
-    /* a few downloads at a time, nearest to what the visitor is about to see first; the opening shot always comes first */
+    'abcdef'.split('').forEach(function(k){SEG[k].forEach(function(n){FR.push('journey/'+(MOB?'m/':'')+k+'/'+('00'+n).slice(-3)+'.webp')});E[k]=FR.length-1});
+    /* the page opens once the first two shots are in (every second frame is enough to play them); after 4 s the first shot alone will do */
+    var N=FR.length, HERO=E.a+21, GATE=E.b+1, got={}, inflight=0, MAXQ=12, order=[], next=0;
+    window.__heroLoad=function(dt){
+      var n=0,t=0; for(var k=0;k<(dt>4000?HERO:GATE);k+=2){t++;if(got[k])n++} return n/t };
+    /* download order: opening shots, then every 4th frame of the whole journey (so no scene is ever empty), then the frames in between */
+    (function(){ var k;
+      for(k=0;k<GATE;k+=2) order.push(k);
+      for(k=GATE+1;k<N;k+=4) order.push(k);
+      for(k=1;k<GATE;k+=2) order.push(k);
+      for(k=GATE+3;k<N;k+=4) order.push(k);
+      for(k=GATE;k<N;k+=2) order.push(k);
+    })();
     /* with Data Saver or a slow connection, only the opening and the frames near the playhead are fetched */
     var lite=(function(){var c=navigator.connection;return !!(c&&(c.saveData||/\b[23]g\b/.test(c.effectiveType||'')))})();
     function pick(){
-      for(var k=Math.max(0,want);k<N&&k<want+120;k++) if(!imgs[k]) return k;
-      if(lite){ for(var k=0;k<HERO;k++) if(!imgs[k]) return k; return -1 }
-      while(nextLow<N&&imgs[nextLow]) nextLow++;
-      return nextLow<N?nextLow:-1;
+      var k, w=Math.max(0,want);
+      if(w>0){ for(k=w-w%2;k<N&&k<w+60;k+=2) if(!imgs[k]) return k;
+               for(k=w;k<N&&k<w+30;k++) if(!imgs[k]) return k; }
+      while(next<order.length&&imgs[order[next]]) next++;
+      if(next>=order.length||(lite&&order[next]>=GATE)) return -1;
+      return order[next];
     }
-    function done(i,ok){ inflight--; if(i<HERO)heroDone++; if(ok){ if(Math.abs(i-want)<=AHEAD+KEEP) prep(want); else if(!useBlob&&i<=want&&i>cur) draw(want) } pump() }
+    function done(i,ok){ inflight--; got[i]=1; if(ok){ if(Math.abs(i-want)<=AHEAD+KEEP) prep(want); else if(!useBlob&&i<=want&&i>cur) draw(want) } pump() }
     function pump(){
       while(inflight<MAXQ){
         var i=pick(); if(i<0) return;
         inflight++;
         if(useBlob){ imgs[i]=1;
-          (function(i,tries){ (function go(){ fetch(FR[i]).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){blobs[i]=b;done(i,1)},function(){ if(tries++<2) setTimeout(go,600); else done(i,0) }) })() })(i,0);
+          (function(i,tries){ (function go(){ fetch(FR[i],{priority:i<GATE?'high':'low'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){blobs[i]=b;done(i,1)},function(){ if(tries++<2) setTimeout(go,600); else done(i,0) }) })() })(i,0);
         } else {
           (function(i){ var im=new Image(); im.decoding='async'; imgs[i]=im;
             im.onload=function(){done(i,1)}; im.onerror=function(){done(i,0)}; im.src=FR[i]; })(i);
         }
       }
     }
-    pump();
+    /* let the first screen paint before the downloads start competing with it */
+    if(document.readyState==='complete') pump(); else { var began=0, begin=function(){if(!began){began=1;pump()}}; addEventListener('load',function(){requestAnimationFrame(begin)}); setTimeout(begin,1500) }
     var st={f:0};
     function upd(){var w=Math.round(st.f);if(w!==want){want=w;draw(want);pump()}}
     window.__jst={st:st,upd:upd,E:E};
@@ -1133,6 +1175,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
   addEventListener('touchend',function(){SNAP.touching=false;SNAP.last=performance.now()},{passive:true});
   if(matchMedia('(pointer:coarse)').matches) addEventListener('scroll',function(){if(!SNAP.busy&&SNAP.last)SNAP.last=performance.now()},{passive:true});
   addEventListener('load',function(){ScrollTrigger.refresh()});
+  });
 })();
 
 (function(){
