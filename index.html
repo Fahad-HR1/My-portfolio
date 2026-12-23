@@ -427,7 +427,18 @@ html[lang="en"] .hero .hero-name{font-weight:200;letter-spacing:.04em}
 .num b{font-size:clamp(46px,4.8vw,80px);font-weight:400}
 .num span{font-size:15px;color:rgba(255,255,255,.92);margin-top:10px}
 .closing-line,html[dir="rtl"] .closing-line{font-weight:300;padding:22px 32px;border:1px solid rgba(240,210,150,.7);border-radius:16px;background:rgba(9,11,19,.2);box-shadow:0 0 12px rgba(240,200,120,.42),0 0 46px rgba(240,200,120,.16),inset 0 0 16px rgba(240,200,120,.08)}
-@media (max-width:900px){.hero .hero-row{top:34%;max-width:74vw}.closing-line,html[dir="rtl"] .closing-line{padding:14px 18px}.data-scene{padding:24px 22px}}
+@media (max-width:900px){.hero .hero-row{top:34%;max-width:74vw}.closing-line,html[dir="rtl"] .closing-line{padding:14px 18px}.data-scene{padding:24px 22px}
+  .hero .hero-name,html[lang="ar"] .hero .hero-name,html[lang="en"] .hero .hero-name{font-size:clamp(26px,8.6vw,48px)}
+  .marquee{margin:4vh 0 0}
+  .panel-body{padding:16px 18px 18px;gap:8px 14px}
+  .panel-idx{font-size:34px}
+  .panel p{font-size:13.5px}
+  .horizon-media{grid-template-columns:.65fr 1.35fr}
+  .horizon-media>img{width:72%}
+  .hz-stats div{padding:10px 14px}
+  .hz-stats dd{font-size:21px}
+  .hz-stats dt{font-size:11px}
+}
 @media (prefers-reduced-motion:reduce){.hero .hero-name .ln{animation:none}}
 /* ---- round 6 ---- */
 .manifesto,.exp,.split>div{width:min(660px,calc(100% - var(--pad)*2));padding:34px 40px;background:rgba(9,11,19,.62)}
@@ -961,7 +972,7 @@ main{overflow-x:clip}
   });
 
   /* the ticker parks under the header while the 'how I think' card is being read, so its motion stays in view */
-  ScrollTrigger.create({trigger:'.marquee',start:function(){return 'top '+(innerWidth>900?112:76)+'px'},endTrigger:'#numbers',end:function(){return 'bottom '+(innerWidth>900?178:130)+'px'},pin:true,pinSpacing:false,invalidateOnRefresh:true});
+  if(innerWidth>900)ScrollTrigger.create({trigger:'.marquee',start:function(){return 'top 112px'},endTrigger:'#numbers',end:function(){return 'bottom '+(innerWidth>900?178:130)+'px'},pin:true,pinSpacing:false,invalidateOnRefresh:true});
   /* manifesto: words light up as you read */
   var words=splitWords(document.getElementById('bigText'));
   gsap.to(words,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#bigText',start:'top 80%',end:'bottom 40%',scrub:true}});
@@ -1016,7 +1027,7 @@ main{overflow-x:clip}
   /* real shots between the last stations: org floor -> corridor -> golden door -> office */
   if(window.__jst){
     var J=window.__jst;
-    gsap.fromTo(J.st,{f:J.E.c},{f:J.E.d,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:'top 285%',end:'top 78%',scrub:.5}});
+    gsap.fromTo(J.st,{f:J.E.c},{f:J.E.d,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#experience',start:function(){return 'top '+(innerWidth>900?285:235)+'%'},end:'top 78%',scrub:.5,invalidateOnRefresh:true}});
     gsap.fromTo(J.st,{f:J.E.d},{f:J.E.e,ease:'none',immediateRender:false,onUpdate:J.upd,scrollTrigger:{trigger:'#contact',start:'top 175%',end:'top 80%',scrub:.5}});
     /* the golden door opens: he sits far, the camera pushes in and settles on the office still */
     gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 80%',end:'max',scrub:.5}})
@@ -1063,6 +1074,7 @@ main{overflow-x:clip}
   gsap.ticker.add(function(){ if(SNAP.busy||SNAP.touching||!SNAP.last) return; if(performance.now()-SNAP.last>220){SNAP.last=0;settle()} });
   addEventListener('touchstart',function(){SNAP.touching=true;SNAP.busy=false},{passive:true});
   addEventListener('touchend',function(){SNAP.touching=false;SNAP.last=performance.now()},{passive:true});
+  if(matchMedia('(pointer:coarse)').matches) addEventListener('scroll',function(){if(!SNAP.busy&&SNAP.last)SNAP.last=performance.now()},{passive:true});
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
 
