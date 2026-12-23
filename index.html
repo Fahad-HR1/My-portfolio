@@ -523,6 +523,13 @@ header .head-end{padding:4px 7px 4px 18px;gap:20px}html[dir="rtl"] header .head-
 @media (max-width:900px){header .head-end,html[dir="rtl"] header .head-end{padding:4px;gap:0}}
 /* nothing may push the page sideways on phones (cards slide in from the side): clip, which keeps pinned scenes working */
 main{overflow-x:clip}
+/* mobile final overrides (keep last) */
+@media (max-width:900px){
+  .film-card .film-media{flex:none;aspect-ratio:4/5}
+  .manifesto > *,.has-gl .manifesto > *{max-width:100%}
+  .manifesto .principles,.has-gl .manifesto .principles{grid-template-columns:1fr;gap:0}
+  .manifesto .pr,.has-gl .manifesto .pr{border-inline-end:0}
+}
 </style>
 </head>
 <body>
