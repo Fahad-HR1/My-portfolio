@@ -535,6 +535,9 @@ main{overflow-x:clip}
   .manifesto .pr p{font-size:12.5px;line-height:1.55}
   .manifesto .pr,.has-gl .manifesto .pr{border-inline-end:0}
   header nav{display:flex;gap:13px;font-size:12.5px}
+  .hero .hero-row{left:auto;right:14px;width:52vw;max-width:230px;text-align:center}
+  .hero .hero-tag{padding:12px 12px;font-size:clamp(15px,4.3vw,19px);white-space:normal}
+  .hero .hero-tag br{display:none}
   .manifesto,.exp{width:auto;margin-inline:16px}
   #experience{margin-top:345vh}
   .contact-quote{font-size:10.5px;gap:6px 16px;padding-top:10px}
@@ -928,7 +931,7 @@ main{overflow-x:clip}
     /* on tall screens the frame is cropped sideways: follow the subject of each shot (tower, the two men, the walker) */
     var FOC=null;
     function focus(i){
-      if(!FOC) FOC=[[0,.5],[E.a-45,.5],[E.a,.375],[E.a+28,.5],[E.c-25,.5],[E.c,.58],[E.c+12,.58],[E.c+45,.5],[E.c+125,.5],[E.c+150,.56],[E.d,.56],[E.d+12,.5],[1e9,.5]];
+      if(!FOC) FOC=[[0,.455],[E.a,.455],[E.b,.5],[E.c-25,.5],[E.c,.58],[E.c+12,.58],[E.c+45,.5],[E.c+125,.5],[E.c+150,.56],[E.d,.56],[E.d+12,.5],[1e9,.5]];
       for(var q=1;q<FOC.length;q++) if(i<=FOC[q][0]){var A=FOC[q-1],B=FOC[q],t=(i-A[0])/(B[0]-A[0]||1);t=t*t*(3-2*t);return A[1]+(B[1]-A[1])*t}
       return .5;
     }
@@ -1082,7 +1085,7 @@ main{overflow-x:clip}
       var v=t.vars||{}, a=Math.max(0,Math.min(max,t.start)), b=Math.max(0,Math.min(max,t.end));
       if(v.trigger==='#hero'&&v.pin){var m=a+(b-a)*(window.__heroStop||.5);R.push([a,m],[m,b])}
       else if(v.trigger==='#contact'&&v.pin){cTop=[a,b]}
-      else{var vs=typeof v.start==='function'?v.start():v.start;if(typeof vs==='string'&&/top (1[5-9]\d|[23]\d\d)%/.test(vs)){R.push([a,b,v.trigger])}}
+      else{var vs=typeof v.start==='function'?v.start():v.start;if(typeof vs==='string'&&/top (1[5-9]\d|[23]\d\d)%/.test(vs)&&!(v.trigger==='#experience'&&innerWidth<=900)){R.push([a,b,v.trigger])}}
     });
     if(cTop){R.forEach(function(r){if(r[2]==='#contact'){r[1]=max}})} /* door shot runs straight through into the office: no stop at the closed door */
     /* a shot starts and ends on a resting frame: previous card in place -> next card in place */
