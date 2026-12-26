@@ -604,6 +604,8 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 }
 /* anything scrolling under the menu stays out of its words */
 header .head-end{background:rgba(9,11,19,.78)}
+/* the shade behind the pinned cards fades out at both ends, so no hard edge slides over the scene */
+@media (min-width:901px){.work::before{background:linear-gradient(transparent,rgba(6,8,15,.38) 16%,rgba(6,8,15,.12) 38%,rgba(6,8,15,.12) 66%,rgba(6,8,15,.34) 86%,transparent)}}
 /* laptops: the project cards are pinned, so title + whole card have to fit the height of the screen */
 @media (min-width:901px) and (max-height:860px){
   .work{padding-top:clamp(72px,12vh,100px)}
@@ -612,8 +614,9 @@ header .head-end{background:rgba(9,11,19,.78)}
   .work-head br{display:none}
 }
 @media (min-width:901px) and (max-height:680px){
-  .panel-media,.panel-media:not(.horizon-media){aspect-ratio:auto;height:150px}
+  .panel-media,.panel-media:not(.horizon-media){aspect-ratio:auto;height:clamp(150px,calc(100vh - 465px),190px)}
   .panel-body{padding:12px 20px 14px;gap:4px}
+  .panel-media .gallery-btn{inset-inline:auto;right:14px;left:auto}
   .panel p{line-height:1.6}
 }
 /* very short window (a laptop zoomed to 150%): wider, lower cards; the closing line clears the menu */
