@@ -590,6 +590,17 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 .booting,.booting body{touch-action:none}
 .hm-tags span{transition:opacity .5s ease}
 .booting .hm-tags span:not(.on){opacity:0}
+/* phones: the browser bar shrinks while scrolling, so full-screen shading must reach the bottom of the taller screen (no line under the scene) */
+@media (max-width:900px){
+  .hero{overflow:visible}
+  .hero::after{inset:0 0 auto 0;height:100vh;height:100lvh}
+  .work::before{background:linear-gradient(transparent,rgba(6,8,15,.3) 70vh,rgba(6,8,15,.3) calc(100% - 70vh),transparent)}
+  .hero .hero-row{top:19%}
+  header .head-end{background:rgba(9,11,19,.78)}
+  header nav a,header .lang{position:relative}
+  header nav a::after,header .lang::after,.gallery-btn::after{content:"";position:absolute;inset:-12px -6px}
+  .closing-line,html[dir="rtl"] .closing-line{top:12%}
+}
 </style>
 </head>
 <body>
@@ -627,7 +638,7 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
   <div class="hm-tags" dir="ltr"><span>OD</span><span>PM</span><span>TA</span><span>CM</span><span>PA</span><span>HRIS</span></div>
     </div>
     <div class="hero-row">
-      <p class="hero-tag rv" data-en="I search for the solution <em>and if I can't find one I build it</em>" data-ar="أبحث عن الحل <em>وإن لم أجده أصنعه</em>">I search for the solution <em>and if I can't find one I build it</em></p>
+      <p class="hero-tag rv" data-en="I search for the solution <em>and if I can't find one I build it</em>" data-ar="أبحث عن الحل <em>وإن لم أجده أصنعه</em>">I search for the solution <em>and if I can't find one I build it</em></p>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span data-en="Scroll" data-ar="انزل">Scroll</span><i></i></div>
