@@ -603,11 +603,32 @@ html[lang="en"] .hero .hero-meta .hm-role b{font-size:clamp(12px,1.17vw,20px);le
 }
 /* anything scrolling under the menu stays out of its words */
 header .head-end{background:rgba(9,11,19,.78)}
+/* laptops: the project cards are pinned, so title + whole card have to fit the height of the screen */
+@media (min-width:901px) and (max-height:860px){
+  .work{padding-top:clamp(72px,12vh,100px)}
+  .work-head{padding-bottom:18px}
+  .work-head .h2{font-size:34px;line-height:1.3}
+  .work-head br{display:none}
+}
+@media (min-width:901px) and (max-height:680px){
+  .panel-media,.panel-media:not(.horizon-media){aspect-ratio:auto;height:150px}
+  .panel-body{padding:12px 20px 14px;gap:4px}
+  .panel p{line-height:1.6}
+}
 /* phone held sideways: the opening and the closing fit the short screen */
 @media (max-width:950px) and (max-height:500px){
   .hero,.contact{min-height:0}
   .hero .hero-row{top:24%}
   .closing-line,html[dir="rtl"] .closing-line{top:19%;right:auto;padding:8px 16px;font-size:16px}
+}
+/* project labels sit beside the number, clear of the words inside the picture */
+.idx-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.idx-row .chips{display:flex;gap:6px;flex-wrap:wrap}
+.data-scene .head{padding:0}
+@media (max-width:900px){
+  .numbers{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 22px}
+  .num b{font-size:clamp(34px,10vw,46px)}
+  html[lang="en"] .work-head{align-items:flex-start}
 }
 /* the animation files did not load: the opening line sits under the name, the projects slide sideways */
 .plain .hero .hero-inner{justify-content:center;padding-bottom:14vh}
@@ -674,7 +695,7 @@ header .head-end{background:rgba(9,11,19,.78)}
   <div class="principles">
     <div class="pr rv"><div class="pr-n">01</div><h3 data-en="Understand before acting" data-ar="افهم قبل أن تتصرف">Understand before acting</h3><p data-en="I take time to learn the context: what's happening, why it's happening, and what people actually need." data-ar="آخذ وقتي لفهم السياق: ما الذي يحدث، ولماذا، وما الذي يحتاجه الناس فعلاً.">I take time to learn the context: what's happening, why it's happening, and what people actually need.</p></div>
     <div class="pr rv"><div class="pr-n">02</div><h3 data-en="Structure over improvisation" data-ar="الهيكلة قبل الارتجال">Structure over improvisation</h3><p data-en="I rely on proven frameworks like Kirkpatrick and TNA, and adapt them to the situation, not the other way around." data-ar="أعتمد على أُطر معتمدة كنموذج كيركباتريك وTNA، وأكيّفها مع الوضع، لا العكس.">I rely on proven frameworks like Kirkpatrick and TNA, and adapt them to the situation, not the other way around.</p></div>
-    <div class="pr rv"><div class="pr-n">03</div><h3 data-en="People first, tools second" data-ar="الإنسان أولاً، الأدوات ثانياً">People first, tools second</h3><p data-en="The best system is the one people actually use. I build solutions, technical, administrative, or organizational, that work in reality, not just on paper." data-ar="أفضل نظام هو الذي يستخدمه الناس فعلاً. أطوّر حلولًا تقنية أو إدارية أو تنظيمية تعمل في الواقع، لا على الورق.">The best system is the one people actually use. I build solutions, technical, administrative, or organizational, that work in reality, not just on paper.</p></div>
+    <div class="pr rv"><div class="pr-n">03</div><h3 data-en="People first, tools second" data-ar="الإنسان أولاً، الأدوات ثانياً">People first, tools second</h3><p data-en="The best system is the one people actually use. I build solutions, technical, administrative, or organizational, that work in reality, not just on paper." data-ar="أفضل نظام هو الذي يستخدمه الناس فعلاً. أطوّر حلولاً تقنية أو إدارية أو تنظيمية تعمل في الواقع، لا على الورق.">The best system is the one people actually use. I build solutions, technical, administrative, or organizational, that work in reality, not just on paper.</p></div>
     <div class="pr rv"><div class="pr-n">04</div><h3 data-en="Use what works" data-ar="استخدم ما يعمل">Use what works</h3><p data-en="I leverage every available tool, from data and AI to frameworks and conversations, whatever moves the work forward." data-ar="أستفيد من كل أداة متاحة، من البيانات والذكاء الاصطناعي إلى الأطر والحوارات، أي شيء يدفع العمل للأمام.">I leverage every available tool, from data and AI to frameworks and conversations, whatever moves the work forward.</p></div>
   </div>
 </section>
@@ -691,7 +712,7 @@ header .head-end{background:rgba(9,11,19,.78)}
 
 <section class="work" id="work">
   <div class="work-head">
-    <h2 class="h2" data-en="Selected<br>work" data-ar="أعمال<br>مختارة">Selected<br>work</h2>
+    <h2 class="h2" data-en="Selected <br>work" data-ar="أعمال <br>مختارة">Selected <br>work</h2>
   </div>
   <div class="track-wrap" id="trackWrap">
     <div class="track" id="track">
@@ -716,25 +737,23 @@ header .head-end{background:rgba(9,11,19,.78)}
 
       <article class="panel">
         <div class="panel-media">
-          <div class="chips"><span class="chip">Power BI</span><span class="chip">Excel</span></div>
           <img src="pbi-dashboard.webp" loading="lazy" alt="Power BI executive attrition dashboard" width="975" height="550" data-parallax>
           <button class="chip gallery-btn" type="button" data-gallery="pbi-dashboard.webp,excel-summary.webp,excel-salary-tenure.webp,excel-income.webp" data-en="View 4 screens" data-ar="عرض 4 صور">View 4 screens</button>
         </div>
         <div class="panel-body">
-          <div class="panel-idx">02</div>
+          <div class="idx-row"><div class="panel-idx">02</div><div class="chips"><span class="chip">Power BI</span><span class="chip">Excel</span></div></div>
           <h3 data-en="HR data analysis and workforce dashboard" data-ar="تحليل بيانات HR ولوحة القوى العاملة">HR data analysis and workforce dashboard</h3>
-          <p data-en="Comprehensive analysis of 1,473 employee records across 38 variables to uncover attrition drivers. Covered 7 key dimensions (Job Role, Salary, Overtime, Work-Life Balance) using Excel Pivot Tables, visualized through an interactive Power BI dashboard with an executive summary." data-ar="تحليل شامل لبيانات 1,473 موظفاً عبر 38 متغيراً لفهم أسباب الدوران الوظيفي. شمل التحليل 7 محاور رئيسية (Job Role, Salary, Overtime, Work-Life Balance) باستخدام Pivot Tables في Excel، مع تصوير النتائج عبر لوحة Power BI تفاعلية وملخص تنفيذي.">Comprehensive analysis of 1,473 employee records across 38 variables to uncover attrition drivers. Covered 7 key dimensions (Job Role, Salary, Overtime, Work-Life Balance) using Excel Pivot Tables, visualized through an interactive Power BI dashboard with an executive summary.</p>
+          <p data-en="Comprehensive analysis of 1,472 employee records across 38 variables to uncover attrition drivers. Covered 7 key dimensions (including Job Role, Salary, Overtime, Work-Life Balance) using Excel Pivot Tables, visualized through an interactive Power BI dashboard with an executive summary." data-ar="تحليل شامل لبيانات 1,472 موظفاً عبر 38 متغيراً لفهم أسباب الدوران الوظيفي. شمل التحليل 7 محاور رئيسية (منها Job Role, Salary, Overtime, Work-Life Balance) باستخدام Pivot Tables في Excel، مع تصوير النتائج عبر لوحة Power BI تفاعلية وملخص تنفيذي.">Comprehensive analysis of 1,472 employee records across 38 variables to uncover attrition drivers. Covered 7 key dimensions (including Job Role, Salary, Overtime, Work-Life Balance) using Excel Pivot Tables, visualized through an interactive Power BI dashboard with an executive summary.</p>
         </div>
       </article>
 
       <article class="panel">
         <div class="panel-media">
-          <div class="chips"><span class="chip">Kirkpatrick</span><span class="chip">TNA</span><span class="chip" data-en="Approved" data-ar="معتمد">Approved</span></div>
           <img src="canva-cover.webp" loading="lazy" alt="Training and development framework cover" width="1328" height="748" data-parallax>
           <button class="chip gallery-btn" type="button" data-gallery="canva-cover.webp,canva-summary.webp,canva-references.webp" data-en="View 3 pages" data-ar="عرض 3 صفحات">View 3 pages</button>
         </div>
         <div class="panel-body">
-          <div class="panel-idx">03</div>
+          <div class="idx-row"><div class="panel-idx">03</div><div class="chips"><span class="chip">Kirkpatrick</span><span class="chip">TNA</span><span class="chip" data-en="Approved" data-ar="معتمد">Approved</span></div></div>
           <h3 data-en="Training and development framework" data-ar="إطار التعلم والتطوير">Training and development framework</h3>
           <p data-en="Designed and built a comprehensive L&amp;D framework from scratch using the Kirkpatrick Model and grounded in academic research. Presented to and approved by Al Nahdi Transportation Company management, with a structured 90-day implementation plan." data-ar="صمّمت وبنيت إطار تعلم وتطوير شامل من الصفر باستخدام نموذج كيركباتريك ومستند إلى أبحاث أكاديمية. عُرض وتمت الموافقة عليه من قِبل إدارة شركة النهدي للنقليات، مع خطة تنفيذ منظمة لمدة 90 يوماً.">Designed and built a comprehensive L&amp;D framework from scratch using the Kirkpatrick Model and grounded in academic research. Presented to and approved by Al Nahdi Transportation Company management, with a structured 90-day implementation plan.</p>
         </div>
@@ -950,7 +969,9 @@ header .head-end{background:rgba(9,11,19,.78)}
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(function(t){lenis.raf(t*1000)});
   gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#contact'?document.documentElement.scrollHeight-innerHeight:t,{duration:a.getAttribute('href')==='#contact'?2.2:1.4})}})});
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#contact'?document.documentElement.scrollHeight-innerHeight:t,{offset:landing(a.getAttribute('href')),duration:a.getAttribute('href')==='#contact'?2.2:1.4})}})});
+  /* a menu link lands with the section's title in the clear: below the header, and below the parked ticker on wide screens */
+  function landing(h){return h==='#approach'?(innerWidth>900?-190:-72):h==='#experience'?-Math.max(innerHeight*.15,128):h==='#work'&&innerWidth<=900?-Math.max(innerHeight*.1,70):0}
 
   /* the name and role are simply there from the first moment: no entrance, no loop (his choice) */
   var c1=splitChars(document.querySelector('.ln1')), c2=splitChars(document.querySelector('.ln2'));
@@ -1363,7 +1384,7 @@ header .head-end{background:rgba(9,11,19,.78)}
   function shut(){v.pause();d.close()}
   document.getElementById('filmX').onclick=shut;
   d.addEventListener('click',function(e){if(e.target===d)shut()});
-  d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load()});
+  d.addEventListener('close',function(){if(d.open)return;v.pause();v.removeAttribute('src');v.load()});
 })();
 </script>
 </body>
