@@ -299,7 +299,8 @@ dialog img{max-height:84vh;width:auto;border-radius:10px}
 main{position:relative;z-index:1}
 .world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
 .world img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;will-change:opacity,transform}
-.world .journey{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:50% 55%}
+/* the filmed frames carry a thin dark rim (up to 4 of 720 rows): the picture sits slightly larger than the screen so it never shows */
+.world .journey{position:absolute;inset:-.8%;width:101.6%;height:101.6%;object-fit:cover;transform:scale(var(--z,1));transform-origin:50% 55%}
 .world::after{content:"";position:absolute;inset:0;opacity:var(--wv,1);background:linear-gradient(rgba(6,8,15,.3),rgba(6,8,15,.08) 45%,rgba(6,8,15,.4))}
 .world img{transform:scale(calc(var(--z,1)*var(--d,1)))}
 .manifesto,.exp,.split,.data-scene{position:relative;display:block;width:min(540px,calc(100% - var(--pad)*2));min-height:0;margin:38vh var(--pad);margin-inline-end:auto;padding:32px 34px;background:rgba(9,11,19,.52);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
