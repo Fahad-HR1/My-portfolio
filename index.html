@@ -616,6 +616,16 @@ header .head-end{background:rgba(9,11,19,.78)}
   .panel-body{padding:12px 20px 14px;gap:4px}
   .panel p{line-height:1.6}
 }
+/* very short window (a laptop zoomed to 150%): wider, lower cards; the closing line clears the menu */
+@media (min-width:901px) and (max-height:560px){
+  .hero,.contact{min-height:0}
+  .panel{width:min(52vw,560px)}
+  .hz-stats div{padding:3px 14px}
+  .track{padding:0 calc(50vw - min(26vw,280px))}
+  .panel-media,.panel-media:not(.horizon-media){height:120px}
+  .panel p{line-height:1.5}
+  .closing-line,html[dir="rtl"] .closing-line{top:19%}
+}
 /* phone held sideways: the opening and the closing fit the short screen */
 @media (max-width:950px) and (max-height:500px){
   .hero,.contact{min-height:0}
