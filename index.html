@@ -549,8 +549,9 @@ header .lang{border-color:rgba(240,217,168,.6);color:#f6ecd9}
 .panel.film-card{align-self:stretch;display:flex;flex-direction:column}.film-card .film-media{flex:1 1 auto;aspect-ratio:auto;min-height:0;background:#000}.film-card .film-media > img{height:100%;object-fit:cover}.film-card .panel-body{padding:11px 16px 12px;display:block;text-align:center}.film-card h3{font-size:15px;font-weight:400;line-height:1.4}
 header .head-end{padding:4px 7px 4px 18px;gap:20px}html[dir="rtl"] header .head-end{padding:4px 18px 4px 7px}header nav{font-size:13.5px;gap:24px}header .lang{padding:3px 12px;font-size:12.5px}
 @media (max-width:900px){header .head-end,html[dir="rtl"] header .head-end{padding:4px;gap:0}}
-/* nothing may push the page sideways on phones (cards slide in from the side): clip, which keeps pinned scenes working */
-main{overflow-x:clip}
+/* nothing may push the page sideways on phones (cards slide in from the side): clip, which keeps pinned scenes working.
+   Never put it on main: there WebKit (every iPhone browser) stops drawing the glass cards once the tower scene is released. */
+html,body{overflow-x:clip}
 /* mobile final overrides (keep last) */
 @media (max-width:900px){
   .film-card .film-media{flex:none;aspect-ratio:4/5}
