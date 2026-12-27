@@ -752,7 +752,7 @@ header .head-end{background:rgba(9,11,19,.78)}
         <div class="panel-body">
           <div class="panel-idx">01</div>
           <h3 data-en="Horizon, an enterprise ERP system" data-ar="هورايزون، نظام تخطيط موارد المؤسسات">Horizon, an enterprise ERP system</h3>
-          <p data-en="What began as a personal project to digitize the performance appraisal cycle has grown into a full, production-grade ERP: Performance (KPI-based evaluation, a four-level approval chain, probation tracking), Procurement (two-level PO approval, Oracle-style budget encumbrance control), Recruitment/ATS, and dynamic role-based permissions. Built on Django 4.2 and PostgreSQL." data-ar="ما بدأ كمشروع شخصي لرقمنة دورة تقييم الأداء تطور ليصبح نظام ERP إنتاجي كامل: الأداء (تقييم قائم على مؤشرات KPI، سلسلة اعتماد من 4 مستويات، متابعة فترة التجربة)، المشتريات (اعتماد أمر شراء بمستويين، وضبط ميزانية بأسلوب Oracle)، التوظيف، وصلاحيات ديناميكية حسب الدور. مبني على Django 4.2 وPostgreSQL.">What began as a personal project to digitize the performance appraisal cycle has grown into a full, production-grade ERP: Performance (KPI-based evaluation, a four-level approval chain, probation tracking), Procurement (two-level PO approval, Oracle-style budget encumbrance control), Recruitment/ATS, and dynamic role-based permissions. Built on Django 4.2 and PostgreSQL.</p>
+          <p data-en="What began as a personal project to digitize the performance appraisal cycle has grown into a full, production-grade ERP: Performance (KPI-based evaluation, a four-level approval chain, probation tracking), Procurement (two-level PO approval, Oracle-style budget encumbrance control), Recruitment/ATS, and dynamic role-based permissions. Built on Django 4.2 and PostgreSQL." data-ar="ما بدأ كمشروع شخصي لرقمنة دورة تقييم الأداء تطور ليصبح نظام ERP إنتاجياً كاملاً: الأداء (تقييم قائم على مؤشرات KPI، سلسلة اعتماد من 4 مستويات، متابعة فترة التجربة)، المشتريات (اعتماد أمر شراء بمستويين، وضبط ميزانية بأسلوب Oracle)، التوظيف، وصلاحيات ديناميكية حسب الدور. مبني على Django 4.2 وPostgreSQL.">What began as a personal project to digitize the performance appraisal cycle has grown into a full, production-grade ERP: Performance (KPI-based evaluation, a four-level approval chain, probation tracking), Procurement (two-level PO approval, Oracle-style budget encumbrance control), Recruitment/ATS, and dynamic role-based permissions. Built on Django 4.2 and PostgreSQL.</p>
           <a class="go" href="https://yahorizon.com" target="_blank" rel="noopener" data-en="Visit yahorizon.com" data-ar="زر yahorizon.com">Visit yahorizon.com</a>
         </div>
       </article>
@@ -837,7 +837,7 @@ header .head-end{background:rgba(9,11,19,.78)}
           <li data-en="Managed structured data entry processes ensuring high accuracy in official documentation and government correspondence." data-ar="أدرت عمليات إدخال البيانات لضمان دقة عالية في الوثائق الرسمية والمراسلات الحكومية.">Managed structured data entry processes ensuring high accuracy in official documentation and government correspondence.</li>
           <li data-en="Supervised field teams and optimized data collection workflows to improve reporting efficiency." data-ar="أشرفت على الفرق الميدانية وحسّنت سير عمل جمع البيانات لتحسين كفاءة التقارير.">Supervised field teams and optimized data collection workflows to improve reporting efficiency.</li>
           <li data-en="Coordinated between field and administrative units to maintain data integrity and compliance standards." data-ar="نسّقت بين الوحدات الميدانية والإدارية للحفاظ على سلامة البيانات ومعايير الامتثال.">Coordinated between field and administrative units to maintain data integrity and compliance standards.</li>
-          <li data-en="Proposed and implemented a vehicle checklist system to monitor equipment handover, resulting in measurable reduction in maintenance costs." data-ar="اقترحت وطبّقت نظام قوائم فحص للمركبات لمتابعة تسليم المعدات، مما أدى إلى خفض ملموس في تكاليف الصيانة.">Proposed and implemented a vehicle checklist system to monitor equipment handover, resulting in measurable reduction in maintenance costs.</li>
+          <li data-en="Proposed and implemented a vehicle checklist system to monitor equipment handover, resulting in a measurable reduction in maintenance costs." data-ar="اقترحت وطبّقت نظام قوائم فحص للمركبات لمتابعة تسليم المعدات، مما أدى إلى خفض ملموس في تكاليف الصيانة.">Proposed and implemented a vehicle checklist system to monitor equipment handover, resulting in a measurable reduction in maintenance costs.</li>
         </ul>
       </div>
     </article>
@@ -1006,6 +1006,16 @@ header .head-end{background:rgba(9,11,19,.78)}
   window.__lenis=lenis;
   /* while a gallery or a film is open the page behind it stays where it is (the film's own controls keep working) */
   function modal(){return document.querySelector('dialog[open]')}
+  /* turning the device: a phone turned sideways needs the wide frames, and crossing 900px swaps stacked cards for the sideways track.
+     Both need a fresh page, but never while a gallery or a film is open: that waits until it is closed */
+  var touchScreen=matchMedia('(pointer:coarse)').matches, wide0=document.documentElement.clientWidth>900;
+  function turnReload(){
+    var w=document.documentElement.clientWidth;
+    if(!touchScreen||!((window.__mob&&w>600&&w/innerHeight>.8)||(w>900)!==wide0)) return false;
+    if(!modal()&&!turnReload.on){ turnReload.on=1; if(window.__turnSave) __turnSave(); location.reload() }
+    return true;
+  }
+  document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('close',function(){setTimeout(turnReload,60)})});
   ['wheel','touchmove'].forEach(function(n){addEventListener(n,function(e){if(!modal())return;e.stopImmediatePropagation();if(e.cancelable&&!(e.touches&&e.touches.length>1)&&(n==='wheel'||e.target.id!=='filmV'))e.preventDefault()},{passive:false,capture:true})});
   addEventListener('keydown',function(e){if(modal()&&e.target.id!=='filmV'&&(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End)$/.test(e.key)||(e.key===' '&&e.target.tagName!=='BUTTON')))e.preventDefault()},true);
   lenis.on('scroll',ScrollTrigger.update);
@@ -1082,7 +1092,7 @@ header .head-end{background:rgba(9,11,19,.78)}
       for(var k=i;k>=0;k--){ var o=src(k); if(o){ if(k!==cur){ paint(o,k); cur=k } break; } }
       prep(i);
     }
-    addEventListener('resize',function(){ if(MOB&&innerWidth/innerHeight>.8&&innerWidth>600){location.reload();return} clearTimeout(fit._t); fit._t=setTimeout(fit,150) });
+    addEventListener('resize',function(){ if(turnReload()) return; clearTimeout(fit._t); fit._t=setTimeout(fit,150) });
     fit();
     function prep(i){
       if(!useBlob) return;
@@ -1414,6 +1424,40 @@ header .head-end{background:rgba(9,11,19,.78)}
   addEventListener('touchend',function(){SNAP.touching=false;SNAP.last=performance.now()},{passive:true});
   if(matchMedia('(pointer:coarse)').matches) addEventListener('scroll',function(){if(!SNAP.busy&&SNAP.last)SNAP.last=performance.now()},{passive:true});
   addEventListener('load',function(){ScrollTrigger.refresh()});
+
+  /* turning the device keeps the visitor at the same spot of the content, not at the same pixel */
+  if(touchScreen) (function(){
+    var root=document.documentElement, KEY='turn'+location.search, W=0, VH=0, last=0, tops=null, want=null;
+    function max(){return root.scrollHeight-innerHeight}
+    function marks(){
+      var y=scrollY, wp=null, L=[0], add=function(v){L.push(Math.max(v,L[L.length-1]))};
+      ScrollTrigger.getAll().forEach(function(t){if(t.vars&&t.vars.trigger==='#work'&&t.vars.pin)wp=t});
+      function each(q,f){document.querySelectorAll(q).forEach(f)}
+      function top(n){n=n.closest('.pin-spacer')||n; return n.getBoundingClientRect().top+y}
+      each('.manifesto,#numbers',function(n){add(top(n))});
+      each('#work .panel',function(n,i,A){ if(!wp){add(top(n));return} var st=(wp.end-wp.start)/Math.max(1,A.length-1); add(wp.start+i*st+innerHeight*.45-st*.3) });
+      each('.job,.split>div,#contact',function(n){add(top(n))});
+      add(root.scrollHeight); return L;
+    }
+    function spot(){ /* [mark, how far to the next one] */
+      if(!tops) return null; if(last<8) return [0,0]; if(last>=tops.max-8) return [-1,0];
+      var p=last+VH*.45, i=0; while(i<tops.length-2&&tops[i+1]<=p) i++;
+      return [i,(p-tops[i])/Math.max(1,tops[i+1]-tops[i])];
+    }
+    function go(a){
+      var L=marks(), y=a[0]<0?max():a[0]===0&&a[1]===0?0:L[a[0]]+a[1]*(L[a[0]+1]-L[a[0]])-innerHeight*.45;
+      SNAP.last=0; SNAP.busy=false; lenis.resize(); lenis.scrollTo(Math.max(0,Math.min(max(),y)),{immediate:true,force:true}); ScrollTrigger.update();
+    }
+    function keep(){ W=root.clientWidth; VH=innerHeight; last=scrollY; tops=marks(); tops.max=max() }
+    window.__turnSave=function(){ var a=want||spot(); if(a) try{sessionStorage.setItem(KEY,JSON.stringify(a))}catch(e){} };
+    addEventListener('scroll',function(){ if(root.clientWidth===W&&!want){last=scrollY;VH=innerHeight} },{passive:true});
+    addEventListener('resize',function(){ if(root.clientWidth!==W&&!want&&tops) want=spot() },true);
+    ScrollTrigger.addEventListener('refresh',function(){ setTimeout(function(){ if(want&&!turnReload.on){ var a=want; go(a); want=null } keep() },0) });
+    addEventListener('load',function(){ setTimeout(function(){
+      try{ var a=JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY) }catch(e){}
+      if(a) go(a); keep();
+    },30) });
+  })();
   });
 })();
 
