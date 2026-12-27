@@ -643,6 +643,17 @@ header .head-end{background:rgba(9,11,19,.78)}
   .hero .hero-row{top:24%}
   .closing-line,html[dir="rtl"] .closing-line{top:19%;right:auto;padding:8px 16px;font-size:16px}
 }
+/* small-screen details: no stray line above the menu after a tap, the badge clears the logo, the covers show whole */
+@media (max-width:900px){
+  header nav a::after{height:auto;width:auto;background:none;transform:none}
+  .horizon-media>img{max-width:112px;transform:translateY(13px)}
+  .panel-media:not(.horizon-media):not(.film-media){aspect-ratio:16/9}
+  .panel-media:not(.horizon-media):not(.film-media)>img{width:100%}
+}
+@media (max-width:900px) and (max-height:500px){.panel.film-card{width:min(100%,calc((100vh - 96px)*.8));margin-inline:auto}}
+.panel-media .gallery-btn{inset-inline:auto;right:14px;left:auto}
+.work-head .h2{text-shadow:0 1px 3px rgba(24,16,8,.55),0 2px 26px rgba(24,16,8,.75)}
+.contact .kicker{text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.75)}
 /* project labels sit beside the number, clear of the words inside the picture */
 .idx-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .idx-row .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -728,7 +739,7 @@ header .head-end{background:rgba(9,11,19,.78)}
   <div class="num"><b data-count="41000" data-suffix="+">41,000+</b><span data-en="Lines of code in Horizon ERP" data-ar="سطر كود في نظام Horizon ERP">Lines of code in Horizon ERP</span></div>
   <div class="num"><b data-count="210" data-suffix="h">210h</b><span data-en="Development hours invested" data-ar="ساعة تطوير مستثمرة">Development hours invested</span></div>
   <div class="num"><b data-count="210" data-suffix="+">210+</b><span data-en="Employees engaged through events I organized across 3 regions" data-ar="موظف في 3 مناطق شاركوا في فعاليات نظّمتها">Employees engaged through events I organized across 3 regions</span></div>
-  <div class="num"><b data-count="10" data-suffix="+">10+</b><span data-en="Certifications in HR, AI &amp; Data" data-ar="شهادة في HR والذكاء الاصطناعي">Certifications in HR, AI &amp; Data</span></div>
+  <div class="num"><b data-count="10" data-suffix="+">10+</b><span data-en="Certifications in HR, AI &amp; Data" data-ar="شهادة في HR والذكاء الاصطناعي والبيانات">Certifications in HR, AI &amp; Data</span></div>
   </div>
 </section>
 
@@ -859,7 +870,7 @@ header .head-end{background:rgba(9,11,19,.78)}
 <section class="split">
   <div>
     <h2 class="h2" data-en="Skills" data-ar="المهارات">Skills</h2>
-    <div class="sk-group"><h3 data-en="HR &amp; OD" data-ar="الموارد البشرية والتطوير">HR &amp; OD</h3><div class="tags">
+    <div class="sk-group"><h3 data-en="HR &amp; OD" data-ar="الموارد البشرية والتطوير التنظيمي">HR &amp; OD</h3><div class="tags">
       <span data-en="Performance Management &amp; KPI Design" data-ar="إدارة الأداء وتصميم المؤشرات">Performance Management &amp; KPI Design</span>
       <span data-en="Learning &amp; Development (TNA)" data-ar="التعلم والتطوير (TNA)">Learning &amp; Development (TNA)</span>
       <span data-en="HR Documentation &amp; Process Improvement" data-ar="توثيق HR وتحسين العمليات">HR Documentation &amp; Process Improvement</span>
@@ -1021,7 +1032,9 @@ header .head-end{background:rgba(9,11,19,.78)}
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(function(t){lenis.raf(t*1000)});
   gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#contact'?document.documentElement.scrollHeight-innerHeight:t,{offset:landing(a.getAttribute('href')),duration:a.getAttribute('href')==='#contact'?2.2:1.4})}})});
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#contact'?document.documentElement.scrollHeight-innerHeight:pinStart(a.getAttribute('href'))||t,{offset:landing(a.getAttribute('href')),duration:a.getAttribute('href')==='#contact'?2.2:1.4,onComplete:function(){SNAP.busy=false}});SNAP.busy=true;SNAP.last=0;SNAP.hold=undefined}})}); /* nothing else may move the page until the link has arrived */
+  /* the projects are pinned on wide screens: the link always opens the first one, also when coming back up from below */
+  function pinStart(h){var y=0; if(h==='#work') ScrollTrigger.getAll().forEach(function(t){if(t.vars&&t.vars.trigger==='#work'&&t.vars.pin)y=Math.ceil(t.start)}); return y}
   /* a menu link lands with the section's title in the clear: below the header, and below the parked ticker on wide screens */
   function landing(h){return h==='#approach'?(innerWidth>900?-190:-72):h==='#experience'?-Math.max(innerHeight*.15,128):h==='#work'&&innerWidth<=900?-Math.max(innerHeight*.1,70):0}
 
@@ -1308,7 +1321,7 @@ header .head-end{background:rgba(9,11,19,.78)}
   if(innerWidth>900)ScrollTrigger.create({trigger:'.marquee',start:function(){return 'top 112px'},endTrigger:'#numbers',end:function(){return 'bottom '+(innerWidth>900?178:130)+'px'},pin:true,pinSpacing:false,invalidateOnRefresh:true});
   /* manifesto: words light up as you read */
   var words=splitWords(document.getElementById('bigText'));
-  gsap.to(words,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#bigText',start:'top 80%',end:'bottom 40%',scrub:true}});
+  gsap.to(words,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#bigText',start:'top 80%',end:'bottom 56%',scrub:true}});
 
   gsap.utils.toArray('.principles .rv,.sk-group,.cert').forEach(function(el){
     gsap.from(el,{y:40,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}});
