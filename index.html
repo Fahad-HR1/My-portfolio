@@ -913,7 +913,7 @@ header .head-end{background:rgba(9,11,19,.78)}
   <div class="kicker" data-en="Open to opportunities" data-ar="متاح للفرص">Open to opportunities</div>
   <div class="contact-row">
     <a class="mag primary" href="mailto:aafahad171@gmail.com"><span>aafahad171@gmail.com</span></a>
-    <a class="mag" href="tel:+966565351223"><span>+966 565 351 223</span></a>
+    <a class="mag" href="tel:+966565351223"><span>+966 56 535 1223</span></a>
     <a class="mag" href="https://linkedin.com/in/fahad-alamlki" target="_blank" rel="noopener"><span>LinkedIn</span></a>
     <a class="mag" href="https://fahad-hr1.github.io/connect/cv.pdf" target="_blank" rel="noopener" data-en="Download CV" data-ar="حمّل السيرة الذاتية">Download CV</a>
   </div>
@@ -1032,7 +1032,7 @@ header .head-end{background:rgba(9,11,19,.78)}
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(function(t){lenis.raf(t*1000)});
   gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#contact'?document.documentElement.scrollHeight-innerHeight:pinStart(a.getAttribute('href'))||t,{offset:landing(a.getAttribute('href')),duration:a.getAttribute('href')==='#contact'?2.2:1.4,onComplete:function(){SNAP.busy=false}});SNAP.busy=true;SNAP.last=0;SNAP.hold=undefined;FL.to=null}})}); /* nothing else may move the page until the link has arrived */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#contact'?document.documentElement.scrollHeight-innerHeight:pinStart(a.getAttribute('href'))||t,{offset:landing(a.getAttribute('href')),duration:a.getAttribute('href')==='#contact'?2.2:1.4,onComplete:function(){SNAP.busy=false}});SNAP.busy=true;SNAP.last=0;SNAP.hold=undefined}})}); /* nothing else may move the page until the link has arrived */
   /* the projects are pinned on wide screens: the link always opens the first one, also when coming back up from below */
   function pinStart(h){var y=0; if(h==='#work') ScrollTrigger.getAll().forEach(function(t){if(t.vars&&t.vars.trigger==='#work'&&t.vars.pin)y=Math.ceil(t.start)}); return y}
   /* a menu link lands with the section's title in the clear: below the header, and below the parked ticker on wide screens */
@@ -1410,52 +1410,27 @@ header .head-end{background:rgba(9,11,19,.78)}
       if(r[3]!==undefined)r[3]=Math.min(r[1]-vh*.15,Math.max(r[0],r[3]));
     });
     SNAP.shots=R.filter(function(r){return r[1]-r[0]>vh*.2}).sort(function(x,y){return x[0]-y[0]});
-    /* the places a flick of the finger must not fly over: the tower's line and then every card, one after the other */
-    var S=[], low=innerWidth>900?190:72;
-    function rest(el){var q=el.getBoundingClientRect(); return q.top+lenis.animatedScroll-Math.max(low,(vh-q.height)/2)}
-    if(R.length&&R[0][2]===undefined) S.push(R[0][1]);
-    var mf=document.querySelector('.manifesto'); if(mf) S.push(rest(mf));
-    var pn2=document.querySelectorAll('#work .panel');
-    if(wp) pn2.forEach(function(n,i){S.push(wp.start+(wp.end-wp.start)*i/Math.max(1,pn2.length-1))}); else pn2.forEach(function(n){S.push(cardRest(n,lenis.animatedScroll))});
-    document.querySelectorAll('.split>div').forEach(function(n){S.push(rest(n))});
-    R.forEach(function(r){if(r[2]&&r[3]!==undefined){S.push(r[0]);if(r[2]!=='#contact')S.push(r[1])}});
-    S=S.map(Math.round).filter(function(v){return v>0&&v<max-8}).sort(function(x,y){return x-y});
-    SNAP.stops=[]; S.forEach(function(v){var L=SNAP.stops; if(!L.length||v-L[L.length-1]>vh*.45) L.push(v)});
+    /* phones: the film through the tower door ends with «How I think» in place, not on an empty hall (a quick flick from the empty hall flew past it) */
+    var mf=document.querySelector('.manifesto'), mq=mf&&mf.getBoundingClientRect(), hs=R.filter(function(r){return r[2]===undefined})[1];
+    SNAP.card=innerWidth<=900&&mq&&hs?{from:hs[0],film:hs[1],to:Math.round(mq.top+lenis.animatedScroll-Math.max(72,(vh-mq.height)/2))}:null;
     SNAP.H=document.documentElement.scrollHeight;
     window.__snap=SNAP;
   }
   ScrollTrigger.addEventListener('refresh',buildShots);
-  function cardRest(p,y){var vh=innerHeight, q=p.getBoundingClientRect(); return y+q.top+Math.min(q.height,vh*.9)/2-vh/2+(q.height>vh*.9?q.height-vh*.9:0)+(q.height<vh-150?-24:0)}
-  /* finger only: a flick slows down and rests on the next card instead of flying over it (a flick after the tower used to skip «How I think») */
-  var FL={to:null,y:0,t:0,v:0,end:0};
-  function watch(to,ms){FL.to=to; FL.y=scrollY; FL.t=performance.now(); FL.v=0; FL.end=FL.t+ms}
-  function halt(to,dur){
-    FL.to=null; SNAP.last=0; SNAP.busy=true;
-    /* the finger's own momentum is switched off first, so only this glide moves the page */
-    var h=document.documentElement; h.style.overflowY='hidden'; clearTimeout(halt.t); halt.t=setTimeout(function(){h.style.overflowY=''},90);
-    lenis.scrollTo(to,{duration:dur,easing:function(x){return 1-Math.pow(1-x,3)},onComplete:function(){SNAP.busy=false; watch(to,2500)}}); /* what is left of the flick's momentum may not carry the page on */
-  }
-  addEventListener('touchstart',function(){FL.to=null;document.documentElement.style.overflowY=''},{passive:true});
-  addEventListener('touchend',function(e){
-    FL.to=null; if(e.touches.length||modal()||!SNAP.stops) return;
-    var y=scrollY; SNAP.stops.some(function(v){if(v>y+8){watch(v,5000);return true}});
-  },{passive:true});
-  addEventListener('scroll',function(){
-    if(FL.to===null||SNAP.touching||SNAP.busy) return;
-    var n=performance.now(), y=scrollY, dt=n-FL.t; if(n>FL.end){FL.to=null;return} if(dt<4) return;
-    var v=(y-FL.y)/dt; FL.v=FL.v?FL.v*.5+v*.5:v; FL.y=y; FL.t=n;
-    var left=FL.to-y;
-    if(FL.v>.05&&left<Math.max(40,FL.v*230)&&y+FL.v*420>FL.to) halt(FL.to,left>0?Math.min(1,Math.max(.35,3*left/FL.v/1000)):.45);
-  },{passive:true});
   function settle(){
     if(SNAP.H&&SNAP.H!==document.documentElement.scrollHeight){ScrollTrigger.refresh()} /* content above may have changed height since the shots were measured */
     var y=lenis.animatedScroll, r=null;
-    if(FL.to!==null){ var over=FL.to; FL.to=null; if(y>over+8){ halt(over,.6); return } } /* the flick got past a card after all: bring it back */
     SNAP.shots.forEach(function(q){if(y>(q[3]===undefined?q[0]:q[3])+8&&y<q[1]-8)r=q});
+    var k=SNAP.card;
+    if(k&&(SNAP.dir||1)>0&&y>k.from+8&&y<k.to-8){
+      SNAP.busy=true;
+      lenis.scrollTo(k.to,{duration:Math.max(.6,Math.max(0,k.film-y)/(innerHeight*.5)+(k.to-Math.max(y,k.film))/(innerHeight*1.05)),easing:Math.abs(lenis.velocity)>1.5?function(x){return Math.sin(x*Math.PI/2)}:function(x){return -(Math.cos(Math.PI*x)-1)/2},onComplete:function(){SNAP.busy=false}});
+      return;
+    }
     if(!r){ /* phones: a project card that is almost in place settles in the middle of the screen */
       if(innerWidth>900) return;
       var vh=innerHeight, best=null, bd=1e9;
-      document.querySelectorAll('#work .panel').forEach(function(p){var c=cardRest(p,y), d=Math.abs(c-y), dr=SNAP.dir||1; if((dr>0?c<y-vh*.12:c>y+vh*.12)) return; if(d<bd){bd=d;best=c}});
+      document.querySelectorAll('#work .panel').forEach(function(p){var q=p.getBoundingClientRect(), c=y+q.top+Math.min(q.height,vh*.9)/2-vh/2+(q.height>vh*.9?q.height-vh*.9:0)+(q.height<vh-150?-24:0), d=Math.abs(c-y), dr=SNAP.dir||1; if((dr>0?c<y-vh*.12:c>y+vh*.12)) return; if(d<bd){bd=d;best=c}});
       var near=false; SNAP.shots.forEach(function(q){if(Math.abs(y-q[1])<12||Math.abs(y-q[0])<12)near=true});
       if(best===null||near||bd<6||bd>vh) return;
       SNAP.busy=true; lenis.scrollTo(best,{duration:.7,easing:function(x){return -(Math.cos(Math.PI*x)-1)/2},onComplete:function(){SNAP.busy=false}});
@@ -1493,7 +1468,7 @@ header .head-end{background:rgba(9,11,19,.78)}
     }
     function go(a){
       var L=marks(), y=a[0]<0?max():a[0]===0&&a[1]===0?0:L[a[0]]+a[1]*(L[a[0]+1]-L[a[0]])-innerHeight*.45;
-      SNAP.last=0; SNAP.busy=false; FL.to=null; lenis.resize(); lenis.scrollTo(Math.max(0,Math.min(max(),y)),{immediate:true,force:true}); ScrollTrigger.update();
+      SNAP.last=0; SNAP.busy=false; lenis.resize(); lenis.scrollTo(Math.max(0,Math.min(max(),y)),{immediate:true,force:true}); ScrollTrigger.update();
     }
     function keep(){ W=root.clientWidth; VH=innerHeight; last=scrollY; tops=marks(); tops.max=max() }
     window.__turnSave=function(){ var a=want||spot(); if(a) try{sessionStorage.setItem(KEY,JSON.stringify(a))}catch(e){} };
