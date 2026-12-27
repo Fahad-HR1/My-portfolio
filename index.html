@@ -944,6 +944,22 @@ header .head-end{background:rgba(9,11,19,.78)}
     var u=new URL(location.href); u.searchParams.set('lang',n); location.href=u.toString();
   });
 
+  /* phones set to larger text enlarge it inside in-app browsers: keep the menu and the big numbers whole */
+  function fit(el,max){ el.style.zoom=''; var w=el.offsetWidth; if(w>max+1) el.style.zoom=Math.max(.6,max/w) }
+  var fitW=0;
+  function fitAll(e){
+    if(innerWidth>600||(e&&e.type==='resize'&&innerWidth===fitW)) return;
+    fitW=innerWidth;
+    fit(document.querySelector('.head-end'),innerWidth-40);
+    document.querySelectorAll('.num b').forEach(function(n){
+      var t=n.textContent, r=document.createRange(), w, m=n.parentNode.clientWidth;
+      n.style.zoom=''; n.textContent=(+n.dataset.count).toLocaleString('en-US')+(n.dataset.suffix||'');   // the counter may still be at 0
+      r.selectNodeContents(n); w=r.getBoundingClientRect().width; n.textContent=t;
+      if(w>m) n.style.zoom=Math.max(.6,m/(w+2));
+    });
+  }
+  fitAll(); addEventListener('resize',fitAll); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitAll);
+
   /* everything below needs the animation libraries: they load without holding up the first paint */
   document.addEventListener('DOMContentLoaded',function(){
   function splitChars(el){
